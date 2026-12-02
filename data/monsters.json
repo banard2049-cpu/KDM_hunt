@@ -349,6 +349,44 @@
     "expansionGroup": "基础"
   },
   {
+    "id": "screaming-nukealope",
+    "name": "尖啸核变羚羊 · Screaming Nukealope",
+    "aliases": [
+      "Screaming Nukealope",
+      "核爆尖啸羚羊",
+      "尖啸核变羚羊"
+    ],
+    "expansion": "ScreamingNukealope",
+    "huntTrack": [
+      "H",
+      "H",
+      "M",
+      "H",
+      "H",
+      "O",
+      "M",
+      "H",
+      "H",
+      "M",
+      "H"
+    ],
+    "levels": [
+      {
+        "name": "Level 2",
+        "level": 2,
+        "monsterHuntPosition": 9
+      },
+      {
+        "name": "Level 3",
+        "level": 3,
+        "monsterHuntPosition": 11
+      }
+    ],
+    "huntEventsDeck": "Screaming Antelope Hunt Events",
+    "resourcesDeck": "Screaming Antelope Resources",
+    "expansionGroup": "其他官方扩"
+  },
+  {
     "id": "screaming-antelope",
     "name": "Screaming Antelope",
     "aliases": [
@@ -553,7 +591,7 @@
         "monsterHuntPosition": 11
       }
     ],
-    "huntEventsDeck": "White Gigalion Hunt Events",
+    "huntEventsDeck": "White Lion Hunt Events",
     "resourcesDeck": "White Gigalion Resources",
     "expansionGroup": "其他官方扩"
   },

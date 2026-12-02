@@ -32075,6 +32075,643 @@
       ]
     },
     {
+      "id": "screaming-nukealope",
+      "name": "Screaming Nukealope",
+      "displayName": "尖啸核变羚羊 · Screaming Nukealope",
+      "aliases": [
+        "Screaming Nukealope",
+        "核爆尖啸羚羊",
+        "尖啸核变羚羊"
+      ],
+      "group": "其他官方扩",
+      "expansion": "ScreamingNukealope",
+      "huntMonsterId": "screaming-nukealope",
+      "levels": [
+        {
+          "id": "level-2",
+          "name": "Level 2",
+          "level": 2,
+          "rule": {
+            "book": "Vignette of Death: Screaming Nukealope",
+            "title": "决战：尖啸核变羚羊",
+            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
+          },
+          "figures": [
+            {
+              "name": "尖啸核变羚羊",
+              "position": [
+                11.5,
+                8.5
+              ],
+              "size": {
+                "x": 2,
+                "y": 2
+              }
+            }
+          ],
+          "zones": [
+            {
+              "name": "幸存者起始格",
+              "cells": [
+                [
+                  11,
+                  2
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  10,
+                  3
+                ],
+                [
+                  13,
+                  3
+                ],
+                [
+                  9,
+                  4
+                ],
+                [
+                  14,
+                  4
+                ],
+                [
+                  8,
+                  5
+                ],
+                [
+                  15,
+                  5
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  16,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  17,
+                  7
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  18,
+                  8
+                ],
+                [
+                  5,
+                  9
+                ],
+                [
+                  18,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  17,
+                  10
+                ],
+                [
+                  7,
+                  11
+                ],
+                [
+                  16,
+                  11
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  15,
+                  12
+                ],
+                [
+                  9,
+                  13
+                ],
+                [
+                  14,
+                  13
+                ],
+                [
+                  10,
+                  14
+                ],
+                [
+                  13,
+                  14
+                ],
+                [
+                  11,
+                  15
+                ],
+                [
+                  12,
+                  15
+                ]
+              ],
+              "source": {
+                "file": "用户拍摄规则页（第 30–31 页，印刷内容）"
+              },
+              "status": "reviewed"
+            }
+          ],
+          "fixed": [],
+          "unfixed": [
+            {
+              "name": "2 Acanthus Plants",
+              "card": {
+                "id": "0:c102d8:215900",
+                "name": "2 Acanthus Plants",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "c102d8",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215900,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 0
+              }
+            },
+            {
+              "name": "2 Acanthus Plants",
+              "card": {
+                "id": "0:c102d8:215900",
+                "name": "2 Acanthus Plants",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "c102d8",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215900,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 0
+              }
+            },
+            {
+              "name": "2 Acanthus Plants",
+              "card": {
+                "id": "0:c102d8:215900",
+                "name": "2 Acanthus Plants",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "c102d8",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215900,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 0
+              }
+            },
+            {
+              "name": "Debris",
+              "card": {
+                "id": "0:7e7815:215906",
+                "name": "Debris",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "7e7815",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215906,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 1
+              }
+            }
+          ],
+          "special": [],
+          "randomTerrain": 2,
+          "stats": {
+            "movement": 9,
+            "toughness": 11,
+            "speed": 2,
+            "damage": 0,
+            "accuracy": 1,
+            "evasion": 0
+          },
+          "starting": [
+            {
+              "id": "screaming-nukealope:atomic-vitality",
+              "name": "原子活力",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-atomic-vitality-dormant.jpg",
+              "activeFile": "assets/loot/hd/nukealope-atomic-vitality-active.jpg"
+            },
+            {
+              "id": "screaming-nukealope:coiled-tail",
+              "name": "卷握之尾",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-coiled-tail-dormant.jpg",
+              "activeFile": "assets/loot/hd/nukealope-coiled-tail-active.jpg"
+            },
+            {
+              "id": "screaming-nukealope:critical-mass",
+              "name": "临界质量",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-critical-mass-dormant.jpg",
+              "activeFile": "assets/loot/hd/nukealope-critical-mass-active.jpg"
+            }
+          ],
+          "basicAction": {
+            "id": "screaming-nukealope:basic-action",
+            "name": "基本行动 · 尖啸核变羚羊",
+            "localPhoto": true,
+            "file": "assets/loot/hd/nukealope-basic-action.jpg"
+          },
+          "info": {
+            "id": "screaming-nukealope:data",
+            "name": "属性卡 · 尖啸核变羚羊",
+            "localPhoto": true,
+            "file": "assets/loot/hd/nukealope-data.jpg"
+          },
+          "warnings": [
+            "命中部位牌组移除「陷阱！」和「毛茸茸的尾巴」，加入两张「裂变」。本能「啃食」会用到「吞噬」状态。",
+            "AI 配置：基础 9、进阶 7。"
+          ],
+          "source": {
+            "file": "用户拍摄规则页（第 30–31 页，印刷内容）",
+            "module": "ScreamingNukealope"
+          },
+          "referenceCards": [
+            {
+              "id": "screaming-nukealope:makeshift-rock-pile",
+              "name": "临时石堆地形（参考）",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
+            }
+          ]
+        },
+        {
+          "id": "level-3",
+          "name": "Level 3",
+          "level": 3,
+          "rule": {
+            "book": "Vignette of Death: Screaming Nukealope",
+            "title": "决战：尖啸核变羚羊",
+            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
+          },
+          "figures": [
+            {
+              "name": "尖啸核变羚羊",
+              "position": [
+                11.5,
+                8.5
+              ],
+              "size": {
+                "x": 2,
+                "y": 2
+              }
+            }
+          ],
+          "zones": [
+            {
+              "name": "幸存者起始格",
+              "cells": [
+                [
+                  11,
+                  2
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  10,
+                  3
+                ],
+                [
+                  13,
+                  3
+                ],
+                [
+                  9,
+                  4
+                ],
+                [
+                  14,
+                  4
+                ],
+                [
+                  8,
+                  5
+                ],
+                [
+                  15,
+                  5
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  16,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  17,
+                  7
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  18,
+                  8
+                ],
+                [
+                  5,
+                  9
+                ],
+                [
+                  18,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  17,
+                  10
+                ],
+                [
+                  7,
+                  11
+                ],
+                [
+                  16,
+                  11
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  15,
+                  12
+                ],
+                [
+                  9,
+                  13
+                ],
+                [
+                  14,
+                  13
+                ],
+                [
+                  10,
+                  14
+                ],
+                [
+                  13,
+                  14
+                ],
+                [
+                  11,
+                  15
+                ],
+                [
+                  12,
+                  15
+                ]
+              ],
+              "source": {
+                "file": "用户拍摄规则页（第 30–31 页，印刷内容）"
+              },
+              "status": "reviewed"
+            }
+          ],
+          "fixed": [],
+          "unfixed": [
+            {
+              "name": "2 Acanthus Plants",
+              "card": {
+                "id": "0:c102d8:215900",
+                "name": "2 Acanthus Plants",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "c102d8",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215900,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 0
+              }
+            },
+            {
+              "name": "2 Acanthus Plants",
+              "card": {
+                "id": "0:c102d8:215900",
+                "name": "2 Acanthus Plants",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "c102d8",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215900,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 0
+              }
+            },
+            {
+              "name": "2 Acanthus Plants",
+              "card": {
+                "id": "0:c102d8:215900",
+                "name": "2 Acanthus Plants",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "c102d8",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215900,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 0
+              }
+            },
+            {
+              "name": "Debris",
+              "card": {
+                "id": "0:7e7815:215906",
+                "name": "Debris",
+                "source": {
+                  "file": "(Don)KDM_GCE.json",
+                  "guid": "7e7815",
+                  "path": "Kingdom Death: Monster Archive/core",
+                  "cardId": 215906,
+                  "objectType": "Card",
+                  "gmNotes": "Terrain"
+                },
+                "file": "assets/showdown/official/4aa70dced5d9dada8dcf.png",
+                "w": 6,
+                "h": 4,
+                "col": 0,
+                "row": 1
+              }
+            }
+          ],
+          "special": [],
+          "randomTerrain": 2,
+          "stats": {
+            "movement": 9,
+            "toughness": 12,
+            "speed": 3,
+            "damage": 1,
+            "accuracy": 1,
+            "evasion": 2
+          },
+          "starting": [
+            {
+              "id": "screaming-nukealope:atomic-vitality",
+              "name": "原子活力",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-atomic-vitality-dormant.jpg",
+              "activeFile": "assets/loot/hd/nukealope-atomic-vitality-active.jpg"
+            },
+            {
+              "id": "screaming-nukealope:coiled-tail",
+              "name": "卷握之尾",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-coiled-tail-dormant.jpg",
+              "activeFile": "assets/loot/hd/nukealope-coiled-tail-active.jpg"
+            },
+            {
+              "id": "screaming-nukealope:critical-mass",
+              "name": "临界质量",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-critical-mass-dormant.jpg",
+              "activeFile": "assets/loot/hd/nukealope-critical-mass-active.jpg"
+            },
+            {
+              "id": "screaming-nukealope:exponential",
+              "name": "指数狂飙",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-exponential.jpg"
+            },
+            {
+              "id": "0:0d5d26:265803",
+              "name": "Indomitable",
+              "source": {
+                "file": "(Don)KDM_GCE.json",
+                "guid": "0d5d26",
+                "path": "Kingdom Death: Monster Archive/Kingdom Death: Monster/Misc AI",
+                "cardId": 265803,
+                "objectType": "Card",
+                "gmNotes": "AI"
+              },
+              "file": "assets/showdown/official/264ed80cd8c4af451d6c.png",
+              "w": 3,
+              "h": 3,
+              "col": 0,
+              "row": 1
+            },
+            {
+              "id": "0:db0df2:1076814",
+              "name": "Legendary Horns",
+              "source": {
+                "file": "(Don)KDM_GCE.json",
+                "guid": "db0df2",
+                "path": "Kingdom Death: Monster Archive/Kingdom Death: Monster/Screaming Antelope Legendary AI",
+                "cardId": 1076814,
+                "objectType": "Card",
+                "gmNotes": "AI"
+              },
+              "file": "assets/showdown/official/943ce75bc144f5047f0d.png",
+              "w": 5,
+              "h": 5,
+              "col": 4,
+              "row": 2
+            }
+          ],
+          "basicAction": {
+            "id": "screaming-nukealope:basic-action",
+            "name": "基本行动 · 尖啸核变羚羊",
+            "localPhoto": true,
+            "file": "assets/loot/hd/nukealope-basic-action.jpg"
+          },
+          "info": {
+            "id": "screaming-nukealope:data",
+            "name": "属性卡 · 尖啸核变羚羊",
+            "localPhoto": true,
+            "file": "assets/loot/hd/nukealope-data.jpg"
+          },
+          "warnings": [
+            "命中部位牌组移除「陷阱！」和「毛茸茸的尾巴」，加入两张「裂变」。本能「啃食」会用到「吞噬」状态。",
+            "AI 配置：基础 12、进阶 8、传奇 2。"
+          ],
+          "source": {
+            "file": "用户拍摄规则页（第 30–31 页，印刷内容）",
+            "module": "ScreamingNukealope"
+          },
+          "referenceCards": [
+            {
+              "id": "screaming-nukealope:makeshift-rock-pile",
+              "name": "临时石堆地形（参考）",
+              "localPhoto": true,
+              "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "screaming-antelope",
       "name": "Screaming Antelope",
       "displayName": "尖叫羚羊 · Screaming Antelope",
@@ -52333,6 +52970,51 @@
       "h": 4,
       "col": 1,
       "row": 1
+    },
+    "screaming-nukealope:basic-action": {
+      "id": "screaming-nukealope:basic-action",
+      "name": "基本行动 · 尖啸核变羚羊",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-basic-action.jpg"
+    },
+    "screaming-nukealope:data": {
+      "id": "screaming-nukealope:data",
+      "name": "属性卡 · 尖啸核变羚羊",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-data.jpg"
+    },
+    "screaming-nukealope:atomic-vitality": {
+      "id": "screaming-nukealope:atomic-vitality",
+      "name": "原子活力",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-atomic-vitality-dormant.jpg",
+      "activeFile": "assets/loot/hd/nukealope-atomic-vitality-active.jpg"
+    },
+    "screaming-nukealope:coiled-tail": {
+      "id": "screaming-nukealope:coiled-tail",
+      "name": "卷握之尾",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-coiled-tail-dormant.jpg",
+      "activeFile": "assets/loot/hd/nukealope-coiled-tail-active.jpg"
+    },
+    "screaming-nukealope:critical-mass": {
+      "id": "screaming-nukealope:critical-mass",
+      "name": "临界质量",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-critical-mass-dormant.jpg",
+      "activeFile": "assets/loot/hd/nukealope-critical-mass-active.jpg"
+    },
+    "screaming-nukealope:exponential": {
+      "id": "screaming-nukealope:exponential",
+      "name": "指数狂飙",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-exponential.jpg"
+    },
+    "screaming-nukealope:makeshift-rock-pile": {
+      "id": "screaming-nukealope:makeshift-rock-pile",
+      "name": "临时石堆地形（参考）",
+      "localPhoto": true,
+      "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
     }
   },
   "warnings": []

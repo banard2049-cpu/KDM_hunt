@@ -4,7 +4,7 @@
   const esc=s=>String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const uid=()=>window.crypto?.randomUUID?.() || 'battle-'+Date.now()+'-'+Math.random().toString(36).slice(2);
   let data,store={schemaVersion:1,active:null,sessions:{}},ready,loadError='',selectedDeck='',selectedGroup='全部',selectedBoss='',selectedLevel='';
-  const labels={'white-lion':'白狮','screaming-antelope':'尖叫羚羊','phoenix':'凤凰','butcher':'屠夫','king-s-man':'王之禁卫','the-hand':'掌控者','watcher':'守望者','gold-smoke-knight':'金烟骑士','crimson-crocodile':'猩红鳄鱼','smog-singers':'烟雾歌者','king':'王','atnas':'甥啖老人','gambler':'赌徒','godhand':'神之手','killenium-butcher':'千宰屠夫','gorm':'格姆','flower-knight':'花骑士','dung-beetle-knight':'蜣螂骑士','spidicules':'针突蜘蛛','sunstalker':'逐日者','dragon-king':'龙王','lion-god':'狮之神','lion-knight':'狮骑士','manhunter':'猎人者','slenderman':'瘦长人','lonely-tree':'孤独之树','white-gigalion':'白色巨狮','black-knight':'黑骑士','bone-eaters':'食骨者'};
+  const labels={'white-lion':'白狮','screaming-antelope':'尖叫羚羊','screaming-nukealope':'尖啸核变羚羊','phoenix':'凤凰','butcher':'屠夫','king-s-man':'王之禁卫','the-hand':'掌控者','watcher':'守望者','gold-smoke-knight':'金烟骑士','crimson-crocodile':'猩红鳄鱼','smog-singers':'烟雾歌者','king':'王','atnas':'甥啖老人','gambler':'赌徒','godhand':'神之手','killenium-butcher':'千宰屠夫','gorm':'格姆','flower-knight':'花骑士','dung-beetle-knight':'蜣螂骑士','spidicules':'针突蜘蛛','sunstalker':'逐日者','dragon-king':'龙王','lion-god':'狮之神','lion-knight':'狮骑士','manhunter':'猎人者','slenderman':'瘦长人','lonely-tree':'孤独之树','white-gigalion':'白色巨狮','black-knight':'黑骑士','bone-eaters':'食骨者'};
   const bossName=b=>labels[b.id]?labels[b.id]+' · '+b.name:b.name;
   function levelName(l){return /^Level \d+$/.test(l.name)?l.name.replace('Level ','等级 '):l.name==='Prologue'?'序章':l.name;}
   const current=()=>store.sessions[store.active];
@@ -90,12 +90,13 @@
       if(photo)return `<div class="loot-face loot-photo${large?' loot-face-large':''}" style="aspect-ratio:${Number.isFinite(ratio)&&ratio>0?ratio:.714}"><img src="${esc(photo)}" alt="${esc(c.name)}"></div>`;
     }
     if(!sh?.file)return `<div class="loot-face loot-missing">${esc(c.name)}<br>卡图缺失</div>`;
+    if(sh.localPhoto)return `<div class="loot-face loot-photo${large?' loot-face-large':''}" style="aspect-ratio:${sh.aspect}"><img src="${esc(sh.file)}" alt="${esc(c.name)}" onerror="this.parentElement.classList.add('loot-missing');this.replaceWith(this.alt+' · 本机缺少卡图')"></div>`;
     const x=sh.w>1?c.col*100/(sh.w-1):0,y=sh.h>1?c.row*100/(sh.h-1):0;
     const ratio=sh.aspect || .714;
     return `<div class="loot-face${large?' loot-face-large':''}" role="img" aria-label="${esc(c.name)}" style="aspect-ratio:${ratio};background-image:url('${esc(sh.file)}');background-size:${sh.w*100}% ${sh.h*100}%;background-position:${x}% ${y}%"></div>`;
   }
   function ruleImageMarkup(file,alt,lazy=false){
-    return `<span class="loot-rule-frame"><img ${lazy?'loading="lazy" ':''}src="${esc(file)}" alt="${esc(alt)}" onload="const wide=this.naturalWidth/this.naturalHeight>1.8;this.classList.toggle('wide-img',wide);this.parentElement.style.setProperty('--rule-aspect',this.naturalWidth/this.naturalHeight/(wide?2:1))"></span>`;
+    return `<span class="loot-rule-frame"><img ${lazy?'loading="lazy" ':''}src="${esc(file)}" alt="${esc(alt)}" onload="const wide=this.naturalWidth/this.naturalHeight>1.8;this.classList.toggle('wide-img',wide);this.parentElement.style.setProperty('--rule-aspect',this.naturalWidth/this.naturalHeight/(wide?2:1))" onerror="const note=document.createElement('p');note.className='muted';note.textContent='本机缺少规则页图片，请查看实体规则书。';this.closest('.loot-rule-preview').replaceWith(note)"></span>`;
   }
   function groupCards(ids){
     const groups=new Map();
@@ -187,7 +188,7 @@
     const rules=(hd&&level.rule?.hdFiles)||level.rule?.files||[level.rule?.file].filter(Boolean);
     const isCrocPrologue=boss.id==='crimson-crocodile'&&level.id==='prologue-crimson-crocodile';
     const sideRule=isCrocPrologue&&rules.length>1?[rules[1]]:rules.length?[rules[0]]:[level.rule?.file].filter(Boolean);
-    $('lootRuleSource').textContent='自动奖励：TTS 模组规则。清晰度只影响规则图片。'+(hd&&level.rule?.hdDifference?'\n版本差异：'+level.rule.hdDifference:'');
+    $('lootRuleSource').textContent=`自动奖励依据${r.source||'TTS 模组规则'}。清晰度只影响规则图片。`+(hd&&level.rule?.hdDifference?'\n版本差异：'+level.rule.hdDifference:'');
     const rulesDetails=$('lootRules')?.closest('details');if(rulesDetails)rulesDetails.open=true;
     $('lootRules').innerHTML=sideRule.map((file,i)=>`<button class="loot-rule-preview" data-loot-rule="${esc(file)}">${ruleImageMarkup(file,level.rule?.title||'奖励规则',true)}<span>点击放大查看完整规则</span></button>`).join('')||'<p class="muted">模组未提供此条目的可用规则页，请按实体规则结算。</p>';
     $('lootHeldCount').textContent=s.held.length;$('lootDiscardedCount').textContent=s.discarded.length;

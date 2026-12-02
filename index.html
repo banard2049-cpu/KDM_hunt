@@ -153,11 +153,13 @@ button.primary{background:#a25b3d;border-color:#d98760}
 <section id="lootPage" hidden>
 <div id="lootNotice" class="loot-notice" role="status" aria-live="polite">正在载入战利品牌库…</div><div id="lootEmpty" class="loot-empty"><div class="loot-empty-message">选择 Boss 和等级，开始新战斗。</div><div id="lootPreStartRules" class="loot-prestart-rules" hidden><h3>当前等级规则书</h3><div class="loot-rule-grid"></div></div></div>
 <div id="lootBattle" hidden><div class="panel loot-reward">
+ <div id="lootBattlePreview" class="loot-battle-preview">
   <details><summary>查看奖励规则原图</summary><div id="lootRules" class="loot-rule-grid"></div></details>
   <section id="lootShowdownCards" class="loot-showdown-cards" aria-labelledby="lootShowdownCardsTitle" hidden>
     <h3 id="lootShowdownCardsTitle">决战卡牌</h3>
     <div id="lootShowdownGallery"></div>
   </section>
+ </div>
   <div class="loot-reward-content">
     <div class="loot-heading"><h2 id="lootTitle"></h2><span id="lootSource" class="muted"></span></div>
     <div id="lootRewardDescription" class="loot-reward-description"></div>
@@ -325,7 +327,7 @@ function faceClass(ref,big=false){
 function backStyle(sym){
   let ref=null;
   if(sym==='H')ref=HD.shared.huntBack;
-  else if(sym==='M')ref=HD.deckBacks?.[S?.monster?.huntEventsDeck]||HD.shared.huntBack;
+  else if(sym==='M')ref=HD.deckBacks?.[huntEventsDeckName(S?.monster)]||HD.shared.huntBack;
   else if(sym==='F')ref=HD.shared.forestBack||HD.shared.huntBack;
   else if(sym==='L')ref=HD.shared.labyrinthBack||HD.shared.huntBack;
   else ref=HD.shared.huntBack;
@@ -333,9 +335,13 @@ function backStyle(sym){
   return "background-image:url('/assets/cards/hunt-events.png');filter:brightness(.38) saturate(.7)";
 }
 // Resolve the card reference to draw for a given track symbol.
-function deckFor(monster){return HD.decks[monster.huntEventsDeck]||[]}
+function huntEventsDeckName(monster){
+  const name=monster?.huntEventsDeck;
+  return name==='White Gigalion Hunt Events'?'White Lion Hunt Events':name;
+}
+function deckFor(monster){return HD.decks[huntEventsDeckName(monster)]||[]}
 const ORDINARY_DECK_ID='hunt:ordinary';
-function monsterDeckId(monster){return 'hunt:monster:'+(monster.huntEventsDeck||monster.id)}
+function monsterDeckId(monster){return 'hunt:monster:'+(huntEventsDeckName(monster)||monster.id)}
 function monsterHuntCardId(card,index){return `${card.sheet}:${card.col}:${card.row}:${index}`}
 function huntPreview(card){
   const sheet=card&&HD.sheets[card.sheet];
@@ -351,12 +357,17 @@ function registerHuntDecks(){
       {id:'A',name:'弧光幸存者狩猎事件',count:0,preview:huntPreview(HD.shared.arcSurvivor)},
       {id:'S',name:'侦察者狩猎事件',count:0,preview:huntPreview(HD.shared.scout)}
     ]});
+  const registered=new Set();
   for(const monster of D.monsters){
+    const id=monsterDeckId(monster);
+    if(registered.has(id))continue;
+    registered.add(id);
     const cards=deckFor(monster).map((card,index)=>({
       id:monsterHuntCardId(card,index),name:card.name||`怪物事件 ${index+1}`,count:1,preview:huntPreview(card)
     }));
-    editor.register({id:monsterDeckId(monster),group:'狩猎',name:monster.name+' · 怪物牌库（M 格）',
-      maxCount:99,maxCustomCount:99,description:'本怪物的 M 格使用这个牌组。更改会用于下一次狩猎。',cards});
+    const name=huntEventsDeckName(monster)?.replace(/ Hunt Events$/,'')||monster.name;
+    editor.register({id,group:'狩猎',name:name+' · 怪物牌库（M 格）',
+      maxCount:99,maxCustomCount:99,description:'使用这个牌组的怪物会从这里抽取 M 格事件。更改会用于下一次狩猎。',cards});
   }
 }
 function expandHuntPhotos(config){
@@ -593,7 +604,8 @@ function render(){
   if($('#addArcSurvivor'))$('#addArcSurvivor').checked=!!S.addArcSurvivor;
   if($('#addScout'))$('#addScout').checked=!!S.addScout;
   let n=S.track.length;
-  $('#title').textContent=`${S.monster.name} · ${S.levelName||('Level '+S.level)}`;
+  const monsterName=D.monsters.find(m=>m.id===S.monster.id)?.name||S.monster.name;
+  $('#title').textContent=`${monsterName} · ${S.levelName||('Level '+S.level)}`;
   let partyLabel=S.partyPos===0?'起始台':`${S.partyPos}/${n}`;
   $('#status').textContent=S.encountered?`已遭遇（对峙格 ${S.monsterPos}）`:`幸存者 ${partyLabel}｜怪物 ${S.monsterPos}`;
   $('#partyPos').value=S.partyPos;$('#monsterPos').value=S.monsterPos;

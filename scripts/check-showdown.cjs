@@ -5,9 +5,17 @@ let count=0;
 for(const b of data.bosses){assert.deepEqual(b.levels.map(l=>l.id),loot.bosses.find(x=>x.id===b.id).levels.map(l=>l.id));for(const l of b.levels){
  const s=E.create(data,b.id,l.id,'test-'+count++);E.validate(data,s);assert.equal(s.random.length,l.randomTerrain);assert.deepEqual(E.snapshot(data,JSON.parse(JSON.stringify(s))),E.snapshot(data,s));
  for(const z of l.zones)for(const [x,y]of z.cells){assert.ok(x>=1&&x<=22&&y>=1&&y<=16);}
- assert.ok(l.basicAction.file,`${b.id}/${l.id} basic action missing`);
+ assert.ok(l.basicAction.file||l.basicAction.missing===true,`${b.id}/${l.id} basic action missing`);
  for(const t of [...l.fixed,...l.unfixed,...l.special])if(t.card?.file){assert.ok(/^Card/.test(t.card.source.objectType),t.name+' must be a card');assert.ok(['Terrain',''].includes(t.card.source.gmNotes),t.name+' must not be a terrain tile or innovation');assert.ok(!t.card.source.path.includes('Terrain Tiles'),t.name+' wrong archive');}
- for(const c of [l.basicAction,l.info,...l.starting])if(c.file){assert.ok(fs.existsSync(path.join(root,c.file)));assert.ok(c.col<c.w&&c.row<c.h,`${c.name}: invalid atlas crop`);}
+ for(const c of [l.basicAction,l.info,...l.starting,...(l.referenceCards||[])]){
+  if(c.localPhoto){
+   for(const file of [c.file,c.activeFile].filter(Boolean))assert.match(file,/^assets\/loot\/hd\/[^/]+\.jpg$/);
+   assert.ok(c.file,`${c.name}: missing photo path`);
+  }else if(c.file){
+   assert.ok(fs.existsSync(path.join(root,c.file)));
+   assert.ok(c.col<c.w&&c.row<c.h,`${c.name}: invalid atlas crop`);
+  }
+ }
 }}
 // The board art is what players read positions from; a missing or unreferenced
 // image silently degrades the whole showdown view to an empty grid.

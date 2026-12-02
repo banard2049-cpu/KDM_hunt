@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "compiler": "kdm-hunt/1.2-hunt-only",
-  "monsterCount": 14,
+  "monsterCount": 15,
   "boardImage": "assets/board/hunt-board.png",
   "huntDeckCount": 18,
   "huntSheetCount": 30,

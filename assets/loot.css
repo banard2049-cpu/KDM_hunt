@@ -30,34 +30,41 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px}he
 .loot-showdown-cards .sd-face{aspect-ratio:var(--sd-face-ratio,.714)}
 .loot-showdown-cards .sd-face.sd-photo{aspect-ratio:auto}
 .loot-showdown-cards .sd-face.sd-photo img{height:auto}
-.loot-reward-content{clear:both;padding-top:14px;border-top:1px solid #493c4d}
+.loot-reward-content{padding-top:14px;border-top:1px solid #493c4d}
 
 @media(min-width:761px){
   #lootBattle{container:loot-battle / inline-size}
-  .loot-reward{
+  .loot-battle-preview{
     --loot-card-gap:10px;
     --loot-card-columns:1;
-    --loot-side-width:min(50%,calc((330px + var(--loot-card-gap)) * var(--loot-card-columns)));
-    display:flow-root;
   }
-  .loot-reward>details{float:right;display:block;width:calc(100% - var(--loot-side-width));margin:0 0 var(--loot-card-gap)}
-  .loot-reward>details>summary{display:none}
+  .loot-battle-preview.packed{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(270px,calc((100% - var(--loot-card-gap))/2)),1fr));
+    grid-auto-flow:row dense;
+    grid-auto-rows:4px;
+    column-gap:var(--loot-card-gap);
+    align-items:start;
+  }
+  .loot-battle-preview.packed>details{
+    grid-column:calc(var(--loot-card-columns) + 1)/-1;
+    grid-row:1/span var(--loot-preview-span,1);
+    min-width:0;
+  }
+  .loot-battle-preview>details>summary{display:none}
   .loot-reward .loot-rule-grid{display:flex;flex-direction:column;align-items:stretch;margin:0}
   .loot-reward .loot-rule-preview{width:100%;border:0;background:none;padding:0;overflow:hidden}
   .loot-reward .loot-rule-frame{max-width:none;cursor:zoom-in}
   .loot-reward .loot-rule-preview>span:not(.loot-rule-frame){display:none}
 
-  /* Cards start beside the rulebook and fill the space below it as it opens. */
-  .loot-showdown-cards{margin:0;padding:0;border:0}
-  .loot-showdown-cards h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-  .loot-showdown-cards .sd-cards{display:block}
-  .loot-showdown-cards .sd-card{float:left;width:calc(var(--loot-side-width) / var(--loot-card-columns) - var(--loot-card-gap));margin:0 var(--loot-card-gap) var(--loot-card-gap) 0}
+  .loot-battle-preview.packed :is(.loot-showdown-cards,#lootShowdownGallery,.sd-cards){display:contents}
+  .loot-battle-preview.packed .loot-showdown-cards h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .loot-battle-preview.packed .sd-card{grid-row-end:span var(--loot-preview-span,1);width:100%;max-width:none}
 
-  /* Widen the left column by returning whole card columns to it. */
-  @container loot-battle (min-width:1154px){.loot-reward{--loot-card-columns:2}}
-  @container loot-battle (min-width:1714px){.loot-reward{--loot-card-columns:3}}
-  @container loot-battle (min-width:2274px){.loot-reward{--loot-card-columns:4}}
-  @container loot-battle (min-width:2834px){.loot-reward{--loot-card-columns:5}}
+  @container loot-battle (min-width:1154px){.loot-battle-preview{--loot-card-columns:2}}
+  @container loot-battle (min-width:1714px){.loot-battle-preview{--loot-card-columns:3}}
+  @container loot-battle (min-width:2274px){.loot-battle-preview{--loot-card-columns:4}}
+  @container loot-battle (min-width:2834px){.loot-battle-preview{--loot-card-columns:5}}
 }
 
 .loot-optional-resource{display:flex;align-items:flex-start;gap:6px;line-height:1.5}.loot-optional-resource input{flex:none;margin-top:4px}

@@ -3793,6 +3793,124 @@
       "source": "(Don)KDM_GCE.json"
     },
     {
+      "id": "screaming-nukealope",
+      "name": "Screaming Nukealope",
+      "aliases": [
+        "Screaming Nukealope",
+        "核爆尖啸羚羊",
+        "尖啸核变羚羊"
+      ],
+      "expansion": "ScreamingNukealope",
+      "expansionName": "Screaming Nukealope",
+      "group": "其他官方扩",
+      "huntMonsterId": "screaming-nukealope",
+      "source": "用户拍摄规则页（第 30–31 页，印刷内容）",
+      "resourceDeck": "kingdom-death-monster-archive--screaming-antelope-resources",
+      "basicDeck": "kingdom-death-monster-archive--core-basic-resources",
+      "defaultDecks": [
+        "kingdom-death-monster-archive--core-basic-resources",
+        "kingdom-death-monster-archive--screaming-antelope-resources",
+        "screaming-nukealope--strange-resources",
+        "kingdom-death-monster-archive--core-strange-resources"
+      ],
+      "levels": [
+        {
+          "id": "level-2",
+          "name": "Level 2",
+          "level": 2,
+          "hunt": true,
+          "rule": {
+            "book": "Vignette of Death: Screaming Nukealope",
+            "title": "决战：尖啸核变羚羊",
+            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
+          },
+          "reward": {
+            "type": "automatic",
+            "inputs": [],
+            "steps": [
+              {
+                "op": "draw",
+                "deck": "basic",
+                "count": 4
+              },
+              {
+                "op": "draw",
+                "deck": "monster",
+                "count": 5
+              },
+              {
+                "op": "take",
+                "name": "网状抓手",
+                "deck": "screaming-nukealope--strange-resources",
+                "count": 1
+              },
+              {
+                "op": "note",
+                "text": "胜利后记录 +2 狩猎经验与 +1 武器熟练度。首次击败时，在巨石阵底部加入「巨石阵高温区」。"
+              }
+            ],
+            "source": "用户拍摄的规则页"
+          }
+        },
+        {
+          "id": "level-3",
+          "name": "Level 3",
+          "level": 3,
+          "hunt": true,
+          "rule": {
+            "book": "Vignette of Death: Screaming Nukealope",
+            "title": "决战：尖啸核变羚羊",
+            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
+          },
+          "reward": {
+            "type": "automatic",
+            "inputs": [],
+            "steps": [
+              {
+                "op": "draw",
+                "deck": "basic",
+                "count": 5
+              },
+              {
+                "op": "draw",
+                "deck": "monster",
+                "count": 6
+              },
+              {
+                "op": "take",
+                "name": "网状抓手",
+                "deck": "screaming-nukealope--strange-resources",
+                "count": 1
+              },
+              {
+                "op": "take",
+                "name": "Black Lichen",
+                "deck": "kingdom-death-monster-archive--core-strange-resources",
+                "count": 1
+              },
+              {
+                "op": "take",
+                "name": "裂变胰脏",
+                "deck": "screaming-nukealope--strange-resources",
+                "count": 1
+              },
+              {
+                "op": "note",
+                "text": "胜利后记录 +2 狩猎经验与 +1 武器熟练度。首次击败时，在巨石阵底部加入「巨石阵高温区」。"
+              },
+              {
+                "op": "note",
+                "text": "营地首次击败等级 3+ 且拥有「放血」发明时，由随机一名获胜幸存者获得「中和抗体」。"
+              }
+            ],
+            "source": "用户拍摄的规则页与确认的补注"
+          }
+        }
+      ]
+    },
+    {
       "id": "screaming-antelope",
       "name": "Screaming Antelope",
       "aliases": [
@@ -7121,6 +7239,19 @@
         "guid": "081bbd",
         "policy": "仅按规则最大指定奖励数量补足模板，不改变原随机牌库"
       }
+    },
+    "screaming-nukealope--strange-resources": {
+      "id": "screaming-nukealope--strange-resources",
+      "name": "尖啸核变羚羊奇特资源",
+      "kind": "strange",
+      "source": {
+        "file": "用户拍摄规则页（第 30–31 页，印刷内容）",
+        "path": "尖啸核变羚羊/奇特资源"
+      },
+      "cards": [
+        "screaming-nukealope--strange-resources:0",
+        "screaming-nukealope--strange-resources:1"
+      ]
     }
   },
   "cards": {
@@ -13346,6 +13477,22 @@
       "col": 9,
       "row": 0,
       "sourceCardId": 527909
+    },
+    "screaming-nukealope--strange-resources:0": {
+      "id": "screaming-nukealope--strange-resources:0",
+      "name": "网状抓手",
+      "deck": "screaming-nukealope--strange-resources",
+      "sheet": "screaming-nukealope--webbed-grabber",
+      "col": 0,
+      "row": 0
+    },
+    "screaming-nukealope--strange-resources:1": {
+      "id": "screaming-nukealope--strange-resources:1",
+      "name": "裂变胰脏",
+      "deck": "screaming-nukealope--strange-resources",
+      "sheet": "screaming-nukealope--fission-pancreas",
+      "col": 0,
+      "row": 0
     }
   },
   "sheets": {
@@ -13942,6 +14089,20 @@
       "w": 1,
       "h": 1,
       "aspect": 0.645161
+    },
+    "screaming-nukealope--webbed-grabber": {
+      "file": "assets/loot/hd/nukealope-webbed-grabber.jpg",
+      "w": 1,
+      "h": 1,
+      "aspect": 0.645,
+      "localPhoto": true
+    },
+    "screaming-nukealope--fission-pancreas": {
+      "file": "assets/loot/hd/nukealope-fission-pancreas.jpg",
+      "w": 1,
+      "h": 1,
+      "aspect": 0.645,
+      "localPhoto": true
     }
   },
   "warnings": [],

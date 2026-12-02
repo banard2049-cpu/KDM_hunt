@@ -53,15 +53,21 @@
  const cardRotation=()=>{const n=Number(store.cardRotation)||0;return ((Math.round(n/90)*90)%360+360)%360;};
  // Both displays travel in the snapshot, and the second screen only redraws when
  // the revision changes — so flipping one bumps the battle it belongs to.
- function setDisplay(patch){
+ function setDisplay(patch,refresh=render){
   if(data&&store.active&&store.sessions[store.active]){const s=store.sessions[store.active];s.display={boardScale:DEFAULT_BOARD,cardScale:DEFAULT_CARD,...s.display,...patch};s.revision=(s.revision||0)+1;}
-  save();render();publish();
+  save();refresh();publish();
  }
  function setShowStart(on){store.showStart=on===true;setDisplay({showStart:showStart()});}
  function setSwapped(on){store.swapped=on===true;setDisplay({swapped:swapped()});}
  function setCardRotation(next){store.cardRotation=next;setDisplay({cardRotation:cardRotation()});}
  function setAlign(next){store.align=ALIGN_MODES.includes(next)?next:ALIGN_DEFAULT;setDisplay({align:align()});}
  function setShowRulebook(on){store.showRulebook=on===true;setDisplay({showRulebook:showRulebook()});}
+ function setCardFace(id,active){
+  const cardFaces={...current()?.display?.cardFaces};
+  if(active)cardFaces[id]=true;
+  else delete cardFaces[id];
+  setDisplay({cardFaces},renderCards);
+ }
  // Crop one cell from the sheet using its natural pixel dimensions.
  async function paintThumbs(root){
   for(const image of root.querySelectorAll('[data-sd-photo]')){
@@ -193,11 +199,30 @@
   rulebookButton.setAttribute('aria-pressed',String(showRulebook()));
   rulebookButton.setAttribute('aria-label',`第二屏幕当前显示${showRulebook()?'Boss 规则书':'决战版图'}，点按切换到${showRulebook()?'决战版图':'Boss 规则书'}`);
   poolUI(s);
-  const cardCount=V.render($('lootShowdownGallery'),s&&!blocked?renderSnapshot(s):null,{cardsOnly:true});
-  $('lootShowdownCards').hidden=!cardCount;
+  renderCards();
   if(!s){$('sdBattleLabel').textContent='开始战斗后，可在这里控制第二屏幕。';$('sdBoardSize').value=pct(DEFAULT_BOARD);$('sdCardSize').value=pct(DEFAULT_CARD);return;}
   const {boss,level}=E.context(data,s);$('sdBattleLabel').textContent=`${boss.displayName||boss.name} · ${level.name} · 随机地形 ${s.random.length} 张`;
   $('sdBoardSize').value=pct(Number(s.display?.boardScale)||DEFAULT_BOARD);$('sdCardSize').value=pct(Number(s.display?.cardScale)||DEFAULT_CARD);
+ }
+ // The preview uses 4px grid rows and a 10px gap beneath each item.
+ const previewObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+  for(const {target,borderBoxSize} of entries){
+   const height=borderBoxSize?.[0]?.blockSize??target.offsetHeight;
+   target.style.setProperty('--loot-preview-span',Math.ceil((height+10)/4));
+  }
+ }):null;
+ function renderCards(){
+  const s=current();
+  const gallery=$('lootShowdownGallery');
+  const cardCount=V.render(gallery,s&&!blocked?renderSnapshot(s):null,{cardsOnly:true,onCardFlip:setCardFace});
+  $('lootShowdownCards').hidden=!cardCount;
+  if(!previewObserver)return;
+  const preview=$('lootBattlePreview');
+  previewObserver.disconnect();
+  preview.classList.toggle('packed',!!cardCount);
+  if(!cardCount)return;
+  previewObserver.observe(preview.querySelector('details'));
+  for(const card of gallery.querySelectorAll('.sd-card'))previewObserver.observe(card);
  }
  function renderSnapshot(s){
   const snapshot=E.snapshot(data,s),photos={};
