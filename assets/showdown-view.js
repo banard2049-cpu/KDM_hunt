@@ -41,10 +41,37 @@
   let hd=false;try{hd=localStorage.getItem('kdm-rulebook-version')==='hd';}catch(_){}
   return [...((hd&&r.hdFiles)||r.files||[r.file].filter(Boolean))];
  }
- function face(c){return c?.file?`<span class="sd-face" role="img" aria-label="${esc(c.name)}" style="background-image:url('${esc(c.file)}');background-size:${(c.w||1)*100}% ${(c.h||1)*100}%;background-position:${c.w>1?c.col*100/(c.w-1):0}% ${c.h>1?c.row*100/(c.h-1):0}%"></span>`:`<div class="sd-missing">${esc(c?.name)}<br>卡图资料缺失</div>`;}
+ function face(c){
+  if(c?.photo)return `<span class="sd-face sd-photo"><img src="${esc(c.photo)}" alt="${esc(c.name)}"></span>`;
+  return c?.file?`<span class="sd-face" role="img" aria-label="${esc(c.name)}" style="background-image:url('${esc(c.file)}');background-size:${(c.w||1)*100}% ${(c.h||1)*100}%;background-position:${c.w>1?c.col*100/(c.w-1):0}% ${c.h>1?c.row*100/(c.h-1):0}%"></span>`:`<div class="sd-missing">${esc(c?.name)}<br>卡图资料缺失</div>`;
+ }
+ const sheetSizes=new Map();
+ function sheetSize(file){
+  if(!sheetSizes.has(file)){
+   sheetSizes.set(file,new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>resolve({w:img.naturalWidth,h:img.naturalHeight,url:img.src});
+    img.onerror=()=>resolve(null);
+    img.src=file;
+   }));
+  }
+  return sheetSizes.get(file);
+ }
+ async function fitFace(container,card){
+  if(!card.file)return;
+  const art=container.querySelector('.sd-face');
+  if(!art)return;
+  const size=await sheetSize(card.file);
+  if(!size?.w||!size.h)return;
+  const width=size.w/(card.w||1),height=size.h/(card.h||1);
+  art.style.setProperty('--sd-face-ratio',width/height);
+ }
  // The viewport is cropped to the 22x16 cell field itself, so the artwork sits
  // flush in its panel with no coordinate gutter and no row/column numbers.
- function board(s){const l=s.level,map=l.map?.image||l.mapImage||'assets/board/showdown-board.jpg';
+ // Keep the previous board path as a runtime fallback for older asset bundles;
+ // the new crop is the default for fresh installs.
+ const DEFAULT_BOARD_IMAGE='assets/board/showdown-board-final.jpg',LEGACY_BOARD_IMAGE='assets/board/showdown-board.jpg';
+ function board(s){const l=s.level,map=l.map?.image||l.mapImage||DEFAULT_BOARD_IMAGE;
  // The whole setup highlight — start squares, monster footprint and pinned
  // terrain — rides on one flag the 「显示初始位置」 button writes into the snapshot.
  const showStart=showZones(s);
@@ -74,7 +101,44 @@
   return `<div class="sd-rulebook"><div class="sd-rule-pages">${pages.map((file,i)=>`<button class="sd-rule-page" data-sd-rule="${i}" aria-label="放大 ${esc(title)} 规则页 ${i+1}"><img src="${esc(file)}" alt="${esc(title)} 规则页 ${i+1}"></button>`).join('')}</div></div>`;
  }
  function ruleMissing(){const p=document.createElement('p');p.className='sd-rule-note';p.textContent='这一页的规则原图不在本机资源里，请翻看其他页面或实体规则书。';return p;}
- function render(target,s){if(!s){target.textContent='选择 Boss 和等级后展示决战布场。';return;}const l=s.level,zoom=[];target.style.setProperty('--sd-board-scale',Math.max(.5,Math.min(2,Number(s.display?.boardScale)||DEFAULT_BOARD_SCALE)));target.style.setProperty('--sd-card-width',Math.round(CARD_BASE*Math.max(.5,Math.min(2,Number(s.display?.cardScale)||DEFAULT_CARD_SCALE)))+'px');
+ function cardList(s){
+  const l=s.level,catalog=window.ShowdownTerrain,seenNames=new Set(),seenPhotos=new Set(),terrain=[];
+  for(const t of [...l.fixed,...l.unfixed,...l.special.filter(t=>t.card),...s.random]){
+   if(t.photoId){
+    if(seenPhotos.has(t.photoId))continue;
+    seenPhotos.add(t.photoId);
+    const src=s.terrainPhotos?.[t.photoId];
+    const photo=typeof src==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)?src:null;
+    terrain.push({name:t.name,photo});
+    continue;
+   }
+   const original=t.card||{},name=t.name||original.name;
+   const card=catalog?.byId[original.id]||catalog?.byName[name]||{name:name||'地形介绍卡',missing:true};
+   if(seenNames.has(card.name))continue;
+   seenNames.add(card.name);
+   terrain.push(card);
+  }
+  return [l.basicAction,l.info,...(l.starting||[]),...terrain,...(s.terrainStart||[])].filter(Boolean);
+ }
+ function cards(list){
+  return `<div class="sd-cards">${list.map((c,i)=>`<article class="sd-card"><button type="button" data-sd-zoom="${i}" aria-label="放大 ${esc(c.name)}">${face(c)}</button></article>`).join('')}</div>`;
+ }
+ function bindCards(target,list,fitPreviews=false){
+  target.querySelectorAll('[data-sd-zoom]').forEach(el=>{
+   const card=list[+el.dataset.sdZoom];
+   if(fitPreviews)fitFace(el,card);
+   el.onclick=()=>fitFace(modal(face(card),card.name),card);
+  });
+ }
+ function render(target,s,{cardsOnly=false}={}){
+  if(!s){target.textContent=cardsOnly?'':'选择 Boss 和等级后展示决战布场。';return;}
+  const l=s.level,everyCard=cardList(s);
+  if(cardsOnly){
+   target.innerHTML=everyCard.length?cards(everyCard):'';
+   bindCards(target,everyCard,true);
+   return everyCard.length;
+  }
+  target.style.setProperty('--sd-board-scale',Math.max(.5,Math.min(2,Number(s.display?.boardScale)||DEFAULT_BOARD_SCALE)));target.style.setProperty('--sd-card-width',Math.round(CARD_BASE*Math.max(.5,Math.min(2,Number(s.display?.cardScale)||DEFAULT_CARD_SCALE)))+'px');
  // 旋转卡牌区 turns each card a quarter turn at a time without changing the card:
  // the same card, the same area, only lying on its side — a turned card is as wide as
  // the upright card is tall. The turn lives on the art inside each card box and the
@@ -83,37 +147,27 @@
  const angle=cardRotation(s),align=alignOf(s);
  if(target.classList){target.classList.toggle('sd-swapped',swappedView(s));target.classList.toggle('sd-card-rotated',angle!==0);target.classList.toggle('sd-card-sideways',angle===90||angle===270);for(const mode of ALIGN_MODES)target.classList.toggle('sd-align-'+mode,align===mode);}
  target.style.setProperty('--sd-card-angle',`${angle}deg`);
- // Cards are read from their art alone: no visible caption, the name stays in
- // the accessible label (and in the enlarged view's heading).
- function cards(list){return `<div class="sd-cards">${list.filter(Boolean).map(c=>{const i=zoom.push(c)-1;return `<article class="sd-card"><button data-sd-zoom="${i}" aria-label="放大 ${esc(c.name)}">${face(c)}</button></article>`;}).join('')}</div>`;}
- const introduction=t=>{
-  const catalog=window.ShowdownTerrain,original=t.card||{},c=catalog?.byId[original.id]||catalog?.byName[t.name||original.name];
-  return c||{name:t.name||original.name||'地形介绍卡',missing:true};
- };
- // Fixed, assigned, special and random terrain all share one flat card run, so
- // the origin on the board is the only thing that distinguishes them. Same-name
- // terrain (a tile placed twice, or drawn again) is shown once.
- const seenName=new Set();
- const terrain=[...l.fixed,...l.unfixed,...l.special.filter(t=>t.card),...s.random].map(introduction).filter(c=>!c.name||(seenName.has(c.name)?false:(seenName.add(c.name),true)));
  const warning=[...(l.warnings||[]),...(s.drawWarnings||[])].join('\n').trim();
  // Warnings are the only thing left under the board, and only when there are any:
  // the map panel stays a clean map, the legend lives with the cards.
  const notes=warning?`<div class="sd-board-notes"><div class="sd-warning">${esc(warning)}</div></div>`:'';
  const legend=`<div class="sd-legend">${showZones(s)?'<span style="--color:#459cff">全部合法狩猎者起始格</span>':''}<span style="--color:#e46563">怪物起始占地</span><span style="--color:#dea94b">固定地形高亮</span></div>`;
- // One ungrouped sequence, in reading order: basic action, monster info,
- // starting traits, every terrain introduction card, terrain-borne starting cards.
- const everyCard=[l.basicAction,l.info,...(l.starting||[]),...terrain,...(s.terrainStart||[])].filter(Boolean);
  // 「显示Boss规则书」 only trades the map for the rule pages: the panel keeps its place,
  // its size and its warnings, and the card column beside it is drawn exactly as it is
  // while the board is up.
  const inRules=showRulebook(s),pages=inRules?rulePages(l):[];
  target.innerHTML=`<div class="sd-layout"><div class="sd-board-wrap"><div class="sd-board-stage">${inRules?ruleStage(s):board(s)}</div>${notes}</div><aside class="sd-card-sidebar" aria-label="决战卡牌"><div class="sd-sidebar-content"><div class="sd-heading"><h2>${esc(s.boss.name)} · ${esc(l.name)}</h2><span>${inRules?'Boss 规则书':'决战布场'}</span></div>${legend}<div class="sd-stats">${Object.entries(l.stats||{}).map(([k,v])=>`<div class="sd-stat">${labels[k]||esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>${cards(everyCard)}</div></aside></div>`;
- target.querySelectorAll('[data-sd-zoom]').forEach(el=>el.onclick=()=>modal(face(zoom[+el.dataset.sdZoom]),zoom[+el.dataset.sdZoom].name));
+ const boardArt=target.querySelector?.('.sd-board image');
+ if(boardArt?.addEventListener)boardArt.addEventListener('error',()=>{
+  boardArt.setAttribute('href',LEGACY_BOARD_IMAGE);
+  boardArt.setAttributeNS?.('http://www.w3.org/1999/xlink','xlink:href',LEGACY_BOARD_IMAGE);
+ },{once:true});
+ bindCards(target,everyCard);
  target.querySelectorAll('[data-sd-rule]').forEach(el=>el.onclick=()=>{const file=pages[+el.dataset.sdRule];if(file)modal(`<img src="${esc(file)}" alt="${esc(l.rule?.title||'Boss 规则书')}">`,l.rule?.title||'Boss 规则书');});
  // A rule page the bundle does not carry is dropped instead of left as a broken frame.
  target.querySelectorAll('.sd-rule-page').forEach(frame=>{const img=frame.querySelector('img');if(img)img.onerror=()=>frame.replaceWith(ruleMissing());});
  }
- function modal(html,title){let d=document.getElementById('sdModal');if(!d){d=document.createElement('dialog');d.id='sdModal';d.className='sd-modal';document.body.append(d);}d.innerHTML=`<button aria-label="关闭">关闭</button><h3>${esc(title)}</h3>${html}`;d.querySelector('button').onclick=()=>d.close();d.showModal();}
+ function modal(html,title){let d=document.getElementById('sdModal');if(!d){d=document.createElement('dialog');d.id='sdModal';d.className='sd-modal';document.body.append(d);}d.innerHTML=`<button aria-label="关闭">关闭</button><h3>${esc(title)}</h3>${html}`;d.querySelector('button').onclick=()=>d.close();d.showModal();return d;}
  /* Board geometry. The board keeps its own aspect ratio, is centred in its panel,
     and never grows past the screen: 100% is the resting size that leaves the card
     panel its usual share, the default is 170% (DEFAULT_BOARD_SCALE above), and the
@@ -163,5 +217,5 @@
   else target.style.removeProperty('--sd-grid-columns');
   set('--sd-board-w',width+'px');set('--sd-board-h',Math.round(width/ratio)+'px');
  }
- window.ShowdownView={render,layout,esc};
+ window.ShowdownView={render,layout,esc,sheetSize};
 })();

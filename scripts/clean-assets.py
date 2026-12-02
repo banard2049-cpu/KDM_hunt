@@ -19,6 +19,11 @@ def inside(relative):
 
 
 def main():
+    board = inside('assets/board/showdown-board-final.jpg')
+    if not board.exists():
+        board.parent.mkdir(parents=True, exist_ok=True)
+        board.write_bytes((ROOT / 'tools/assets/showdown-board-standard.jpg').read_bytes())
+
     generated = 0
     for plan in PLAN:
         source, target = inside(plan['source']), inside(plan['target'])

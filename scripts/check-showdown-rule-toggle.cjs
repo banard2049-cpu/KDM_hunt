@@ -12,8 +12,11 @@ const root = path.resolve(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/showdown.json'), 'utf8'));
 const uiSource = fs.readFileSync(path.join(root, 'assets/showdown-ui.js'), 'utf8');
 const viewSource = fs.readFileSync(path.join(root, 'assets/showdown-view.js'), 'utf8');
+const terrainSource = fs.readFileSync(path.join(root, 'assets/showdown-terrain.js'), 'utf8');
+const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const sheet = fs.readFileSync(path.join(root, 'assets/showdown.css'), 'utf8');
 const E = require('../assets/showdown-engine.js');
+assert.match(indexSource, /showdown-terrain\.js[^>]*><\/script>\s*<script src="assets\/showdown-view\.js"/, 'the host loads the verified terrain faces before rendering cards');
 
 // ---- markup: the switch is part of the second-screen icon row and opens on the board
 const controlRow = (uiSource.match(/page\.innerHTML=`([\s\S]*?)`;/) || [])[1] || '';
@@ -54,10 +57,12 @@ function viewTarget(id){
   return el;
 }
 function viewer(hd){
-  const ctx = { ShowdownTerrain: { version: 'test', byId: {}, byName: {} } };
+  const ctx = {};
   ctx.window = ctx;
   if (hd !== undefined) ctx.localStorage = { getItem: k => (k === 'kdm-rulebook-version' ? (hd ? 'hd' : 'standard') : null) };
-  vm.runInContext(viewSource, vm.createContext(ctx));
+  vm.createContext(ctx);
+  vm.runInContext(terrainSource, ctx);
+  vm.runInContext(viewSource, ctx);
   return ctx;
 }
 const standard = viewer(false), high = viewer(true), bare = viewer();
@@ -135,7 +140,7 @@ const fetch = async (url, options) => {
 };
 const window = {
   ShowdownEngine: E,
-  ShowdownView: { esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), render(){}, layout(){} },
+  ShowdownView: standard.ShowdownView,
   KDMLoot: { currentBattle: async () => null, show(){} },
   localStorage,
 };
@@ -149,9 +154,20 @@ const settle = async () => { for (let i = 0; i < 4; i++) await new Promise(resol
   const button = el('sdRulebook');
   const snap = () => window.KDMShowdown.snapshot({ battleId: 'sb1' });
   const saved = () => JSON.parse(memory.get('kdm-showdown-official-v1'));
+  const gallery = el('lootShowdownGallery');
+  const galleryPanel = el('lootShowdownCards');
+  const assertGalleryMatches = () => {
+    assert.equal(galleryPanel.hidden, false, 'the host displays the battle cards');
+    const viewer = draw(standard, published.at(-1), {});
+    assert.ok(gallery.innerHTML.includes('sd-face'), 'the host draws card art');
+    assert.ok(viewer.innerHTML.includes(gallery.innerHTML), 'the host and second screen draw the same cards in the same order');
+    assert.doesNotMatch(gallery.innerHTML, /sd-board|sd-rule-pages/, 'the host gallery only contains cards');
+  };
 
+  assert.equal(galleryPanel.hidden, true, 'the gallery is hidden before a battle');
   await window.KDMShowdown.battle({ id: 'sb1', bossId: 'white-lion', levelId: 'level-2' });
   await settle();
+  assertGalleryMatches();
   assert.equal(button.disabled, false, 'the switch unlocks with a battle');
   assert.equal(button.getAttribute('data-icon'), 'board', 'it opens on the showdown board');
   assert.equal(button.getAttribute('title'), '显示决战版图 · 点按换成 Boss 规则书', 'and says so on hover');
@@ -193,6 +209,47 @@ const settle = async () => { for (let i = 0; i < 4; i++) await new Promise(resol
   const untouchedView = viewTarget('viewer');
   standard.ShowdownView.render(untouchedView, E.snapshot(data, untouched));
   assert.ok(untouchedView.innerHTML.includes('class="sd-board"'), 'a battle saved before the button existed still draws the board');
+
+  const previousCards = gallery.innerHTML;
+  const session = snap();
+  const usedNames = new Set([...session.taken, ...session.random].map(c => c.name));
+  const replacement = E.poolCards(data, session).find(c => !usedNames.has(c.name));
+  const selections = [replacement, ...session.random.slice(1)].map(c => ({ value: c.id }));
+  const terrainPanel = el('lootRewardModule')._appended[0];
+  terrainPanel.querySelectorAll = selector => selector === '[data-sd-terrain]' ? selections : [];
+  el('sdApplyTerrain').onclick();
+  await settle();
+  assert.notEqual(gallery.innerHTML, previousCards, 'choosing a different terrain refreshes the host cards');
+  assertGalleryMatches();
+
+  await window.KDMShowdown.battle({ id: 'sb2', bossId: 'watcher', levelId: 'level-1' });
+  await settle();
+  assertGalleryMatches();
+  const sample = structuredClone(published.at(-1));
+  Object.assign(sample.level.basicAction, { file: 'atlas-a', w: 5, h: 4 });
+  Object.assign(sample.level.info, { file: 'atlas-b', w: 2, h: 3 });
+  standard.Image = class {
+    set src(file) {
+      this.naturalWidth = file === 'atlas-a' ? 4000 : 700;
+      this.naturalHeight = file === 'atlas-a' ? 4960 : 1800;
+      this.onload();
+    }
+  };
+  const ratios = [];
+  const faces = [0, 1].map(i => ({
+    dataset: { sdZoom: String(i) },
+    querySelector: () => ({ style: { setProperty(name, value) {
+      assert.equal(name, '--sd-face-ratio');
+      ratios[i] = value;
+    } } })
+  }));
+  const preview = viewTarget('preview');
+  preview.querySelectorAll = selector => selector === '[data-sd-zoom]' ? faces : [];
+  standard.ShowdownView.render(preview, sample, { cardsOnly: true });
+  await settle();
+  assert.deepEqual(ratios, [800 / 1240, 350 / 600], 'each host card uses the natural width and height of its own atlas cell');
+  await window.KDMShowdown.battle(null);
+  assert.equal(galleryPanel.hidden, true, 'leaving the battle hides the host gallery');
 
   console.log('Passed: 显示决战版图 is the second-screen switch that trades the board panel for the level\'s Boss rulebook (board by default, remembered, published on every press) while the card column keeps showing the battle, and the viewer draws either panel from that one snapshot flag.');
 })().catch(e => { console.error(e); process.exit(1); });

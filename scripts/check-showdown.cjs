@@ -14,7 +14,14 @@ for(const b of data.bosses){assert.deepEqual(b.levels.map(l=>l.id),loot.bosses.f
 const boardAsset=path.join(root,'assets/board/showdown-board.jpg');
 assert.ok(fs.existsSync(boardAsset),'showdown board art missing');
 assert.ok(fs.statSync(boardAsset).size>50000,'showdown board art looks truncated');
-assert.ok(fs.readFileSync(path.join(root,'assets/showdown-view.js'),'utf8').includes('assets/board/showdown-board.jpg'),'showdown view no longer draws the board art');
+// The new crop is the default, while the previous board remains available as a
+// compatibility fallback for older asset bundles.
+const finalBoardAsset=path.join(root,'assets/board/showdown-board-final.jpg');
+assert.ok(fs.existsSync(finalBoardAsset),'final showdown board art missing');
+assert.ok(fs.statSync(finalBoardAsset).size>50000,'final showdown board art looks truncated');
+const viewerSource=fs.readFileSync(path.join(root,'assets/showdown-view.js'),'utf8');
+assert.ok(viewerSource.includes('assets/board/showdown-board-final.jpg'),'showdown view does not use the cropped board by default');
+assert.ok(viewerSource.includes('assets/board/showdown-board.jpg'),'legacy showdown board fallback was removed');
 const pro=E.create(data,'white-lion','prologue','pro');assert.equal(pro.random.length,0);assert.equal(pro.taken.length,0);
 const lion=E.create(data,'white-lion','level-2','lion',['Core'],()=>.5);assert.equal(lion.taken.length,1);assert.equal(lion.taken[0].name,'2 Tall Grass');assert.equal(lion.random.length,2);
 assert.ok(E.context(data,lion).level.zones[0].cells.length>5,'Use full start area rather than TTS playerPositions');
@@ -48,7 +55,6 @@ assert.equal(E.snapshot(data,picked).display.boardScale,shipped,'a fresh battle 
 assert.equal(E.snapshot(data,picked).display.cardScale,cardDefault,'a fresh battle must open at the default card size');
 assert.equal(E.snapshot(data,{...picked,display:{boardScale:1,cardScale:1}}).display.boardScale,1,'a battle that chose 100% must keep it');
 assert.equal(E.snapshot(data,{...picked,display:{boardScale:1,cardScale:1}}).display.cardScale,1,'a battle that chose 100% cards must keep it');
-const viewerSource=fs.readFileSync(path.join(root,'assets/showdown-view.js'),'utf8');
 assert.match(viewerSource,/const DEFAULT_BOARD_SCALE=1\.7/,'the viewer must open at the same default board size');
 assert.match(viewerSource,/const DEFAULT_CARD_SCALE=1\.5/,'the viewer must open at the same default card size');
 const scaled=E.resize(picked,'boardScale',.1);assert.equal(E.snapshot(data,scaled).display.boardScale,1.8);assert.deepEqual(scaled.random,picked.random);
@@ -62,6 +68,7 @@ const viewContext={window:{}};require('node:vm').runInNewContext(fs.readFileSync
 require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/showdown-view.js'),'utf8'),viewContext);
 const legacy=E.snapshot(data,lion);legacy.level.fixed[0].card={name:'2 Tall Grass',file:'wrong-terrain-tile.png'};legacy.random[0].card={name:legacy.random[0].name,file:'wrong-random-tile.png'};
 const target={style:{setProperty(){}},querySelectorAll(){return [];}};viewContext.window.ShowdownView.render(target,legacy);
+assert.ok(target.innerHTML.includes('assets/board/showdown-board-final.jpg'),'default showdown render does not use the cropped board');
 // A battle that never touched the controls renders at the shipped defaults: the
 // viewer must put those numbers on the panel even when the snapshot is silent.
 const painted={},recording={style:{setProperty(n,v){painted[n]=v;},getPropertyValue(n){return painted[n]||'';}},querySelectorAll(){return [];},querySelector(){return null;}};

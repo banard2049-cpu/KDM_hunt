@@ -21,12 +21,53 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px}he
 
 .loot-rule-grid{justify-content:flex-end}.loot-rule-preview{width:280px;overflow:hidden}.loot-rule-preview{--rule-height:360px;align-items:center}.loot-rule-frame{display:block;position:relative;overflow:hidden;flex:none;width:100%;max-width:calc(var(--rule-height)*var(--rule-aspect,.714));aspect-ratio:var(--rule-aspect,.714)}.loot-rule-frame img{display:block;position:absolute;top:0;right:0;width:100%;height:100%;max-width:none}.loot-rule-frame img.wide-img{width:200%}.loot-modal{width:min(96vw,1600px);max-height:96vh}.loot-modal .loot-rule-full{max-height:88vh;object-fit:contain}.loot-quality-side{margin-top:18px}
 
-@media(min-width:761px){.loot-reward{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;align-items:start}.loot-reward>.loot-heading,.loot-reward>#lootRewardDescription,.loot-reward>#lootRuleSource,.loot-reward>#lootConditions,.loot-reward>.row,.loot-reward>#lootRolls,.loot-reward>#lootNotes{grid-column:1}.loot-reward>details{grid-column:2;grid-row:1 / span 7;display:block}.loot-reward>details>summary{display:none}.loot-reward .loot-rule-grid{display:flex;flex-direction:column;align-items:stretch;margin:0}.loot-reward .loot-rule-preview{width:100%;border:0;background:none;padding:0;overflow:hidden}.loot-reward .loot-rule-frame{max-width:none;cursor:zoom-in}.loot-reward .loot-rule-preview>span:not(.loot-rule-frame){display:none}}
+.loot-showdown-cards{margin:16px 0;padding-top:14px;border-top:1px solid #493c4d}
+.loot-showdown-cards h3{margin:0 0 8px;font-size:15px;color:#d5c08a}
+.loot-showdown-cards .sd-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.loot-showdown-cards .sd-card{box-sizing:border-box;max-width:330px;padding:0;overflow:hidden}
+.loot-showdown-cards .sd-card button{border:0;border-radius:0;cursor:zoom-in}
+.loot-showdown-cards .sd-card button:focus-visible{outline-offset:-3px}
+.loot-showdown-cards .sd-face{aspect-ratio:var(--sd-face-ratio,.714)}
+.loot-showdown-cards .sd-face.sd-photo{aspect-ratio:auto}
+.loot-showdown-cards .sd-face.sd-photo img{height:auto}
+.loot-reward-content{clear:both;padding-top:14px;border-top:1px solid #493c4d}
+
+@media(min-width:761px){
+  #lootBattle{container:loot-battle / inline-size}
+  .loot-reward{
+    --loot-card-gap:10px;
+    --loot-card-columns:1;
+    --loot-side-width:min(50%,calc((330px + var(--loot-card-gap)) * var(--loot-card-columns)));
+    display:flow-root;
+  }
+  .loot-reward>details{float:right;display:block;width:calc(100% - var(--loot-side-width));margin:0 0 var(--loot-card-gap)}
+  .loot-reward>details>summary{display:none}
+  .loot-reward .loot-rule-grid{display:flex;flex-direction:column;align-items:stretch;margin:0}
+  .loot-reward .loot-rule-preview{width:100%;border:0;background:none;padding:0;overflow:hidden}
+  .loot-reward .loot-rule-frame{max-width:none;cursor:zoom-in}
+  .loot-reward .loot-rule-preview>span:not(.loot-rule-frame){display:none}
+
+  /* Cards start beside the rulebook and fill the space below it as it opens. */
+  .loot-showdown-cards{margin:0;padding:0;border:0}
+  .loot-showdown-cards h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .loot-showdown-cards .sd-cards{display:block}
+  .loot-showdown-cards .sd-card{float:left;width:calc(var(--loot-side-width) / var(--loot-card-columns) - var(--loot-card-gap));margin:0 var(--loot-card-gap) var(--loot-card-gap) 0}
+
+  /* Widen the left column by returning whole card columns to it. */
+  @container loot-battle (min-width:1154px){.loot-reward{--loot-card-columns:2}}
+  @container loot-battle (min-width:1714px){.loot-reward{--loot-card-columns:3}}
+  @container loot-battle (min-width:2274px){.loot-reward{--loot-card-columns:4}}
+  @container loot-battle (min-width:2834px){.loot-reward{--loot-card-columns:5}}
+}
 
 .loot-optional-resource{display:flex;align-items:flex-start;gap:6px;line-height:1.5}.loot-optional-resource input{flex:none;margin-top:4px}
 /* Optional switches (resources) sit under the export row, as one
    left-aligned column of checkboxes. */
 .loot-optional-switches{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #493c4d}
+.loot-deck-edit{margin-top:10px}
+#lootDecksEdit{width:100%}
+.loot-photo{display:grid;place-items:center;overflow:hidden}
+.loot-photo img{display:block;width:100%;height:100%;object-fit:contain}
 
 .loot-deck-gallery{margin-top:18px;border-top:1px solid #504253;padding-top:14px}.loot-deck-gallery summary{cursor:pointer;font-size:16px;min-height:32px}.loot-deck-gallery .loot-card-caption button{background:#a25b3d;border-color:#d98760;color:#fff}.loot-deck-gallery .loot-card-caption button:hover{background:#b66b48}
 

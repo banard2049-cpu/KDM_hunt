@@ -45,6 +45,11 @@ node_modules/
 # --- Research / scratch ---
 .research-scratch/
 .npm-cache-tmp/
+/_iconbuild/
+
+# --- KDS Chinese bundle extraction (local scratch) ---
+.kds-scan/
+.kds-export/
 
 # --- Maintenance / development tools ---
 .maintenance/

@@ -1,0 +1,24 @@
+.deck-card-camera {
+  box-sizing: border-box;
+  width: min(90vw, 550px);
+  padding: 18px;
+  border: 1px solid #66536b;
+  border-radius: 8px;
+  background: #211c24;
+  color: #eee;
+}
+
+.deck-card-camera::backdrop { background: rgb(0 0 0 / 65%); }
+.deck-card-camera h2 { margin: 0 0 12px; font-size: 18px; }
+.deck-card-camera video {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #17151a;
+  border-radius: 5px;
+}
+.deck-card-camera p:empty { display: none; }
+.deck-card-camera-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.deck-card-camera-actions button:disabled { opacity: .55; cursor: default; }

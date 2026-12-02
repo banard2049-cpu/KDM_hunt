@@ -5,6 +5,8 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function() {
   'use strict';
   const copy = x => JSON.parse(JSON.stringify(x));
+  const entryCache = new WeakMap();
+  const customizationCache = new WeakMap();
   function integer(n, min=0, max=999) {
     if (!Number.isInteger(n) || n < min || n > max) throw new Error(`数量必须为 ${min}–${max} 的整数。`);
     return n;
@@ -15,7 +17,12 @@
   function create(data, bossId, levelId, id, source='manual', options={}) {
     const boss=data.bosses.find(b=>b.id===bossId), level=boss?.levels.find(l=>l.id===levelId);
     if(!level) throw new Error('找不到这个 Boss 或等级。');
-    return {schemaVersion:1,id,bossId,levelId,source,includeLumpOfAtnas:options.includeLumpOfAtnas===true,includePromoVermin:options.includePromoVermin===true,createdAt:Date.now(),piles:{},held:[],discarded:[],claimed:false,pending:null,rolls:[],notes:[],history:[]};
+    const s={schemaVersion:1,id,bossId,levelId,source,includeLumpOfAtnas:options.includeLumpOfAtnas===true,includePromoVermin:options.includePromoVermin===true,createdAt:Date.now(),piles:{},held:[],discarded:[],claimed:false,pending:null,rolls:[],notes:[],history:[]};
+    if(options.deckOverrides&&Object.keys(options.deckOverrides).length){
+      s.deckOverrides=copy(options.deckOverrides);
+      customization(data,s);
+    }
+    return s;
   }
   function context(data,s) {
     const boss=data.bosses.find(b=>b.id===s.bossId),level=boss?.levels.find(l=>l.id===s.levelId);
@@ -34,23 +41,82 @@
   function deckId(data,s,id) {
     const {boss}=context(data,s);
     const resolved=id==='basic'?boss.basicDeck:id==='monster'?boss.resourceDeck:id;
-    if(!data.decks[resolved])throw new Error('该 Boss 没有对应牌库。');
+    if(!Object.hasOwn(data.decks,resolved))throw new Error('该 Boss 没有对应牌库。');
     return resolved;
   }
   const coreVermin='kingdom-death-monster-archive--core-vermin';
-  const baseVermin=new Set(['Crab Spider','Cyclops Fly','Hissing Cockroach','Lonely Ant','Nightmare Tick','Sword Beetle']);
+  function optionalSetting(card) {
+    if(card.photoId)return null;
+    if(card.name==='Lump of Atnas')return 'includeLumpOfAtnas';
+    if(card.deck===coreVermin&&card.name==='Gibbering Haremite')return 'includePromoVermin';
+    return null;
+  }
+  function deckEntries(data,id) {
+    const deck=data.decks[id];
+    if(entryCache.has(deck))return entryCache.get(deck);
+    const groups=new Map();
+    for(const cid of deck.cards){
+      const card=data.cards[cid];
+      const key=JSON.stringify([card.name,card.sheet,card.col,card.row]);
+      if(!groups.has(key))groups.set(key,{card,ids:[]});
+      groups.get(key).ids.push(cid);
+    }
+    const entries=[...groups.values()];
+    entryCache.set(deck,entries);
+    return entries;
+  }
+  function customization(data,s) {
+    const settings=s.deckOverrides;
+    if(settings===undefined)return null;
+    const invalid=()=>new Error('自定义战利品牌组存档无效。');
+    if(!settings||typeof settings!=='object'||Array.isArray(settings))throw invalid();
+    if(!customizationCache.has(data))customizationCache.set(data,new WeakMap());
+    const cache=customizationCache.get(data);
+    if(cache.has(settings))return cache.get(settings);
+    const cards=new Map(),pools=new Map();
+    for(const [id,config] of Object.entries(settings)){
+      if(!Object.hasOwn(data.decks,id)||!config?.counts||typeof config.counts!=='object'||Array.isArray(config.counts)||!Array.isArray(config.cards))throw invalid();
+      const groups=new Map(deckEntries(data,id).map(group=>[group.card.id,group]));
+      const removed=new Set(),added=[];
+      for(const [cid,count] of Object.entries(config.counts)){
+        const group=groups.get(cid);
+        if(!group)throw invalid();
+        integer(count);
+        for(const removedId of group.ids.slice(count))removed.add(removedId);
+        for(let i=group.ids.length;i<count;i++){
+          const instanceId=`loot-copy:${cid}:${i}`;
+          cards.set(instanceId,{...group.card,id:instanceId});
+          added.push(instanceId);
+        }
+      }
+      const photoIds=new Set();
+      for(const photo of config.cards){
+        if(!photo||typeof photo.id!=='string'||!photo.id||photoIds.has(photo.id)||typeof photo.name!=='string'||!photo.name.trim())throw invalid();
+        integer(photo.count);
+        photoIds.add(photo.id);
+        for(let i=0;i<photo.count;i++){
+          const instanceId=`loot-photo:${id}:${photo.id}:${i}`;
+          cards.set(instanceId,{id:instanceId,deck:id,name:photo.name,photoId:photo.id,width:photo.width,height:photo.height});
+          added.push(instanceId);
+        }
+      }
+      pools.set(id,[...data.decks[id].cards.filter(cid=>!removed.has(cid)),...added]);
+    }
+    const result={cards,pools};
+    cache.set(settings,result);
+    return result;
+  }
+  function card(data,s,cid) {
+    return Object.hasOwn(data.cards,cid)?data.cards[cid]:customization(data,s)?.cards.get(cid);
+  }
   function cardEnabled(data,s,cid) {
-    const card=data.cards[cid];
-    if(s.includeLumpOfAtnas===false&&card.name==='Lump of Atnas')return false;
-    if(card.deck!==coreVermin||baseVermin.has(card.name))return true;
-    // These switches configure the core draw pool; source archives stay separate.
-    return card.name!=='Gibbering Haremite'||s.includePromoVermin!==false;
+    const setting=optionalSetting(card(data,s,cid));
+    return !setting||s[setting]!==false;
   }
   function deckCards(data,s,id) {
     id=deckId(data,s,id);
     // Missing option means a legacy battle: preserve its original full deck.
-    const deck=data.decks[id];
-    const cards=deck.cards;
+    const cards=customization(data,s)?.pools.get(id)||data.decks[id].cards;
     return cards.filter(cid=>cardEnabled(data,s,cid));
   }
   function pile(data,s,id,random) {
@@ -58,7 +124,10 @@
     if(!s.piles[id])s.piles[id]=shuffle(deckCards(data,s,id),random);
     return s.piles[id];
   }
-  function checkpoint(s) {const state=copy(s);delete state.history;return state;}
+  function checkpoint(s) {
+    const {history,deckOverrides,...state}=s;
+    return copy(state);
+  }
   function change(s,label,fn) {
     const next=copy(s);fn(next);next.history.push({label,state:checkpoint(s)});return next;
   }
@@ -71,26 +140,33 @@
   function namedDeck(data,s,name,preferred) {
     const {boss}=context(data,s);
     const candidates=preferred?[deckId(data,s,preferred)]:[...boss.defaultDecks,'kingdom-death-monster-archive--core-strange-resources','kingdom-death-monster-archive--core-rare-gear',...Object.keys(data.decks).filter(id=>!/(primal-tactics|tracks-of-death|all-gear)/.test(id))];
-    return [...new Set(candidates)].find(id=>(preferred||data.decks[id]?.kind!=='reserve')&&data.decks[id]?.cards.some(cid=>data.cards[cid].name===name));
+    return [...new Set(candidates)].find(id=>{
+      const deck=data.decks[id];
+      if(!deck||(!preferred&&deck.kind==='reserve'))return false;
+      const edited=customization(data,s)?.pools.get(id);
+      return deck.cards.some(cid=>data.cards[cid].name===name)||edited?.some(cid=>card(data,s,cid).name===name);
+    });
   }
   function takeInto(data,s,name,count,preferred,random) {
     integer(count);if(!count)return;
     const id=namedDeck(data,s,name,preferred);
     if(!id)throw new Error(`模组牌库缺少「${name}」，请查看规则并手动记录。`);
     const ids=[id,...Object.values(data.decks).filter(d=>d.reserveFor===id).map(d=>d.id)];
-    const matches=ids.flatMap(d=>pile(data,s,d,random).filter(cid=>data.cards[cid].name===name));
+    const matches=ids.flatMap(d=>pile(data,s,d,random).filter(cid=>card(data,s,cid).name===name));
     if(matches.length<count)throw new Error(`「${name}」剩余 ${matches.length} 张，需要 ${count} 张；已获得和已弃置的卡不会重新抽取。`);
-    for(const cid of matches.slice(0,count)){const p=s.piles[data.cards[cid].deck];p.splice(p.indexOf(cid),1);s.held.push(cid);}
+    for(const cid of matches.slice(0,count)){const p=s.piles[card(data,s,cid).deck];p.splice(p.indexOf(cid),1);s.held.push(cid);}
   }
   function draw(data,s,id,count,random=Math.random) {integer(count,1);return change(s,'补抽',n=>drawInto(data,n,id,count,random));}
   function take(data,s,cid,random=Math.random) {
-    const card=data.cards[cid];if(!card)throw new Error('卡牌不存在。');
-    return change(s,'指定拿牌',n=>{const p=pile(data,n,card.deck,random),i=p.indexOf(cid);if(i<0)throw new Error('这张卡已经获得或弃置，不能再次拿取。');p.splice(i,1);n.held.push(cid);});
+    const entry=card(data,s,cid);if(!entry)throw new Error('卡牌不存在。');
+    return change(s,'指定拿牌',n=>{const p=pile(data,n,entry.deck,random),i=p.indexOf(cid);if(i<0)throw new Error('这张卡不在本场剩余牌库中。');p.splice(i,1);n.held.push(cid);});
   }
   function discard(data,s,cid) {return change(s,'弃置',n=>{const i=n.held.indexOf(cid);if(i<0)throw new Error('这张卡不在已获得区域。');n.held.splice(i,1);n.discarded.push(cid);});}
   function undo(s) {
     if(!s.history.length)throw new Error('没有可撤销的操作。');
-    const next=copy(s.history[s.history.length-1].state);next.history=copy(s.history.slice(0,-1));return next;
+    const next=copy(s.history[s.history.length-1].state);next.history=copy(s.history.slice(0,-1));
+    if(s.deckOverrides)next.deckOverrides=copy(s.deckOverrides);
+    return next;
   }
   function prepare(data,s,inputs={},random=Math.random) {
     if(s.claimed)throw new Error('本场战后奖励已经领取。');
@@ -101,8 +177,8 @@
       if(input.type==='boolean'){if(typeof inputs[input.key]!=='boolean')throw new Error('请先选择：'+input.label);}
       else if(input.type==='deck'){if(!data.decks[inputs[input.key]]||data.decks[inputs[input.key]].kind!=='monster')throw new Error('请选择怪物资源牌库。');}
       else if(input.type==='card'){
-        const card=data.cards[inputs[input.key]],allowed=input.deck==='strange'?Object.values(data.decks).filter(d=>d.kind==='strange').map(d=>d.id):[deckId(data,s,input.deck)];
-        if(!card||!allowed.includes(card.deck)||!available(data,s,card.deck).includes(card.id))throw new Error('请选择剩余牌库中的卡牌：'+input.label);
+        const entry=card(data,s,inputs[input.key]),allowed=input.deck==='strange'?Object.values(data.decks).filter(d=>d.kind==='strange').map(d=>d.id):[deckId(data,s,input.deck)];
+        if(!entry||!allowed.includes(entry.deck)||!available(data,s,entry.deck).includes(entry.id))throw new Error('请选择剩余牌库中的卡牌：'+input.label);
       }
       else integer(inputs[input.key],input.min ?? 0,input.max ?? 99);
     }
@@ -140,7 +216,7 @@
       // Reserve chosen/named cards before random draws from the same pool.
       for(const op of [...n.pending.ops.filter(o=>o.op!=='draw'),...n.pending.ops.filter(o=>o.op==='draw')]) {
         if(op.op==='draw')drawInto(data,n,op.deck,op.count,random);
-        else if(op.op==='chosen'){const c=data.cards[op.cid],p=pile(data,n,c.deck,random),i=p.indexOf(c.id);if(i<0)throw new Error('所选卡牌已被获得或弃置，请使用其他剩余实例。');p.splice(i,1);n.held.push(c.id);}
+        else if(op.op==='chosen'){const c=card(data,n,op.cid),p=pile(data,n,c.deck,random),i=p.indexOf(c.id);if(i<0)throw new Error('所选卡牌已被获得或弃置，请使用其他剩余实例。');p.splice(i,1);n.held.push(c.id);}
         else takeInto(data,n,op.name,op.count,op.deck,random);
       }
       n.rolls.push(...n.pending.rolls);n.notes.push(...n.pending.notes);n.rewardInputs=copy(n.pending.inputs);n.claimed=true;n.pending=null;
@@ -150,16 +226,23 @@
   function available(data,s,id) {id=deckId(data,s,id);return (s.piles[id] || deckCards(data,s,id)).slice();}
   function validate(data,s) {
     context(data,s);
+    customization(data,s);
     for(const key of ['includeLumpOfAtnas','includePromoVermin'])if(s[key]!==undefined&&typeof s[key]!=='boolean')throw new Error('战斗的可选资源设置无效。');
     const seen=new Set();
+    const required=new Map();
     for(const [id,remaining] of Object.entries(s.piles)){
-      if(!data.decks[id])throw new Error('存档包含未知牌库。');
-      for(const cid of remaining){if(data.cards[cid]?.deck!==id||!deckCards(data,s,id).includes(cid)||seen.has(cid))throw new Error('存档牌库无效。');seen.add(cid);}
+      if(!Object.hasOwn(data.decks,id))throw new Error('存档包含未知牌库。');
+      const members=new Set(deckCards(data,s,id));
+      required.set(id,members);
+      for(const cid of remaining){if(!members.delete(cid)||seen.has(cid))throw new Error('存档牌库无效。');seen.add(cid);}
     }
-    for(const cid of [...s.held,...s.discarded]){if(!data.cards[cid]||seen.has(cid)||!s.piles[data.cards[cid].deck])throw new Error('存档卡牌重复或不存在。');seen.add(cid);}
-    for(const cid of seen)if(!deckCards(data,s,data.cards[cid].deck).includes(cid))throw new Error('存档包含未启用的可选资源。');
-    for(const id of Object.keys(s.piles))for(const cid of deckCards(data,s,id))if(!seen.has(cid))throw new Error('存档丢失卡牌。');
+    for(const cid of [...s.held,...s.discarded]){
+      const entry=card(data,s,cid);
+      if(seen.has(cid)||!required.get(entry?.deck)?.delete(cid))throw new Error('存档卡牌重复、不存在或未启用。');
+      seen.add(cid);
+    }
+    for(const members of required.values())if(members.size)throw new Error('存档丢失卡牌。');
     return true;
   }
-  return {create,context,huntSelection,draw,take,discard,undo,prepare,claim,available,deckCards,validate,namedDeck,shuffle};
+  return {create,context,huntSelection,draw,take,discard,undo,prepare,claim,available,deckCards,deckEntries,card,optionalSetting,validate,namedDeck,shuffle};
 });

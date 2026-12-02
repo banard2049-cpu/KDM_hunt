@@ -28,10 +28,20 @@ const fetch = async url => {
 };
 // Stand-in for the browser's popup machinery.
 const opened = [];
+const photoId = 'photo-00000000-0000-4000-8000-000000000001';
+const photo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/TPcAAAAASUVORK5CYII=';
+let editedDeck,registeredDeck,settings=null,localPreview;
 const window = {
   ShowdownEngine: E,
-  ShowdownView: { esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) },
+  ShowdownView: { esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), render(_target,s){localPreview=s;} },
   KDMLoot: { currentBattle: async () => null, show(){} },
+  KDMDecks: {
+    ready: Promise.resolve(),
+    register(deck){registeredDeck=deck;},
+    get(){return settings;},
+    open(id){editedDeck=id;},
+    photo(id){return id===photoId?photo:null;}
+  },
   localStorage,
   open(url, name){
     const reused = opened.find(w => !w.closed && w.name === name);
@@ -145,5 +155,61 @@ const clickCard = (value, checked) => {
   assert.equal(el('sdShareInfo').hidden,false,'a failed start can be retried');
   await el('sdStop').onclick();
 
+  assert.equal(registeredDeck.id,'terrain:random');
+  assert.equal(registeredDeck.cards.filter(c=>c.count===1).length,core.length);
+  assert.equal(registeredDeck.cards.length,data.expansions.flatMap(e=>e.cards).length);
+  el('sdEditDeck').onclick();
+  assert.equal(editedDeck,registeredDeck.id);
+
+  // Two copies share one photo and can both be drawn. A namesake of the
+  // fixed grass remains eligible for the random slots.
+  const counts=Object.fromEntries(registeredDeck.cards.map(c=>[c.id,0]));
+  settings={counts,cards:[
+    {id:photoId,name:'2 Tall Grass',count:2},
+    {id:'photo-00000000-0000-4000-8000-000000000002',name:'暂不使用的地形',count:0}
+  ]};
+  await window.KDMShowdown.battle({id:'photos',bossId:'white-lion',levelId:'level-2'});
+  const session=saved().sessions.photos;
+  assert.deepEqual(new Set(session.random.map(c=>c.id)),new Set([photoId,photoId+':2']));
+  assert.equal(session.taken.length,1);
+  assert.equal(session.taken[0].name,'2 Tall Grass');
+  assert.ok(!session.taken[0].photoId);
+  assert.match(expNode._html,/拍照录入/);
+  assert.doesNotMatch(expNode._html,/暂不使用的地形/);
+  assert.equal(localPreview.terrainPhotos[photoId],photo);
+  assert.ok(!JSON.stringify(window.KDMShowdown.snapshot({battleId:'photos'})).includes('data:image'));
+
+  // The same snapshot powers the in-app gallery and the LAN viewer. It carries
+  // a single image even when several physical copies were drawn.
+  await el('sdOpenTop').onclick();
+  await settle();
+  const shared=published.at(-1);
+  assert.deepEqual(Object.keys(shared.terrainPhotos),[photoId]);
+  const viewer={window:{}};
+  for(const file of ['showdown-terrain.js','showdown-view.js']){
+    vm.runInNewContext(fs.readFileSync(path.join(root,'assets',file),'utf8'),viewer);
+  }
+  const target={style:{setProperty(){}},querySelectorAll(){return [];}};
+  viewer.window.ShowdownView.render(target,shared);
+  assert.equal(target.innerHTML.split(photo).length-1,1);
+  assert.equal((target.innerHTML.match(/aria-label="放大 2 Tall Grass"/g)||[]).length,2);
+  await el('sdStop').onclick();
+
+  // An undersized preset leaves the active draw intact. A fresh battle still
+  // opens so the player can add cards and recover.
+  settings={counts,cards:[{id:photoId,name:'Tall Grass',count:1}]};
+  el('sdLoadDeck').onclick();
+  assert.match(el('sdNotice').textContent,/不足/);
+  assert.deepEqual(saved().sessions.photos,session);
+  await window.KDMShowdown.battle({id:'short',bossId:'white-lion',levelId:'level-2'});
+  assert.equal(saved().sessions.short.random.length,0);
+  assert.match(el('sdNotice').textContent,/不足/);
+  el('sdPoolCore').onclick();
+  el('sdReroll').onclick();
+  assert.equal(saved().sessions.short.random.length,2);
+  await window.KDMShowdown.battle({id:'photos',bossId:'white-lion',levelId:'level-2'});
+  assert.equal(localPreview.terrainPhotos[photoId],photo,'restored battles keep using their drawn photos');
+
   console.log('Passed: random terrain pool defaults to 基础, is editable one card at a time, and the header button opens the second screen itself.');
+  console.log('Passed: saved terrain decks, required pieces, photo copies, the LAN gallery, and undersized-deck recovery.');
 })().catch(e => { console.error(e); process.exit(1); });

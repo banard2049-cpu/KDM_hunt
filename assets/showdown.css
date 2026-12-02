@@ -122,6 +122,10 @@
 .sd-pool-card.on{border-color:#d98760;background:#2c2320}
 .sd-pool-card input{justify-self:start;margin:0}
 .sd-pool-thumb{width:100%;background-repeat:no-repeat;background-color:#0d0b10;border-radius:5px}
+.sd-face.sd-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.sd-modal .sd-face:not(.sd-photo){aspect-ratio:var(--sd-face-ratio,.714);max-width:calc(75vh * var(--sd-face-ratio,.714))}
+.sd-modal .sd-photo{width:auto;aspect-ratio:auto;background:none}
+.sd-modal .sd-photo img{width:auto;height:auto;max-width:min(80vw,85vh);max-height:75vh}
 .sd-pool-card small{overflow-wrap:anywhere;line-height:1.25}
 .sd-pool-card .req{font-style:normal;color:#ffd7bd;font-size:10px}
 @media(max-width:760px){.sd-pool-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}

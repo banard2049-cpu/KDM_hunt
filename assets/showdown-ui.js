@@ -1,5 +1,6 @@
 (function(){
  'use strict';const $=id=>document.getElementById(id),E=window.ShowdownEngine,V=window.ShowdownView,key='kdm-showdown-official-v1';let data,share=null,blocked=false,store={schemaVersion:1,active:null,sessions:{}},publishing=Promise.resolve(),poolSel=new Set();
+ const deckEditor=window.KDMDecks,terrainDeckId='terrain:random';
  // The board opens at 170% of its resting size and the cards at 150%; the readouts,
  // the snapshot base and 「重置大小」 all follow the engine's two numbers.
  const pct=v=>Math.round(v*100)+'%',num=(v,fallback)=>{const n=Number(v);return Number.isFinite(n)&&n>0?Math.max(.5,Math.min(2,n)):fallback;},DEFAULT_BOARD=num(E?.defaultBoardScale,1.7),DEFAULT_CARD=num(E?.defaultCardScale,1.5);
@@ -36,10 +37,8 @@
  const page=document.createElement('section');page.id='showdownControls';page.className='sd-host-controls';page.innerHTML=`<h3>第二屏幕控制</h3><p id="sdBattleLabel">开始战斗后，可在这里控制第二屏幕。</p><p id="sdShareInfo" class="sd-share-address" hidden aria-label="第二屏幕地址"><span id="sdShareUrl"></span></p><div class="sd-controls"><button id="sdStop" hidden>停止第二屏幕</button><fieldset><legend>版图大小</legend><button data-sd-size="boardScale" data-delta="-0.1" aria-label="缩小副屏版图">−</button><output id="sdBoardSize">${pct(DEFAULT_BOARD)}</output><button data-sd-size="boardScale" data-delta="0.1" aria-label="放大副屏版图">＋</button></fieldset><fieldset><legend>卡牌大小</legend><button data-sd-size="cardScale" data-delta="-0.1" aria-label="缩小副屏卡牌">−</button><output id="sdCardSize">${pct(DEFAULT_CARD)}</output><button data-sd-size="cardScale" data-delta="0.1" aria-label="放大副屏卡牌">＋</button></fieldset><button data-sd-size="reset">重置大小</button><div class="sd-view-switches" role="group" aria-label="第二屏幕显示方式"><button id="sdRulebook" type="button" aria-pressed="false" data-icon="board" title="显示决战版图 · 点按换成 Boss 规则书" aria-label="第二屏幕当前显示决战版图，点按切换到Boss 规则书">${ICON.board}</button><button id="sdSwap" type="button" aria-pressed="false" data-icon="swap" title="交换版图与卡牌" aria-label="交换版图与卡牌：把卡牌展示区换到左列">${ICON.swap}</button><button id="sdRotate" type="button" data-angle="0" data-icon="rotate" title="旋转卡牌区" aria-label="旋转卡牌区：把卡牌逆时针转 90°">${ICON.rotate}</button><button id="sdAlign" type="button" data-align="${ALIGN_DEFAULT}" data-icon="align-${ALIGN_DEFAULT}" title="对齐方式 · ${alignLabel()}" aria-label="对齐方式：当前${alignLabel()}，点按切换到${alignLabel(nextAlign())}">${ICON.align[ALIGN_DEFAULT]}</button></div></div>`;
  $('lootSidebar').append(page);
  const shareStatus=document.createElement('p');shareStatus.className='sd-warning';shareStatus.setAttribute('role','status');shareStatus.hidden=true;page.append(shareStatus);
- const terrain=document.createElement('section');terrain.id='sdTerrainPanel';terrain.className='sd-host-controls sd-terrain-panel';terrain.innerHTML=`<h3>随机地形</h3><div class="sd-controls"><button id="sdStartToggle" type="button" aria-pressed="true">显示初始位置</button><button id="sdTerrain">选择地形</button><button id="sdReroll">重抽地形</button><span id="sdTerrainHint" class="sd-terrain-hint"></span></div><div id="sdTerrainEditor" hidden><p>固定与指定地形按规则保留；选择要替换的随机地形。</p><div id="sdTerrainSlots" class="sd-controls"></div><button id="sdApplyTerrain">应用地形</button><button id="sdCancelTerrain">取消</button></div><details id="sdPoolEditor"><summary>随机地形池 · 已选 <b id="sdPoolCount">0</b> 张<span id="sdExpSummary" class="muted"></span></summary><div class="sd-pool-bar"><input id="sdPoolSearch" placeholder="搜索地形名（英文）"><button id="sdPoolCore" type="button">只留基础</button><button id="sdPoolAll" type="button">全选</button><button id="sdPoolNone" type="button">全不选</button></div><p id="sdPoolHint" class="sd-pool-hint"></p><div id="sdPoolGroups"></div></details><div id="sdNotice" class="sd-warning" role="status"></div>`;
- // Inside the reward module; the column itself is the fallback if that module
- // ever moves or is renamed.
- (document.querySelector('#lootBattle .panel.loot-reward')||$('lootPage')).append(terrain);
+ const terrain=document.createElement('section');terrain.id='sdTerrainPanel';terrain.className='sd-host-controls sd-terrain-panel';terrain.innerHTML=`<h3>随机地形</h3><div class="sd-controls"><button id="sdStartToggle" type="button" aria-pressed="true">显示初始位置</button><button id="sdTerrain">选择地形</button><button id="sdReroll">重抽地形</button><button id="sdEditDeck" type="button">编辑随机地形牌组</button><span id="sdTerrainHint" class="sd-terrain-hint"></span></div><div id="sdTerrainEditor" hidden><p>固定与指定地形按规则保留；选择要替换的随机地形。</p><div id="sdTerrainSlots" class="sd-controls"></div><button id="sdApplyTerrain">应用地形</button><button id="sdCancelTerrain">取消</button></div><details id="sdPoolEditor"><summary>随机地形池 · 已选 <b id="sdPoolCount">0</b> 张<span id="sdExpSummary" class="muted"></span></summary><div class="sd-pool-bar"><input id="sdPoolSearch" placeholder="搜索地形名"><button id="sdLoadDeck" type="button">按已保存牌组重抽</button><button id="sdPoolCore" type="button">只留基础</button><button id="sdPoolAll" type="button">全选</button><button id="sdPoolNone" type="button">全不选</button></div><p id="sdPoolHint" class="sd-pool-hint"></p><div id="sdPoolGroups"></div></details><div id="sdNotice" class="sd-warning" role="status"></div>`;
+ (document.querySelector('#lootBattle .loot-reward #lootShowdownTerrain')||$('lootPage')).append(terrain);
  const notice=m=>$('sdNotice').textContent=m,current=()=>store.sessions[store.active];
  // Starting positions (blue legal start squares, the monster's footprint and the
  // terrain the setup rules pin down) are shown by default; the button in the
@@ -63,15 +62,16 @@
  function setCardRotation(next){store.cardRotation=next;setDisplay({cardRotation:cardRotation()});}
  function setAlign(next){store.align=ALIGN_MODES.includes(next)?next:ALIGN_DEFAULT;setDisplay({align:align()});}
  function setShowRulebook(on){store.showRulebook=on===true;setDisplay({showRulebook:showRulebook()});}
- // ---- card thumbnails: crop one cell out of its TTS spritesheet, exactly the
- // way the second screen does it. Cell aspect needs the sheet's pixel size.
- const sheetSizes=new Map();
- const sheetSize=file=>{if(!sheetSizes.has(file))sheetSizes.set(file,new Promise(resolve=>{const img=new Image();img.onload=()=>resolve({w:img.naturalWidth,h:img.naturalHeight,url:img.src});img.onerror=()=>resolve(null);img.src=file;}));return sheetSizes.get(file);};
+ // Crop one cell from the sheet using its natural pixel dimensions.
  async function paintThumbs(root){
-  const files=[...new Set([...root.querySelectorAll('[data-sheet]')].map(n=>n.dataset.sheet))];
-  await Promise.all(files.map(sheetSize));
+  for(const image of root.querySelectorAll('[data-sd-photo]')){
+   const id=image.dataset.sdPhoto,src=deckEditor?.image?.(id)||deckEditor?.photo(id);
+   if(src){image.src=src;image.hidden=false;}
+  }
+  const files=[...new Set([...root.querySelectorAll('[data-sheet]')].map(n=>n.dataset.sheet).filter(Boolean))];
+  await Promise.all(files.map(file=>V.sheetSize(file)));
   for(const el of root.querySelectorAll('[data-sheet]')){
-    const size=await sheetSize(el.dataset.sheet);if(!size)continue;
+    const size=await V.sheetSize(el.dataset.sheet);if(!size)continue;
     const w=+el.dataset.w||1,h=+el.dataset.h||1,col=+el.dataset.col||0,row=+el.dataset.row||0;
     el.style.aspectRatio=`${size.w/w} / ${size.h/h}`;
     el.style.backgroundImage=`url('${size.url}')`;
@@ -80,7 +80,17 @@
   }
  }
  const rankOf=e=>e.id==='Core'?0:1;
- const groupOrder=source=>[...source.expansions].sort((a,b)=>rankOf(a)-rankOf(b));
+ const groupOrder=groups=>[...groups].sort((a,b)=>rankOf(a)-rankOf(b));
+ function registerDeck(){
+  deckEditor?.register({
+   id:terrainDeckId,group:'决战',name:'随机地形牌组',maxCount:1,maxCustomCount:E.maxPhotoCopies,
+   description:'保存后用于新战斗。当前战斗可在随机地形池中按已保存牌组重抽。战斗规定的固定和指定地形会自动保留。',
+   cards:groupOrder(data.expansions).flatMap(e=>e.cards.map(({id,name,card})=>({
+    id,name,count:e.id==='Core'?1:0,detail:e.name,
+    preview:card?.file?{src:card.file,cols:card.w,rows:card.h,col:card.col,row:card.row}:undefined
+   })))
+  });
+ }
  function requiredNames(){const s=current();if(!s)return new Set();return new Set(E.requiredCounts(E.context(data,s).level).keys());}
  // ---- the pool editor ------------------------------------------------------
  function syncCount(){
@@ -94,10 +104,13 @@
   if(!cards.length)return '';
   const rows=cards.map(c=>{
     const card=c.card||{},checked=poolSel.has(c.id);
-    return `<label class="sd-pool-card${checked?' on':''}"><input type="checkbox" data-pool-card="${V.esc(c.id)}" ${checked?'checked':''}><span class="sd-pool-thumb" data-sheet="${V.esc(card.file||'')}" data-w="${card.w||1}" data-h="${card.h||1}" data-col="${card.col||0}" data-row="${card.row||0}"></span><small>${V.esc(c.name)}</small>${need.has(c.name)?'<em class="req">本关需要</em>':''}</label>`;
+    const thumb=c.photoId?`<img class="sd-pool-thumb" data-sd-photo="${V.esc(c.photoId)}" alt="" hidden>`:`<span class="sd-pool-thumb" data-sheet="${V.esc(card.file||'')}" data-w="${card.w||1}" data-h="${card.h||1}" data-col="${card.col||0}" data-row="${card.row||0}"></span>`;
+    const number=c.copies>1?` · ${c.copyNumber}/${c.copies}`:'';
+    return `<label class="sd-pool-card${checked?' on':''}"><input type="checkbox" data-pool-card="${V.esc(c.id)}" ${checked?'checked':''}>${thumb}<small>${V.esc(c.name)}${number}</small>${!c.photoId&&need.has(c.name)?'<em class="req">本关需要</em>':''}</label>`;
   }).join('');
   const picked=cards.filter(c=>poolSel.has(c.id)).length;
-  return `<div class="sd-pool-group" data-exp="${V.esc(e.id)}"><header><label><input type="checkbox" data-pool-group="${V.esc(e.id)}" ${picked===cards.length?'checked':''}><b>${V.esc(e.name)}</b></label><span class="tag">${e.group?'官方·'+V.esc(e.group)+'波':'官方'}</span><span class="cnt">已选 ${picked}/${cards.length}</span></header><div class="sd-pool-grid">${rows}</div></div>`;
+  const tag=e.id==='CustomTerrain'?'':`<span class="tag">${e.group?'官方·'+V.esc(e.group)+'波':'官方'}</span>`;
+  return `<div class="sd-pool-group" data-exp="${V.esc(e.id)}"><header><label><input type="checkbox" data-pool-group="${V.esc(e.id)}" ${picked===cards.length?'checked':''}><b>${V.esc(e.name)}</b></label>${tag}<span class="cnt">已选 ${picked}/${cards.length}</span></header><div class="sd-pool-grid">${rows}</div></div>`;
  }
  function poolUI(s){
   if(!data)return;
@@ -110,8 +123,8 @@
   // Keep the battle's own snapshot flags in step with the persisted preferences.
   if(s.display?.showStart!==showStart()||s.display?.swapped!==swapped()||(Number(s.display?.cardRotation)||0)!==cardRotation()||s.display?.align!==align()||s.display?.showRulebook!==showRulebook()){s.display={boardScale:DEFAULT_BOARD,cardScale:DEFAULT_CARD,...s.display,showStart:showStart(),swapped:swapped(),cardRotation:cardRotation(),align:align(),showRulebook:showRulebook()};s.revision=(s.revision||0)+1;publish();}
   poolSel=new Set(s.pool||E.poolIds(data,s));
-  const list=E.visibleExpansions(data,s);
-  $('sdPoolGroups').innerHTML=list.length?groupOrder(data).filter(e=>list.some(v=>v.id===e.id)).map(e=>groupMarkup(e)).join('')||'<p class="muted">没有匹配的地形卡。</p>':'<p class="muted">没有可用的地形卡。</p>';
+  const list=groupOrder(E.visibleExpansions(data,s));
+  $('sdPoolGroups').innerHTML=list.map(e=>groupMarkup(e)).join('')||'<p class="muted">没有匹配的地形卡。</p>';
   paintThumbs($('sdPoolGroups'));
   syncCount();
   $('sdTerrainHint').textContent='勾选单张卡即可加入随机地形池。';
@@ -120,11 +133,14 @@
   const s=current();if(!s||!data)return;
   s.pool=[...poolSel];s.expansions=E.groupsOf(data,s.pool);
   save();syncCount();publish();
-  page.querySelectorAll('[data-pool-group]').forEach(g=>{const cards=[...g.closest('.sd-pool-group').querySelectorAll('input[data-pool-card]')];g.checked=cards.length>0&&cards.every(c=>c.checked);});
+  terrain.querySelectorAll('[data-pool-group]').forEach(g=>{const cards=[...g.closest('.sd-pool-group').querySelectorAll('input[data-pool-card]')];g.checked=cards.length>0&&cards.every(c=>c.checked);});
   if(!silent)notice(`随机地形池已更新为 ${s.pool.length} 张（点「重抽地形」生效）。`);
  }
  function save(){try{localStorage.setItem(key,JSON.stringify(store));return true;}catch(e){notice('保存失败，请释放设备存储空间后重试，当前结果仍保留在内存中。');return false;}}
  function render(){const s=current();for(const root of [page,terrain])root.querySelectorAll('button').forEach(b=>{b.disabled=!s||blocked});$('sdStop').hidden=!share;$('sdOpenTop').disabled=blocked||(!s&&!share);$('sdStop').disabled=blocked;$('sdTerrainEditor').hidden=true;
+  $('sdEditDeck').hidden=!deckEditor;
+  $('sdEditDeck').disabled=blocked||!data;
+  $('sdLoadDeck').hidden=!deckEditor;
   // While the second screen is open its address sits right under the battle line
   // at the top of the panel — 屠夫 · Butcher · Level 1 · 随机地形 1 张 — so a tablet
   // or TV can be pointed at the board without digging for it. These are the LAN
@@ -177,9 +193,21 @@
   rulebookButton.setAttribute('aria-pressed',String(showRulebook()));
   rulebookButton.setAttribute('aria-label',`第二屏幕当前显示${showRulebook()?'Boss 规则书':'决战版图'}，点按切换到${showRulebook()?'决战版图':'Boss 规则书'}`);
   poolUI(s);
+  const cardCount=V.render($('lootShowdownGallery'),s&&!blocked?renderSnapshot(s):null,{cardsOnly:true});
+  $('lootShowdownCards').hidden=!cardCount;
   if(!s){$('sdBattleLabel').textContent='开始战斗后，可在这里控制第二屏幕。';$('sdBoardSize').value=pct(DEFAULT_BOARD);$('sdCardSize').value=pct(DEFAULT_CARD);return;}
   const {boss,level}=E.context(data,s);$('sdBattleLabel').textContent=`${boss.displayName||boss.name} · ${level.name} · 随机地形 ${s.random.length} 张`;
   $('sdBoardSize').value=pct(Number(s.display?.boardScale)||DEFAULT_BOARD);$('sdCardSize').value=pct(Number(s.display?.cardScale)||DEFAULT_CARD);
+ }
+ function renderSnapshot(s){
+  const snapshot=E.snapshot(data,s),photos={};
+  const ids=new Set(snapshot.random.map(c=>c.photoId).filter(Boolean));
+  for(const id of ids){
+   const src=deckEditor?.photo(id);
+   if(src)photos[id]=src;
+  }
+  if(ids.size)snapshot.terrainPhotos=photos;
+  return snapshot;
  }
  const isNative=()=>window.Capacitor?.isNativePlatform?.()===true;
  function native(){
@@ -190,10 +218,17 @@
   return host;
  }
  async function command(action,payload={}){const n=native();if(n)return n[action](payload);const r=await fetch('/api/showdown/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error(r.status===403?'请在电脑本机地址打开主控。':'无法连接电脑服务，请用 start.bat 启动项目。');return r.json();}
- function publish(){if(!share||!current())return;const snapshot=E.snapshot(data,current());publishing=publishing.then(()=>command('publish',{snapshot})).catch(e=>notice('副屏同步失败：'+e.message));}
+ function publish(){if(!share||!current())return;const snapshot=renderSnapshot(current());publishing=publishing.then(()=>command('publish',{snapshot})).catch(e=>notice('副屏同步失败：'+e.message));}
  function update(s){E.validate(data,s);store.sessions[s.id]=s;store.active=s.id;save();render();publish();}
 
  $('sdReroll').onclick=()=>{try{update(E.draw(data,current()));notice('已按当前随机地形池重抽，并同步到第二屏幕。');}catch(e){notice(e.message);}};
+ $('sdEditDeck').onclick=()=>deckEditor?.open(terrainDeckId);
+ $('sdLoadDeck').onclick=()=>{
+  try{
+   update(E.redrawWithDeck(data,current(),deckEditor.get(terrainDeckId)));
+   notice('已按保存的随机地形牌组重抽。');
+  }catch(e){notice(e.message);}
+ };
  page.querySelectorAll('[data-sd-size]').forEach(b=>b.onclick=()=>update(E.resize(current(),b.dataset.sdSize,Number(b.dataset.delta)||0)));
  // 交换决战版图与卡牌展示区，以及把卡牌展示区转 90°（逆时针，循环 0／90／180／270）。
  $('sdSwap').onclick=()=>{setSwapped(!swapped());notice(swapped()?'已交换：卡牌展示区在左，决战版图在右。':'已恢复：决战版图在左，卡牌展示区在右。');};
@@ -216,8 +251,10 @@
   if(card){if(card.checked)poolSel.add(card.value);else poolSel.delete(card.value);card.closest('.sd-pool-card').classList.toggle('on',card.checked);commitPool();}
   else if(group){const box=group.closest('.sd-pool-group');for(const n of box.querySelectorAll('input[data-pool-card]')){if(group.checked)poolSel.add(n.value);else poolSel.delete(n.value);n.checked=group.checked;n.closest('.sd-pool-card').classList.toggle('on',group.checked);}commitPool();}
  });
- $('sdTerrain').onclick=()=>{const s=current(),taken=new Set((s.taken||[]).map(c=>c.id)),pool=E.poolCards(data,s).filter(c=>!taken.has(c.id));
-  $('sdTerrainSlots').innerHTML=s.random.map((c,i)=>`<label>随机地形 ${i+1}<select data-sd-terrain>${pool.map((t,n)=>`<option value="${V.esc(t.id)}" ${t.id===c.id?'selected':''}>${V.esc(t.name)} · 实例 ${n+1}</option>`).join('')}</select></label>`).join('')||'此等级不需要随机地形。';$('sdTerrainEditor').hidden=false;
+ $('sdTerrain').onclick=()=>{
+  const s=current(),{level}=E.context(data,s),{pool}=E.availableTerrain(data,s);
+  $('sdTerrainSlots').innerHTML=Array.from({length:level.randomTerrain},(_,i)=>`<label>随机地形 ${i+1}<select data-sd-terrain><option value="">请选择</option>${pool.map((t,n)=>`<option value="${V.esc(t.id)}" ${t.id===s.random[i]?.id?'selected':''}>${V.esc(t.name)} · 实例 ${n+1}</option>`).join('')}</select></label>`).join('')||'此等级不需要随机地形。';
+  $('sdTerrainEditor').hidden=false;
  };
  $('sdCancelTerrain').onclick=()=>$('sdTerrainEditor').hidden=true;
  $('sdApplyTerrain').onclick=()=>{try{update(E.choose(data,current(),[...terrain.querySelectorAll('[data-sd-terrain]')].map(n=>n.value)));notice('所选地形已保存并同步。');}catch(e){notice(e.message);}};
@@ -292,10 +329,19 @@
  $('sdStop').onclick=async()=>{
   try{await publishing;await command('stop');share=null;if(popup&&!popup.closed){popup.close();popup=null;}shareNotice('第二屏幕已停止。');render();}catch(e){shareNotice(e.message);}
  };
- const ready=(async()=>{try{const r=await fetch('data/showdown.json');if(!r.ok)throw Error('决战数据载入失败');data=await r.json();const raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);if(saved.schemaVersion!==1||!saved.sessions)throw Error('决战存档格式无法识别');Object.values(saved.sessions).forEach(s=>E.validate(data,s));store=saved;}store.showStart=store.showStart!==false;store.swapped=store.swapped===true;store.cardRotation=((Math.round((Number(store.cardRotation)||0)/90)*90)%360+360)%360;store.align=ALIGN_MODES.includes(store.align)?store.align:ALIGN_DEFAULT;store.showRulebook=store.showRulebook===true;store.active=null;
+ const ready=(async()=>{try{const r=await fetch('data/showdown.json');if(!r.ok)throw Error('决战数据载入失败');data=await r.json();registerDeck();await deckEditor?.ready;const raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);if(saved.schemaVersion!==1||!saved.sessions)throw Error('决战存档格式无法识别');Object.values(saved.sessions).forEach(s=>E.validate(data,s));store=saved;}store.showStart=store.showStart!==false;store.swapped=store.swapped===true;store.cardRotation=((Math.round((Number(store.cardRotation)||0)/90)*90)%360+360)%360;store.align=ALIGN_MODES.includes(store.align)?store.align:ALIGN_DEFAULT;store.showRulebook=store.showRulebook===true;store.active=null;
   try{const existing=await command('status');if(existing.active)share=existing;}catch(_){}
  }catch(e){blocked=true;notice(e.message+'，原存档保留。');}render();})();
- async function battle(s){await ready;if(!data||blocked)return;try{if(!s){store.active=null;render();return;}if(store.active===s.id&&current())return;update(store.sessions[s.id]||E.create(data,s.bossId,s.levelId,s.id));notice('副屏跟随当前战斗，布场结果已保存。');}catch(e){notice(e.message);}}
+ async function battle(s){
+  await ready;if(!data||blocked)return;
+  try{
+   if(!s){store.active=null;render();return;}
+   if(store.active===s.id&&current())return;
+   const session=store.sessions[s.id]||E.create(data,s.bossId,s.levelId,s.id,undefined,undefined,deckEditor?.get(terrainDeckId));
+   update(session);
+   notice(session.drawWarnings?.join('\n')||'副屏跟随当前战斗，布场结果已保存。');
+  }catch(e){notice(e.message);}
+ }
  window.KDMShowdown={battle,async encounter(hunt){await ready;if(!data||blocked)return;const b=data.bosses.find(b=>b.huntMonsterId===hunt.monster.id),l=b?.levels.find(l=>l.name===hunt.levelName);if(b&&l){if(hunt.showdownBattle&&!store.sessions[hunt.battleId]){try{E.validate(data,hunt.showdownBattle);store.sessions[hunt.battleId]=hunt.showdownBattle;}catch(_){}}await battle({id:hunt.battleId,bossId:b.id,levelId:l.id});}},snapshot(hunt){return store.sessions[hunt?.battleId]?JSON.parse(JSON.stringify(store.sessions[hunt.battleId])):null;},async startPos(on){await ready;if(!data||blocked)return;setShowStart(on);},async layout(on){await ready;if(!data||blocked)return;if(on&&typeof on==='object'){if(on.swapped!==undefined)setSwapped(on.swapped);if(on.cardRotation!==undefined)setCardRotation(on.cardRotation);if(on.align!==undefined)setAlign(on.align);}else setSwapped(on);},show(){window.KDMLoot.show('loot');}};
  ready.then(async()=>{await battle(await window.KDMLoot.currentBattle());if(localStorage.getItem('kdm-page')==='showdown')window.KDMLoot.show('loot');});
 })();

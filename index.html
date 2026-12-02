@@ -93,7 +93,7 @@ button.primary{background:#a25b3d;border-color:#d98760}
 .crop-nav{display:flex;gap:12px;margin:8px 0}.crop-nav button{font-size:18px;font-weight:600;padding:12px 28px;min-width:120px}
 .track-wrap{position:relative}.panel-gather-row{margin-left:auto;justify-content:flex-end}.panel-gather-row .gather-card{padding-top:6px;padding-bottom:6px}
 @media(max-width:760px){.crop-editor{grid-template-columns:1fr}.panel-gather-row{width:100%;margin-left:0;justify-content:flex-start}}
-</style><link rel="stylesheet" href="assets/loot.css?v=1.2.0"><link rel="stylesheet" href="assets/showdown.css"></head><body>
+</style><link rel="stylesheet" href="assets/loot.css?v=1.2.0"><link rel="stylesheet" href="assets/showdown.css"><link rel="stylesheet" href="assets/custom-decks.css"><link rel="stylesheet" href="assets/card-photo.css"></head><body>
 <header><h1>KDM 自动狩猎工具 <small class="muted">独立离线版</small></h1><nav class="mode-nav" aria-label="功能切换"><button id="goHunt" class="primary">狩猎</button><button id="goLoot">战利品</button></nav><div class="header-actions"><button id="sdOpenTop" type="button" title="在电脑上另开一个窗口显示决战布场">第二屏幕</button></div></header>
 <div class="app"><aside><button id="sidebarToggle" class="sidebar-toggle" type="button" aria-expanded="true">收起侧栏</button>
 <label class="field"><span>扩展筛选</span><select id="exp"></select></label>
@@ -103,6 +103,7 @@ button.primary{background:#a25b3d;border-color:#d98760}
 <label class="muted" style="display:block;margin:8px 0"><input type="checkbox" id="addArcSurvivor"> 增添弧光幸存者狩猎事件</label>
 <label class="muted" style="display:block;margin:8px 0"><input type="checkbox" id="addScout"> 增添侦察者狩猎事件</label>
 <div class="row"><button class="primary" id="start">开始狩猎</button><button id="clear">清理</button></div>
+<button type="button" id="editHuntDecks" class="field">自定义牌组</button>
 <label class="field"><span>清晰度</span><select id="rulebookVersion"><option value="standard">低</option><option value="hd">高</option></select></label>
 </aside><aside id="lootSidebar" aria-label="战利品设置"><button class="sidebar-toggle" id="lootSidebarToggle" aria-label="收起侧栏">收起侧栏</button><div class="panel"><div class="loot-heading"><h2>战利品</h2></div>
 <div class="loot-selectors"><label class="loot-input">扩展<select id="lootGroup"></select></label><label class="loot-input">搜索 Boss<input id="lootSearch" placeholder="中文或英文名称"></label><label class="loot-input boss">Boss<select id="lootBoss"></select></label><label class="loot-input">等级<select id="lootLevel"></select></label><button class="primary" id="lootNew" disabled>开始新战斗</button></div>
@@ -143,19 +144,73 @@ button.primary{background:#a25b3d;border-color:#d98760}
   </div>
 </div>
 <div class="panel"><h3>已抽事件</h3><div id="drawn" class="cards"><span class="muted">—</span></div></div>
-<div class="panel"><div class="row"><h3 style="margin:0">狩猎牌库</h3><span id="deckInfo" class="muted"></span></div>
+<div class="panel"><div class="row"><h3 style="margin:0">狩猎牌库</h3><span id="deckInfo" class="muted"></span><button id="editMonsterHuntDeck" type="button">编辑怪物牌库</button><button id="editOrdinaryHuntDeck" type="button">编辑普通牌库</button></div>
   <p class="muted" style="margin:6px 0">按当前狩猎对象自动装载。M 格抽本怪物狩猎事件，H 格抽通用狩猎事件，O 格为压倒性黑暗。</p>
-  <details id="ordinaryDeckPanel" class="ordinary-deck"><summary>普通狩猎牌库（12 张，可被替换）</summary><div id="ordinaryDeckView" class="deckgrid"><span class="muted">开始狩猎后显示</span></div></details>
+  <details id="ordinaryDeckPanel" class="ordinary-deck"><summary id="ordinaryDeckSummary">普通狩猎牌库</summary><div id="ordinaryDeckView" class="deckgrid"><span class="muted">开始狩猎后显示</span></div></details>
   <div id="deckView" class="deckgrid"><span class="muted">开始狩猎后显示</span></div></div>
 <div class="panel"><h3>日志</h3><div id="log" class="log muted"></div></div>
 </section>
 <section id="lootPage" hidden>
 <div id="lootNotice" class="loot-notice" role="status" aria-live="polite">正在载入战利品牌库…</div><div id="lootEmpty" class="loot-empty"><div class="loot-empty-message">选择 Boss 和等级，开始新战斗。</div><div id="lootPreStartRules" class="loot-prestart-rules" hidden><h3>当前等级规则书</h3><div class="loot-rule-grid"></div></div></div>
-<div id="lootBattle" hidden><div class="panel loot-reward"><div class="loot-heading"><h2 id="lootTitle"></h2><span id="lootSource" class="muted"></span></div><div id="lootRewardDescription" class="loot-reward-description"></div><p id="lootRuleSource" class="loot-notes muted"></p><div id="lootConditions" class="loot-conditions"></div><div class="row"><button id="lootClaim" class="primary">抽取战后奖励</button><button id="lootUndo">撤销上次操作</button></div><div id="lootRolls" class="loot-rolls"></div><p id="lootNotes" class="loot-notes"></p><details><summary>查看奖励规则原图</summary><div id="lootRules" class="loot-rule-grid"></div></details></div>
+<div id="lootBattle" hidden><div class="panel loot-reward">
+  <details><summary>查看奖励规则原图</summary><div id="lootRules" class="loot-rule-grid"></div></details>
+  <section id="lootShowdownCards" class="loot-showdown-cards" aria-labelledby="lootShowdownCardsTitle" hidden>
+    <h3 id="lootShowdownCardsTitle">决战卡牌</h3>
+    <div id="lootShowdownGallery"></div>
+  </section>
+  <div class="loot-reward-content">
+    <div class="loot-heading"><h2 id="lootTitle"></h2><span id="lootSource" class="muted"></span></div>
+    <div id="lootRewardDescription" class="loot-reward-description"></div>
+    <p id="lootRuleSource" class="loot-notes muted"></p>
+    <div id="lootConditions" class="loot-conditions"></div>
+    <div class="row"><button id="lootClaim" class="primary">抽取战后奖励</button><button id="lootUndo">撤销上次操作</button></div>
+    <div id="lootRolls" class="loot-rolls"></div><p id="lootNotes" class="loot-notes"></p>
+    <div id="lootShowdownTerrain"></div>
+  </div>
+</div>
 <div class="panel"><h3>已获得卡牌 <span id="lootHeldCount" class="loot-count">0</span></h3><div class="loot-held-section"><h4 class="loot-section-title">怪物资源 <span id="lootHeldMonsterCount" class="loot-count">0</span></h4><div id="lootHeldMonster" class="loot-cards"></div></div><div class="loot-held-section"><h4 class="loot-section-title">通用资源 <span id="lootHeldBasicCount" class="loot-count">0</span></h4><div id="lootHeldBasic" class="loot-cards"></div></div><details class="loot-discard-area"><summary>本场弃牌 <span id="lootDiscardedCount" class="loot-count">0</span></summary><p class="muted">弃牌不会放回牌库，本场不能再次抽到或指定拿取。撤销可恢复最近一次弃置。</p><div id="lootDiscarded" class="loot-cards"></div></details></div>
 <div class="panel"><h3>补抽与指定拿牌</h3><p class="muted">★ 为当前 Boss 的常用牌库；其他扩展牌库分别保留来源，按实际规则选择。</p><label class="loot-input">牌库<select id="lootDeck"></select></label><p id="lootRemaining" class="muted"></p><div class="loot-controls"><label class="loot-input">补抽数量<input id="lootCount" type="number" min="1" max="999" step="1" value="1"></label><button id="lootDraw">随机补抽</button><label class="loot-input">搜索卡牌<input id="lootCardSearch" placeholder="中文或英文卡牌名"></label><label class="loot-input">指定卡牌<select id="lootCard"></select></label><button id="lootTake">拿取这张卡</button></div><details id="lootDeckGallery" class="loot-deck-gallery"><summary>展开 / 收起牌库图片 · 剩余 <span id="lootDeckGalleryCount">0</span> 张</summary><p class="muted">同名卡合并显示剩余数量，支持上方中英文搜索。点击图片可放大，每次“加入一张”只拿取一张。</p><div id="lootDeckCards" class="loot-cards"></div></details></div></div>
 </section></main></div><dialog id="lootModal" class="loot-modal"><div class="loot-modal-bar"><h3 id="lootModalTitle"></h3><button id="lootModalClose">关闭</button></div><div id="lootModalContent"></div></dialog>
-<script src="assets/loot-engine.js?v=1.2.0"></script><script src="assets/loot-card-names.js"></script><script src="assets/loot-ui.js?v=1.2.0"></script>
+<dialog id="customDeckDialog" class="custom-deck-dialog" aria-labelledby="customDeckTitle">
+  <div class="custom-deck-header"><h2 id="customDeckTitle">自定义牌组</h2><button id="customDeckClose" type="button">关闭</button></div>
+  <div id="customDeckBody" class="custom-deck-body">
+    <div class="custom-deck-selectors">
+      <label>类型<select id="customDeckGroup" autofocus></select></label>
+      <label>牌组<select id="customDeckSelect"></select></label>
+    </div>
+    <p id="customDeckDescription" class="custom-deck-description muted"></p>
+    <div class="custom-deck-search">
+      <input id="customDeckFilter" type="search" aria-label="搜索牌组中的卡牌" placeholder="搜索卡牌">
+      <button id="customDeckShowAdd" type="button">新增卡牌</button>
+      <span id="customDeckCount" class="muted"></span>
+    </div>
+    <form id="customDeckAddForm" class="custom-deck-form" hidden>
+      <label>牌名<input id="customDeckNewName" required maxlength="120" placeholder="输入卡牌名称"></label>
+      <label>张数<input id="customDeckNewCount" type="number" step="1" min="1" value="1" required></label>
+      <div class="row custom-deck-photo-actions">
+        <button id="customDeckCamera" type="button">拍照</button>
+        <button id="customDeckChoose" type="button">选择图片</button>
+        <input id="customDeckFile" type="file" accept="image/*" hidden>
+        <span id="customDeckPhotoStatus" class="muted" role="status"></span>
+      </div>
+      <img id="customDeckNewPreview" class="custom-deck-photo-preview" alt="卡牌照片预览" hidden>
+      <div class="row custom-deck-form-actions"><button id="customDeckCancelAdd" type="button">取消</button><button id="customDeckAdd" class="primary" type="submit" disabled>加入牌组</button></div>
+    </form>
+    <ul id="customDeckCards" class="custom-deck-list"></ul>
+    <p id="customDeckEmpty" class="muted" hidden></p>
+  </div>
+  <div class="custom-deck-footer">
+    <button id="customDeckReset" type="button">恢复默认</button>
+    <span id="customDeckStatus" role="status"></span>
+    <button id="customDeckSave" type="button" class="primary" disabled>保存牌组</button>
+  </div>
+</dialog>
+<dialog id="customDeckPhotoDialog" class="custom-deck-dialog custom-deck-photo-dialog" aria-labelledby="customDeckPhotoTitle">
+  <div class="custom-deck-header"><h2 id="customDeckPhotoTitle">卡牌照片</h2><button id="customDeckPhotoClose" type="button" autofocus>关闭</button></div>
+  <div class="custom-deck-body"><img id="customDeckPhotoImage" alt="卡牌照片"></div>
+</dialog>
+<script src="assets/card-photo.js"></script><script src="assets/custom-decks.js"></script>
+<script src="assets/loot-engine.js?v=1.3.0"></script><script src="assets/loot-card-names.js"></script><script src="assets/loot-ui.js?v=1.3.0"></script>
 <script>
 const $=s=>document.querySelector(s);
 let D={monsters:[],expansions:[]},S=null,history=[],gatherMode=null;
@@ -238,6 +293,8 @@ async function load(){
   // exe). Prefer the payload, then fall back to the static file.
   if(D.huntdecks&&D.huntdecks.decks)HD=D.huntdecks;
   else{try{HD=await (await fetch('data/huntdecks.json')).json()}catch(_){HD={sheets:{},backs:{},decks:{},shared:{}}}}
+  await window.KDMDecks?.ready;
+  registerHuntDecks();
   let ex=['全部','基础','赌博','12扩','其他官方扩'];
   $('#exp').innerHTML=ex.map(x=>`<option>${x}</option>`).join('');
   $('#exp').value='基础';
@@ -246,6 +303,10 @@ async function load(){
 // Build a CSS style string that crops one card cell from its spritesheet.
 function faceStyle(ref){
   if(!ref)return 'background:#221c26';
+  if(ref.photoId){
+    const photo=window.KDMDecks?.image(ref.photoId);
+    if(photo)return `background-image:url('${photo}');background-size:contain;background-position:center`;
+  }
   let sh=HD.sheets[ref.sheet];if(!sh)return 'background:#221c26';
   let w=sh.w||1,h=sh.h||1;
   let bx=w>1?(ref.col*100/(w-1)):0, by=h>1?(ref.row*100/(h-1)):0;
@@ -273,6 +334,46 @@ function backStyle(sym){
 }
 // Resolve the card reference to draw for a given track symbol.
 function deckFor(monster){return HD.decks[monster.huntEventsDeck]||[]}
+const ORDINARY_DECK_ID='hunt:ordinary';
+function monsterDeckId(monster){return 'hunt:monster:'+(monster.huntEventsDeck||monster.id)}
+function monsterHuntCardId(card,index){return `${card.sheet}:${card.col}:${card.row}:${index}`}
+function huntPreview(card){
+  const sheet=card&&HD.sheets[card.sheet];
+  return sheet&&{src:sheet.file,cols:sheet.w,rows:sheet.h,col:card.col,row:card.row};
+}
+function registerHuntDecks(){
+  const editor=window.KDMDecks;
+  if(!editor)return;
+  editor.register({id:ORDINARY_DECK_ID,group:'狩猎',name:'普通狩猎牌库（H 格）',maxCount:99,maxCustomCount:99,
+    description:'H 格使用这个牌组。更改会用于下一次狩猎。',
+    cards:[
+      {id:'H',name:'普通狩猎事件（掷 d100）',count:12,preview:huntPreview(HD.shared.hunt)},
+      {id:'A',name:'弧光幸存者狩猎事件',count:0,preview:huntPreview(HD.shared.arcSurvivor)},
+      {id:'S',name:'侦察者狩猎事件',count:0,preview:huntPreview(HD.shared.scout)}
+    ]});
+  for(const monster of D.monsters){
+    const cards=deckFor(monster).map((card,index)=>({
+      id:monsterHuntCardId(card,index),name:card.name||`怪物事件 ${index+1}`,count:1,preview:huntPreview(card)
+    }));
+    editor.register({id:monsterDeckId(monster),group:'狩猎',name:monster.name+' · 怪物牌库（M 格）',
+      maxCount:99,maxCustomCount:99,description:'本怪物的 M 格使用这个牌组。更改会用于下一次狩猎。',cards});
+  }
+}
+function expandHuntPhotos(config){
+  return config.cards.flatMap(card=>Array.from({length:card.count},()=>({name:card.name,photoId:card.id})));
+}
+function configuredOrdinaryDeck(config,replacements){
+  const cards=['H','A','S'].flatMap(sym=>Array.from({length:config.counts[sym]??(sym==='H'?12:0)},()=>sym));
+  for(const sym of replacements){
+    if(cards.includes(sym))continue;
+    const index=cards.indexOf('H');
+    if(index>=0)cards[index]=sym;
+  }
+  return cards.concat(expandHuntPhotos(config));
+}
+function escapeHuntText(value){
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+}
 function shuffled(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function randomEventPage(roll){return RANDOM_EVENT_PAGES.find(p=>roll>=p.min&&roll<=p.max)}
 function generateRandomEvent(){let roll=Math.floor(Math.random()*100)+1;return {roll,page:randomEventPage(roll),time:new Date().toISOString()}}
@@ -363,19 +464,29 @@ function begin(){
   history=[];
   // Shuffle this monster's hunt-event deck into a draw pile (indices into the
   // deck array) so M spaces reveal actual card faces without repeats.
+  const editor=typeof window==='undefined'?null:window.KDMDecks;
+  const monsterConfig=editor?.get(monsterDeckId(m));
+  const ordinaryConfig=editor?.get(ORDINARY_DECK_ID);
   let deck=deckFor(m);
+  if(monsterConfig){
+    deck=deck.flatMap((card,index)=>Array.from({length:monsterConfig.counts[monsterHuntCardId(card,index)]??1},()=>card))
+      .concat(expandHuntPhotos(monsterConfig));
+  }
   let track=m.huntTrack.slice();
   // Optional special scout cards replace ordinary H cards, then are randomly
   // dealt to the ordinary hunt-event spaces on the track.
   const replacements=[];
   if($('#addArcSurvivor')?.checked)replacements.push('A');
   if($('#addScout')?.checked)replacements.push('S');
-  const huntPile=shuffled(Array.from({length:12},(_,i)=>i<replacements.length?replacements[i]:'H'));
+  const huntPile=shuffled(ordinaryConfig?configuredOrdinaryDeck(ordinaryConfig,replacements)
+    :Array.from({length:12},(_,i)=>i<replacements.length?replacements[i]:'H'));
   S={id:'current',schemaVersion:6,battleId:'hunt-'+Date.now()+'-'+Math.random().toString(36).slice(2),mode:'hunt',monster:m,level:lvl,levelName:p.levelName,
      track,partyStart:p.party,partyPos:p.party,monsterPos:p.monster,
      addArcSurvivor:replacements.includes('A'),addScout:replacements.includes('S'),
      drawn:[],note:'',encountered:false,overlays:{},
      deckName:m.huntEventsDeck,pile:shuffled(deck.map((_,i)=>i)),huntPile,ordinaryDeck:huntPile.slice()};
+  if(monsterConfig)S.monsterDeck=deck;
+  if(ordinaryConfig)S.customOrdinaryDeck=true;
   render();
   log(`开始狩猎：${m.name} ${p.levelName}｜幸存者@${p.party}，怪物@${p.monster}｜牌库 ${deck.length} 张`);
   autosave();
@@ -395,10 +506,7 @@ function advance(){
   // exhausted, resolve that underlying card in place before advancing.
   let basePending=S.partyPos>0&&!S.drawn.some(e=>e.step===S.partyPos&&!e.gather&&!e.encounter);
   if(!c&&basePending){
-    nextPos=S.partyPos;
-    let sym=S.track[nextPos-1]||'H',card=drawCardFor(sym),random=sym==='H'?generateRandomEvent():null;
-    S.drawn.push({type:EVENT_NAME[sym]||'狩猎事件',sym,step:nextPos,card,random});
-    log(`格 ${nextPos}/${S.track.length}：${EVENT_NAME[sym]||'狩猎事件'}${random?' — 随机结果 '+random.roll:''}${card&&card.name?' — '+card.name:''}`);
+    resolveHuntSpace(nextPos);
     render();autosave();return;
   }
   if(!c){
@@ -412,19 +520,26 @@ function advance(){
     S.encountered=true;
     S.drawn.push({type:'遭遇 / 对峙',step:nextPos,encounter:true});
     log(`格 ${nextPos}/${S.track.length}：遭遇怪物，进入对峙！`);
-  }else{
-    let sym=S.track[nextPos-1]||'H';
-    let card=null,random=null;
-    if(sym==='H'){
-      const huntSym=(S.huntPile&&S.huntPile.length)?S.huntPile.shift():'H';
-      card=drawCardFor(huntSym); random=huntSym==='H'?generateRandomEvent():null;
-      if(huntSym!=='H')sym=huntSym;
-    }else card=drawCardFor(sym);
-    S.drawn.push({type:EVENT_NAME[sym]||'狩猎事件',sym,step:nextPos,card,random});
-    log(`格 ${nextPos}/${S.track.length}：${EVENT_NAME[sym]||'狩猎事件'}${random?' — 随机结果 '+random.roll:''}${card&&card.name?' — '+card.name:''}`);
-  }
+  }else resolveHuntSpace(nextPos);
   render();autosave();
   if(S.encountered&&typeof window!=='undefined')window.KDMLoot?.encounter(S);
+}
+
+function resolveHuntSpace(step){
+  let sym=S.track[step-1]||'H';
+  let card=null,random=null;
+  if(sym==='H'){
+    const entry=S.huntPile?.length?S.huntPile.shift():(S.customOrdinaryDeck?null:'H');
+    if(typeof entry==='string'){
+      sym=entry;
+      card=drawCardFor(sym);
+      if(sym==='H')random=generateRandomEvent();
+    }else if(entry)card={source:'H',...entry};
+  }else card=drawCardFor(sym);
+  const empty=!card&&!random&&(sym==='H'||sym==='M');
+  const type=empty?'当前牌库没有可抽取的卡牌':(card?.photoId?card.name:EVENT_NAME[sym]||'狩猎事件');
+  S.drawn.push({type,sym,step,card,random,empty});
+  log(`格 ${step}/${S.track.length}：${type}${random?' — 随机结果 '+random.roll:''}${card?.name&&card.name!==type?' — '+card.name:''}`);
 }
 
 // Return the card reference for a track symbol. M draws (without replacement)
@@ -432,9 +547,10 @@ function advance(){
 // Overwhelming Darkness tile.
 function drawCardFor(sym){
   if(sym==='M'){
-    let deck=deckFor(S.monster);
+    let deck=S.monsterDeck??deckFor(S.monster);
     if(deck.length){ if(!S.pile||!S.pile.length)S.pile=shuffled(deck.map((_,i)=>i));
       let i=S.pile.shift(); return Object.assign({source:'M'},deck[i]); }
+    if(S.monsterDeck)return null;
     return HD.shared.hunt?Object.assign({source:'M'},HD.shared.hunt):null;
   }
   if(sym==='O')return HD.shared.overwhelming?Object.assign({source:'O'},HD.shared.overwhelming):null;
@@ -462,7 +578,9 @@ function cardMarkup(c,big=false){
   if(c.source==='O' && big && rulebookVersion==='hd')return `<div class="special-rule-resolve"><div class="muted" style="margin-bottom:6px">无尽黑暗（高清）</div><img src="assets/cards/rulebook-hd/darkness.jpg" alt="无尽黑暗规则" style="display:block;width:100%;height:auto;border:1px solid #66536b;border-radius:6px"></div>`;
   if(c.source==='G' && big){let rule=(rulebookVersion==='hd'&&((c.cls&&GATHER_CARDS[c.cls]||{}).hdRulebook||c.hdRulebook))||c.rulebook||(c.cls&&GATHER_CARDS[c.cls]||{}).rulebook;return `<div class="gather-resolve"><div class="gather-face"><img src="${c.image}" alt="${c.name}"></div>${rule?`<div class="gather-rules"><img src="${rule}" alt="${c.name}规则书说明"></div>`:''}</div>`}
   if(c.source==='G') return `<div class="overlay-card ${c.cls||''}" style="position:relative;inset:auto;width:100%;height:auto;min-height:0" title="${c.name}"><img src="/${c.image||''}" alt="${c.name}" style="display:block;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.72);color:#fff;padding:2px 4px;border-radius:3px">${c.name}</span></div>`;
-  const face=`<div class="${faceClass(c,big)}" style="${faceStyle(c)}"></div>`;
+  const face=c.photoId
+    ?`<button type="button" class="${faceClass(c,big)}" style="${faceStyle(c)}" data-hunt-photo="${escapeHuntText(c.photoId)}" data-card-name="${escapeHuntText(c.name)}" aria-label="查看${escapeHuntText(c.name)}的卡牌照片"></button>`
+    :`<div class="${faceClass(c,big)}" style="${faceStyle(c)}"></div>`;
   // Arc Survivor and Scout hunt cards carry their complete settlement/rulebook
   // instructions on the card face; expose that explicitly in the resolution
   // area so the player knows the displayed card is the rules reference.
@@ -508,13 +626,15 @@ function render(){
       // Once a track card has been resolved, show its actual face on the board.
       // Unresolved cards remain face-down; gather overlays still sit on top.
       let settled=S.drawn.slice().reverse().find(e=>e.step===idx&&e.card&&!e.gather&&e.sym!=='O');
-      let cardFace=settled?`<span class="track-card-face" style="${faceStyle(settled.card)}" aria-label="${settled.card.name||label}牌面"></span>`:'';
+      let cardFace=settled?`<span class="track-card-face" style="${faceStyle(settled.card)}" aria-label="${escapeHuntText(settled.card.name||label)}牌面"></span>`:'';
       let back=!settled&&x!=='O'?`<span class="track-card-back" style="${backStyle(x)}" aria-label="${label}牌背"></span>`:'';
       return `<div class="step ${cls}" data-step="${idx}" style="${style}" title="${idx}：${label}"><small>${idx}</small>${back}${cardFace}${overlayMarkup}<span class="track-symbol">${x}</span>${tokens}</div>`;
     }).join('')+`</div>`;
   let e=S.drawn[S.drawn.length-1];
-  $('#current').innerHTML=e?`<div class="drawcard">${cardMarkup(e.card,true)}<div class="meta"><b>${e.type}</b>${e.sym?`<span class="tag ${e.sym.toLowerCase()}">${e.sym}</span>`:''}<div class="muted">轨道格 ${e.step}/${n}</div>${randomMarkup(e.random)}<div class="muted" style="margin-top:6px">${e.encounter?'布置遭遇卡与幸存者/怪物起始位，开始对峙。':e.gather?'采集卡已结算。':'已按 TTS 牌库自动抽取，请按规则书结算并记录。'}</div></div></div>`:'—';
-  $('#drawn').innerHTML=S.drawn.map(e=>`<div class="card ${e.encounter?'enc-card':''}">${cardMarkup(e.card)}<b>${e.type}</b><br><span class="muted">轨道格 ${e.step}</span>${e.random?`<br><span class="muted">随机结果 #${e.random.roll}</span>`:''}</div>`).join('')||'<span class="muted">—</span>';
+  const instruction=e?.encounter?'布置遭遇卡与幸存者/怪物起始位，开始对峙。'
+    :e?.gather?'采集卡已结算。':e?.card?.photoId?'请按照片上的卡牌说明结算。':'请按规则书或卡牌说明结算并记录。';
+  $('#current').innerHTML=e?`<div class="drawcard">${cardMarkup(e.card,true)}<div class="meta"><b>${escapeHuntText(e.type)}</b>${e.sym?`<span class="tag ${e.sym.toLowerCase()}">${e.sym}</span>`:''}<div class="muted">轨道格 ${e.step}/${n}</div>${randomMarkup(e.random)}${e.empty?'':`<div class="muted" style="margin-top:6px">${instruction}</div>`}</div></div>`:'—';
+  $('#drawn').innerHTML=S.drawn.map(e=>`<div class="card ${e.encounter?'enc-card':''}">${cardMarkup(e.card)}<b>${escapeHuntText(e.type)}</b><br><span class="muted">轨道格 ${e.step}</span>${e.random?`<br><span class="muted">随机结果 #${e.random.roll}</span>`:''}</div>`).join('')||'<span class="muted">—</span>';
   renderDeckView();
   $('#advance').disabled=S.encountered;
   $('#advance').textContent='推进一步';
@@ -536,18 +656,24 @@ function placeGather(pos){
 // drawn from the pile are dimmed, and the remaining draw count is shown.
 function renderDeckView(){
   let ordinary=$('#ordinaryDeckView');
-  if(!S){$('#deckView').innerHTML='<span class="muted">开始狩猎后显示</span>';if(ordinary)ordinary.innerHTML='<span class="muted">开始狩猎后显示</span>';$('#deckInfo').textContent='';return}
+  if(!S){$('#deckView').innerHTML='<span class="muted">开始狩猎后显示</span>';if(ordinary)ordinary.innerHTML='<span class="muted">开始狩猎后显示</span>';$('#ordinaryDeckSummary').textContent='普通狩猎牌库';$('#deckInfo').textContent='';return}
   if(ordinary){
     let source=S.ordinaryDeck||Array.from({length:12},()=> 'H');
     let remaining=(S.huntPile||[]).length;
-    ordinary.innerHTML=source.map((sym,i)=>{let spent=i<source.length-remaining,c=sym==='H'?HD.shared.hunt:HD.shared[sym==='A'?'arcSurvivor':'scout'];return `<div class="face${spent?' spent':''}" style="${c?faceStyle(Object.assign({source:sym},c)):backStyle('H')}" title="${sym==='H'?'普通狩猎事件':(EVENT_NAME[sym]||sym)}${spent?'（已抽取）':''}"></div>`}).join('');
+    $('#ordinaryDeckSummary').textContent=`普通狩猎牌库（共 ${source.length} 张，剩 ${remaining} 张）`;
+    ordinary.innerHTML=source.map((entry,i)=>{
+      const spent=i<source.length-remaining;
+      const card=typeof entry==='string'?HD.shared[{H:'hunt',A:'arcSurvivor',S:'scout'}[entry]]:entry;
+      const name=entry.name||EVENT_NAME[entry]||'狩猎事件';
+      return `<div class="face${spent?' spent':''}" style="${card?faceStyle(card):backStyle('H')}" title="${escapeHuntText(name)}${spent?'（已抽取）':''}"></div>`;
+    }).join('')||'<span class="muted">牌组为空</span>';
   }
-  let deck=deckFor(S.monster);
-  if(!deck.length){$('#deckView').innerHTML='<span class="muted">该怪物无专属狩猎牌库（使用通用狩猎事件）</span>';$('#deckInfo').textContent=S.deckName||'';return}
+  let deck=S.monsterDeck??deckFor(S.monster);
+  if(!deck.length){$('#deckView').innerHTML=`<span class="muted">${S.monsterDeck?'怪物牌组为空':'该怪物无专属狩猎牌库（使用通用狩猎事件）'}</span>`;$('#deckInfo').textContent=S.deckName||'';return}
   let remaining=(S.pile||[]).length;
   let inPile={};(S.pile||[]).forEach(i=>inPile[i]=1);
   $('#deckInfo').textContent=`${S.deckName||''}｜共 ${deck.length} 张，剩 ${remaining} 张`;
-  $('#deckView').innerHTML=deck.map((c,i)=>`<div class="face${inPile[i]?'':' spent'}" style="${faceStyle(c)}" title="${(c.name||'').replace(/"/g,'')}"></div>`).join('');
+  $('#deckView').innerHTML=deck.map((c,i)=>`<div class="face${inPile[i]?'':' spent'}" style="${faceStyle(c)}" title="${escapeHuntText(c.name)}"></div>`).join('');
 }
 
 // Manually retarget positions (rebuilds the current-step view; does not replay
@@ -572,6 +698,13 @@ function autosave(){
 }
 
 $('#monster').onchange=renderLevels;
+$('#editOrdinaryHuntDeck').onclick=()=>window.KDMDecks?.open(ORDINARY_DECK_ID);
+$('#editMonsterHuntDeck').onclick=()=>{const monster=S?.monster||selected();window.KDMDecks?.open(monster?monsterDeckId(monster):'狩猎')};
+$('#editHuntDecks').onclick=()=>window.KDMDecks?.open('狩猎');
+$('#huntPage').addEventListener('click',event=>{
+  const card=event.target.closest('[data-hunt-photo]');
+  if(card)window.KDMDecks?.preview(card.dataset.huntPhoto,card.dataset.cardName);
+});
 $('#exp').onchange=renderMonsters;$('#search').oninput=renderMonsters;
 $('#sidebarToggle').onclick=()=>{let app=$('.app'),collapsed=app.classList.toggle('sidebar-collapsed'),btn=$('#sidebarToggle');btn.setAttribute('aria-expanded',String(!collapsed));btn.textContent=collapsed?'展开侧栏':'收起侧栏';};
 $('#rulebookVersion').value=rulebookVersion;
@@ -593,6 +726,6 @@ $('#cropPrev').onclick=()=>{let n=Math.max(1,(+$('#cropNumber').value||1)-1);$('
 load().then(()=>{let x=localStorage.getItem('kdm-current-official-v1');if(x){try{let saved=JSON.parse(x);if(saved&&saved.schemaVersion===6&&D.monsters.some(m=>m.id===saved.monster?.id)&&(saved.mode==='hunt'||saved.mode==null)){S=saved;render();log('已恢复上次狩猎进度');window.KDMLoot?.restore(S)}else{S=null}}catch(_){S=null}}let r=localStorage.getItem('kdm-random-event');if(r){try{randomEventState=JSON.parse(r)}catch(_){randomEventState=null}}renderRandomEvent()});
 (async()=>{await loadBuiltinCrops();loadRandomCrops();initCropEditor();renderCropList();renderRandomEvent()})();
 </script>
-<script src="assets/showdown-engine.js"></script><script src="assets/showdown-view.js"></script><script src="assets/showdown-ui.js"></script></body></html>
+<script src="assets/showdown-engine.js"></script><script src="assets/showdown-terrain.js"></script><script src="assets/showdown-view.js"></script><script src="assets/showdown-ui.js"></script></body></html>
 
 

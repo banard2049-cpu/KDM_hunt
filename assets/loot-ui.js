@@ -8,6 +8,10 @@
   const bossName=b=>labels[b.id]?labels[b.id]+' · '+b.name:b.name;
   function levelName(l){return /^Level \d+$/.test(l.name)?l.name.replace('Level ','等级 '):l.name==='Prologue'?'序章':l.name;}
   const current=()=>store.sessions[store.active];
+  const card=cid=>E.card(data,current(),cid);
+  const editorId=id=>'loot:'+id;
+  const cardLabel=name=>window.LootCardNames?.label(name)||name;
+  const cardMatches=(name,query)=>cardLabel(name).toLowerCase().includes(query);
   function notice(text,error=false){$('lootNotice').textContent=text??'';$('lootNotice').classList.toggle('error',error);}
   function save(){
     try{localStorage.setItem(key,JSON.stringify(store));return true;}
@@ -23,7 +27,49 @@
     try{localStorage.setItem('kdm-page',page);}catch(_){}
     if(page==='loot'){if(data)render();else notice(loadError||'正在载入战利品牌库…',!!loadError);}
   }
-  function battleOptions(){return {includeLumpOfAtnas:store.includeLumpOfAtnas===true,includePromoVermin:store.includePromoVermin===true};}
+  function battleOptions(){
+    const deckOverrides={};
+    for(const id of Object.keys(data.decks)){
+      const config=window.KDMDecks?.get(editorId(id));
+      if(config)deckOverrides[id]={counts:config.counts,cards:config.cards};
+    }
+    return {includeLumpOfAtnas:store.includeLumpOfAtnas===true,includePromoVermin:store.includePromoVermin===true,deckOverrides};
+  }
+  function registerCustomDecks(){
+    const editor=window.KDMDecks;
+    if(!editor)return;
+    const optionNames={includeLumpOfAtnas:'加入甥啖肉块',includePromoVermin:'加入 Promo 寄生虫'};
+    for(const deck of Object.values(data.decks)){
+      editor.register({
+        id:editorId(deck.id),group:'战利品',name:deck.name+' · '+deck.source.path.split('/')[0],
+        description:'保存后，下次开始的新战斗会使用这副牌组。',
+        cards:E.deckEntries(data,deck.id).map(({card,ids})=>{
+          const sheet=data.sheets[card.sheet],setting=E.optionalSetting(card);
+          return {
+            id:card.id,name:cardLabel(card.name),count:ids.length,
+            detail:setting?'抽取此卡需启用「'+optionNames[setting]+'」':undefined,
+            preview:sheet?.file?{src:sheet.file,cols:sheet.w,rows:sheet.h,col:card.col,row:card.row}:undefined
+          };
+        })
+      });
+    }
+    const allButton=deckEditButton('lootDecksEdit','自定义战利品牌组',()=>{
+      const boss=data.bosses.find(b=>b.id===selectedBoss);
+      return boss?.resourceDeck||boss?.basicDeck||Object.keys(data.decks)[0];
+    });
+    $('lootIncludeLumpOfAtnas').closest('.loot-optional-switches').after(allButton);
+    const selectedButton=deckEditButton('lootSelectedDeckEdit','编辑所选牌组',()=>selectedDeck);
+    $('lootDeck').closest('label').after(selectedButton);
+    window.addEventListener('kdm-deck-changed',event=>{
+      if(event.detail?.id?.startsWith('loot:'))notice('战利品牌组已保存。下次新建战斗时生效。');
+    });
+  }
+  function deckEditButton(id,label,selected){
+    const button=document.createElement('button');
+    button.type='button';button.id=id;button.textContent=label;button.className='loot-deck-edit';
+    button.onclick=()=>window.KDMDecks.open(editorId(selected()));
+    return button;
+  }
   function selectors(){
     const query=$('lootSearch').value.trim().toLowerCase();
     const bosses=data.bosses.filter(b=>(selectedGroup==='全部'||b.group===selectedGroup)&&(!query||(bossName(b)+' '+b.aliases.join(' ')).toLowerCase().includes(query)));
@@ -37,7 +83,12 @@
     const hint=$('lootSelectionHint');if(hint){hint.textContent=l?'':'没有匹配的 Boss。';hint.hidden=!!l;}
   }
   function imageMarkup(cid,large=false){
-    const c=data.cards[cid],sh=data.sheets[c.sheet];
+    const c=card(cid),sh=data.sheets[c.sheet];
+    if(c.photoId){
+      const photo=window.KDMDecks?.image?.(c.photoId)||window.KDMDecks?.photo(c.photoId);
+      const ratio=c.width/c.height;
+      if(photo)return `<div class="loot-face loot-photo${large?' loot-face-large':''}" style="aspect-ratio:${Number.isFinite(ratio)&&ratio>0?ratio:.714}"><img src="${esc(photo)}" alt="${esc(c.name)}"></div>`;
+    }
     if(!sh?.file)return `<div class="loot-face loot-missing">${esc(c.name)}<br>卡图缺失</div>`;
     const x=sh.w>1?c.col*100/(sh.w-1):0,y=sh.h>1?c.row*100/(sh.h-1):0;
     const ratio=sh.aspect || .714;
@@ -48,19 +99,23 @@
   }
   function groupCards(ids){
     const groups=new Map();
-    for(const cid of ids){const name=data.cards[cid].name;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(cid);}
+    for(const cid of ids){
+      const c=card(cid),id=c.photoId?'photo:'+c.photoId:'builtin:'+c.name;
+      if(!groups.has(id))groups.set(id,[]);
+      groups.get(id).push(cid);
+    }
     return [...groups.values()];
   }
   function countBadge(count){return count>1?`<span class="loot-stack-count" aria-label="数量 ${count}">x${count}</span>`:'';}
   function cardsMarkup(ids,discarded=false){return groupCards(ids).map(copies=>{
-    const cid=copies[0],c=data.cards[cid],label=window.LootCardNames?.label(c.name)||c.name;
-    const sources=[...new Set(copies.map(id=>data.decks[data.cards[id].deck].name))].join(" / ");
+    const cid=copies[0],label=cardLabel(card(cid).name);
+    const sources=[...new Set(copies.map(id=>data.decks[card(id).deck].name))].join(' / ');
     return `<article class="loot-card"><button class="loot-card-image" data-loot-zoom="${esc(cid)}" aria-label="放大 ${esc(label)}">${imageMarkup(cid)}${countBadge(copies.length)}</button><div class="loot-card-caption"><b>${esc(label)}</b><small>${esc(sources)}</small>${discarded?'<span class="loot-discard-label">已弃置 · 本场不可再抽</span>':`<button data-loot-discard="${esc(cid)}" aria-label="弃置一张 ${esc(label)}">弃置一张</button>`}</div></article>`;
   }).join('');}
   function stepsText(steps){return (steps||[]).map(s=>s.op==='draw'?`${typeof s.count==='object'?'指定数量':s.count} 张${s.deck==='basic'?'基础资源':s.deck==='monster'?'怪物资源':data.decks[s.deck]?.name||s.deck}`:s.op==='take'?`${typeof s.count==='object'?'指定数量':s.count||1} 张 ${s.name}`:s.op==='roll'?`掷 d${s.sides||10}${s.bonus==='level'?' + Boss 等级':''} 查奖励表`:s.op==='if'?`按所选条件结算`:s.op==='note'?s.text:'').join('；');}
   function choiceOptions(input,s){
     const {boss}=E.context(data,s),ids=input.deck==='strange'?Object.values(data.decks).filter(d=>d.kind==='strange').map(d=>d.id):[input.deck==='monster'?boss.resourceDeck:input.deck];
-    return ids.flatMap(id=>E.available(data,s,id)).map(cid=>`<option value="${esc(cid)}">${esc(data.cards[cid].name)} · ${esc(data.decks[data.cards[cid].deck].name)}</option>`).join('');
+    return ids.flatMap(id=>E.available(data,s,id)).map(cid=>{const c=E.card(data,s,cid);return `<option value="${esc(cid)}">${esc(c.name)} · ${esc(data.decks[c.deck].name)}</option>`;}).join('');
   }
   function renderInputs(rule,s){
     $('lootConditions').innerHTML=(rule.inputs||[]).map(i=>i.type==='boolean'?`<label class="loot-input">${esc(i.label)}<select data-loot-input="${esc(i.key)}"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>`:i.type==='card'?`<label class="loot-input">${esc(i.label)}<select data-loot-input="${esc(i.key)}"><option value="">请选择</option>${choiceOptions(i,s)}</select></label>`:i.type==='deck'?`<label class="loot-input">${esc(i.label)}<select data-loot-input="${esc(i.key)}"><option value="">请选择</option>${Object.values(data.decks).filter(d=>d.kind==='monster').map(d=>`<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.source.path)}</option>`).join('')}</select></label>`:`<label class="loot-input">${esc(i.label)}<input data-loot-input="${esc(i.key)}" type="number" min="${i.min??0}" max="${i.max??99}" step="1" placeholder="请输入"></label>`).join('');
@@ -69,11 +124,11 @@
   function renderDeckGallery(){
     const panel=$('lootDeckGallery'),grid=$('lootDeckCards'),s=current();
     if(!panel.open||!s){grid.innerHTML='';return;}
-    const remaining=E.available(data,s,selectedDeck),query=$('lootCardSearch').value.trim().toLowerCase(),names=window.LootCardNames;
-    const visible=remaining.filter(cid=>!query||(names?names.matches(data.cards[cid].name,query):data.cards[cid].name.toLowerCase().includes(query)));
+    const remaining=E.available(data,s,selectedDeck),query=$('lootCardSearch').value.trim().toLowerCase();
+    const visible=remaining.filter(cid=>cardMatches(card(cid).name,query));
     grid.innerHTML=groupCards(visible).map(copies=>{
       const cid=copies[0];
-      const c=data.cards[cid],label=names?names.label(c.name):c.name;
+      const label=cardLabel(card(cid).name);
       return `<article class="loot-card"><button class="loot-card-image" data-loot-zoom="${esc(cid)}" aria-label="放大 ${esc(label)}">${imageMarkup(cid)}${countBadge(copies.length)}</button><div class="loot-card-caption"><b>${esc(label)}</b><button class="primary" data-loot-add="${esc(cid)}" aria-label="加入一张 ${esc(label)}">加入一张</button></div></article>`;
     }).join('')||`<p class="muted">${remaining.length?'没有匹配的卡牌，请修改搜索词。':'当前牌库已无剩余卡牌。'}</p>`;
   }
@@ -85,9 +140,7 @@
     if(!list.includes(selectedDeck))selectedDeck=boss.resourceDeck||boss.basicDeck||list[0];
     $('lootDeck').innerHTML=list.map(id=>`<option value="${esc(id)}">${defaults.includes(id)?'★ ':''}${esc(data.decks[id].name)} · ${E.available(data,s,id).length} 张 · ${esc(data.decks[id].source.path.split('/')[0])}</option>`).join('');$('lootDeck').value=selectedDeck;
     const remaining=E.available(data,s,selectedDeck),query=$('lootCardSearch').value.trim().toLowerCase();
-    const byName=new Map();for(const cid of remaining){const name=data.cards[cid].name;if(!byName.has(name))byName.set(name,[]);byName.get(name).push(cid);}
-    const names=window.LootCardNames;
-    $('lootCard').innerHTML=[...byName].filter(([name])=>!query||(names?names.matches(name,query):name.toLowerCase().includes(query))).map(([name,ids])=>`<option value="${esc(ids[0])}">${esc(names?names.label(name):name)} × ${ids.length}</option>`).join('');
+    $('lootCard').innerHTML=groupCards(remaining).map(ids=>({ids,c:card(ids[0])})).filter(({c})=>cardMatches(c.name,query)).map(({ids,c})=>`<option value="${esc(ids[0])}">${esc(cardLabel(c.name))}${c.photoId?' · 照片':''} × ${ids.length}</option>`).join('');
     $('lootTake').disabled=!$('lootCard').value;$('lootDraw').disabled=!remaining.length;
     $('lootRemaining').textContent=`当前牌库剩余 ${remaining.length} / ${E.deckCards(data,s,selectedDeck).length} 张。补抽和指定拿牌都消耗本场牌库。`;
     $('lootDeckGalleryCount').textContent=remaining.length;
@@ -138,8 +191,8 @@
     const rulesDetails=$('lootRules')?.closest('details');if(rulesDetails)rulesDetails.open=true;
     $('lootRules').innerHTML=sideRule.map((file,i)=>`<button class="loot-rule-preview" data-loot-rule="${esc(file)}">${ruleImageMarkup(file,level.rule?.title||'奖励规则',true)}<span>点击放大查看完整规则</span></button>`).join('')||'<p class="muted">模组未提供此条目的可用规则页，请按实体规则结算。</p>';
     $('lootHeldCount').textContent=s.held.length;$('lootDiscardedCount').textContent=s.discarded.length;
-    const monsterCards=s.held.filter(cid=>{const deck=data.decks[data.cards[cid].deck];return deck.kind==='monster'||deck.kind==='strange';});
-    const basicCards=s.held.filter(cid=>{const deck=data.decks[data.cards[cid].deck];return deck.kind!=='monster'&&deck.kind!=='strange';});
+    const isMonster=cid=>['monster','strange'].includes(data.decks[card(cid).deck].kind);
+    const monsterCards=s.held.filter(isMonster),basicCards=s.held.filter(cid=>!isMonster(cid));
     $('lootHeldMonsterCount').textContent=monsterCards.length;
     $('lootHeldBasicCount').textContent=basicCards.length;
     $('lootHeldMonster').innerHTML=cardsMarkup(monsterCards)||'<p class="muted">尚未获得怪物资源。</p>';
@@ -150,7 +203,8 @@
   }
   function startManual(){
     if(!selectedBoss)return;
-    const s=E.create(data,selectedBoss,selectedLevel,uid(),'manual',battleOptions());selectedDeck='';update(s,'已开始新战斗，牌库已准备好。');
+    selectedDeck='';
+    run(()=>E.create(data,selectedBoss,selectedLevel,uid(),'manual',battleOptions()),'已开始新战斗，牌库已准备好。');
   }
   function claim(){
     const s=current();if(!s)return;
@@ -223,6 +277,8 @@
         console.error('[Loot] Last response:',lastResponse);
         throw new Error(`牌库文件载入失败 (${lastError})`);
       }
+      await window.KDMDecks?.ready;
+      registerCustomDecks();
       const raw=localStorage.getItem(key);
       if(raw){
         const saved=JSON.parse(raw);if(saved.schemaVersion!==1||!saved.sessions)throw new Error('战利品存档格式无法识别');
@@ -252,7 +308,7 @@
     if(add){run(()=>E.take(data,current(),add.dataset.lootAdd),'已加入这张卡牌。');return;}
     const discard=e.target.closest('[data-loot-discard]'),zoom=e.target.closest('[data-loot-zoom]'),rule=e.target.closest('[data-loot-rule]');
     if(discard)run(()=>E.discard(data,current(),discard.dataset.lootDiscard),'已弃置。本场不会再抽到这张卡，可撤销误操作。');
-    if(zoom)modal(imageMarkup(zoom.dataset.lootZoom,true),data.cards[zoom.dataset.lootZoom].name);
+    if(zoom)modal(imageMarkup(zoom.dataset.lootZoom,true),card(zoom.dataset.lootZoom).name);
     if(rule)modal(`<img class="loot-rule-full" src="${esc(rule.dataset.lootRule)}" alt="奖励规则原图">`,'奖励规则原图');
   });
   $('lootConditions').addEventListener('change',e=>{

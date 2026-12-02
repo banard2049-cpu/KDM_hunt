@@ -12,3 +12,24 @@ if(!text.includes('registerPlugin(ShowdownHostPlugin.class)')){
  `);fs.writeFileSync(file,text);
 }
 console.log('Installed native ShowdownHost plugin');
+
+// Capacitor resolves the system camera activity before opening a capture input.
+// Declare that intent under package visibility so Android 11+ can find it.
+const manifestPath=path.join(root,'android/app/src/main/AndroidManifest.xml');
+const manifest=fs.readFileSync(manifestPath,'utf8');
+const queriesPattern=/<queries\b[^>]*>[\s\S]*?<\/queries>/;
+const queries=manifest.match(queriesPattern)?.[0];
+const imageCaptureAction='android.media.action.IMAGE_CAPTURE';
+if(!queries?.includes(imageCaptureAction)){
+ const newline=manifest.includes('\r\n')?'\r\n':'\n';
+ const intent=[
+  '        <intent>',
+  `            <action android:name="${imageCaptureAction}" />`,
+  '        </intent>',
+ ].join(newline);
+ const updated=queries
+  ?manifest.replace(queries,queries.slice(0,-'</queries>'.length).trimEnd()+newline+intent+newline+'    </queries>')
+  :manifest.replace(/^([\t ]*)<application\b/m,`    <queries>${newline}${intent}${newline}    </queries>${newline}${newline}$1<application`);
+ if(updated===manifest)throw Error('Unable to configure Android camera intent');
+ fs.writeFileSync(manifestPath,updated);
+}
