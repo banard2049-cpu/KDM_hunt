@@ -125,7 +125,7 @@
    seenNames.add(card.name);
    terrain.push(card);
   }
-  return [l.basicAction,l.info,...(l.starting||[]),...terrain,...(l.referenceCards||[]),...(s.terrainStart||[])].filter(Boolean);
+  return [l.basicAction,l.info,...(l.starting||[]),...terrain,...(s.terrainStart||[])].filter(Boolean);
  }
  function cardSide(card,active){
   if(!card.activeFile)return card;

@@ -10,6 +10,7 @@ assert.ok(H.decks[gigalion.huntEventsDeck].length>=4);
 assert.deepEqual(gigalion.huntTrack.map((tile,i)=>tile==='M'?i+1:0).filter(Boolean),[5,7,9,10]);
 assert.deepEqual(gigalion.levels.map(l=>l.monsterHuntPosition),[8,11]);
 const nukealope=M.find(m=>m.id==='screaming-nukealope'),antelope=M.find(m=>m.id==='screaming-antelope');
+const rockId='screaming-nukealope:makeshift-rock-pile';
 const lootPhoto=(id,name)=>L.cards[id].name===name&&L.sheets[L.cards[id].sheet].localPhoto===true;
 assert.equal(nukealope.huntEventsDeck,antelope.huntEventsDeck);
 assert.deepEqual(nukealope.huntTrack.map((tile,i)=>tile==='M'?i+1:0).filter(Boolean),[3,7,10]);
@@ -24,14 +25,17 @@ for(const [number,rewardCount] of [[2,10],[3,14]]){
  assert.ok(rewards.held.some(id=>lootPhoto(id,'网状抓手')));
  assert.equal(rewards.held.some(id=>L.cards[id].name==='Black Lichen'),number===3);
  assert.equal(rewards.held.some(id=>lootPhoto(id,'裂变胰脏')),number===3);
- const setup=SE.snapshot(S,SE.create(S,nukealope.id,level,'nukealope-showdown'));
+ const session=SE.create(S,nukealope.id,level,'nukealope-showdown');
+ const setup=SE.snapshot(S,session);
  assert.equal(setup.random.length,2);
  assert.equal(setup.level.zones[0].cells.length,28);
  assert.deepEqual(setup.level.unfixed.map(t=>t.name),['2 Acanthus Plants','2 Acanthus Plants','2 Acanthus Plants','Debris']);
  assert.ok(setup.level.basicAction.localPhoto&&setup.level.info.localPhoto);
  assert.deepEqual(setup.level.starting.filter(c=>c.activeFile).map(c=>c.name),['原子活力','卷握之尾','临界质量']);
  assert.equal(setup.level.starting.some(c=>c.name==='指数狂飙'&&c.localPhoto),number===3);
- assert.equal(setup.level.referenceCards[0].name,'临时石堆地形（参考）');
+ assert.ok(!setup.level.referenceCards);
+ assert.ok(!session.pool.includes(rockId));
+ assert.ok(SE.visibleExpansions(S,session).some(g=>g.cards.some(c=>c.id===rockId)));
  assert.ok(!setup.level.starting.some(c=>['screaming-nukealope:fission','screaming-nukealope:devoured'].includes(c.id)));
 }
 for(const b of [...M,...L.bosses,...S.bosses])assert.ok(!P.excluded.bosses.includes(b.id));

@@ -7,7 +7,7 @@ for(const b of data.bosses){assert.deepEqual(b.levels.map(l=>l.id),loot.bosses.f
  for(const z of l.zones)for(const [x,y]of z.cells){assert.ok(x>=1&&x<=22&&y>=1&&y<=16);}
  assert.ok(l.basicAction.file||l.basicAction.missing===true,`${b.id}/${l.id} basic action missing`);
  for(const t of [...l.fixed,...l.unfixed,...l.special])if(t.card?.file){assert.ok(/^Card/.test(t.card.source.objectType),t.name+' must be a card');assert.ok(['Terrain',''].includes(t.card.source.gmNotes),t.name+' must not be a terrain tile or innovation');assert.ok(!t.card.source.path.includes('Terrain Tiles'),t.name+' wrong archive');}
- for(const c of [l.basicAction,l.info,...l.starting,...(l.referenceCards||[])]){
+ for(const c of [l.basicAction,l.info,...l.starting]){
   if(c.localPhoto){
    for(const file of [c.file,c.activeFile].filter(Boolean))assert.match(file,/^assets\/loot\/hd\/[^/]+\.jpg$/);
    assert.ok(c.file,`${c.name}: missing photo path`);
@@ -76,6 +76,23 @@ const viewContext={window:{}};require('node:vm').runInNewContext(fs.readFileSync
 require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/showdown-view.js'),'utf8'),viewContext);
 const legacy=E.snapshot(data,lion);legacy.level.fixed[0].card={name:'2 Tall Grass',file:'wrong-terrain-tile.png'};legacy.random[0].card={name:legacy.random[0].name,file:'wrong-random-tile.png'};
 const target={style:{setProperty(){}},querySelectorAll(){return [];}};viewContext.window.ShowdownView.render(target,legacy);
+const rockId='screaming-nukealope:makeshift-rock-pile';
+const rockBoss='screaming-nukealope',rockLevel='level-2';
+const original=E.create(data,rockBoss,rockLevel,'rock');
+const rockFile=viewContext.window.ShowdownTerrain.byId[rockId].file;
+viewContext.window.ShowdownView.render(target,E.snapshot(data,original));
+assert.ok(!target.innerHTML.includes(rockFile),'optional terrain is absent from the initial gallery');
+const selectedPool={...original,pool:[...original.pool,rockId]};
+const drawn=E.choose(data,selectedPool,[original.random[0].id,rockId]);
+const narrowPool=[...original.taken.map(c=>c.id),original.random[0].id,rockId];
+assert.ok(E.draw(data,{...original,pool:narrowPool},()=>.5).random.some(c=>c.id===rockId));
+const restored=JSON.parse(JSON.stringify(drawn));
+viewContext.window.ShowdownView.render(target,E.snapshot(data,restored));
+assert.ok(target.innerHTML.includes(rockFile),'drawn optional terrain displays its card photo');
+assert.ok(E.create(data,rockBoss,rockLevel,'explicit-rock',['Core',rockId]).pool.includes(rockId));
+assert.ok(!E.create(data,'white-lion','level-2','no-rock',['Core',rockId]).pool.includes(rockId));
+assert.throws(()=>E.validate(data,{...lion,pool:[...lion.pool,rockId]}),/损坏/);
+viewContext.window.ShowdownView.render(target,legacy);
 assert.ok(target.innerHTML.includes('assets/board/showdown-board-final.jpg'),'default showdown render does not use the cropped board');
 // A battle that never touched the controls renders at the shipped defaults: the
 // viewer must put those numbers on the panel even when the snapshot is silent.

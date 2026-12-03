@@ -115,7 +115,7 @@
     return `<label class="sd-pool-card${checked?' on':''}"><input type="checkbox" data-pool-card="${V.esc(c.id)}" ${checked?'checked':''}>${thumb}<small>${V.esc(c.name)}${number}</small>${!c.photoId&&need.has(c.name)?'<em class="req">本关需要</em>':''}</label>`;
   }).join('');
   const picked=cards.filter(c=>poolSel.has(c.id)).length;
-  const tag=e.id==='CustomTerrain'?'':`<span class="tag">${e.group?'官方·'+V.esc(e.group)+'波':'官方'}</span>`;
+  const tag=['BossTerrain','CustomTerrain'].includes(e.id)?'':`<span class="tag">${e.group?'官方·'+V.esc(e.group)+'波':'官方'}</span>`;
   return `<div class="sd-pool-group" data-exp="${V.esc(e.id)}"><header><label><input type="checkbox" data-pool-group="${V.esc(e.id)}" ${picked===cards.length?'checked':''}><b>${V.esc(e.name)}</b></label>${tag}<span class="cnt">已选 ${picked}/${cards.length}</span></header><div class="sd-pool-grid">${rows}</div></div>`;
  }
  function poolUI(s){

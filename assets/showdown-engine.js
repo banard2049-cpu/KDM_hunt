@@ -21,6 +21,7 @@
  function expansionOf(data,id){return (data.expansions||[]).find(e=>e.id===id)||null;}
  function cardsOf(data,id){return expansionOf(data,id)?.cards||[];}
  function bossExpansion(data,bossId){return (data.bosses||[]).find(b=>b.id===bossId)?.expansion;}
+ function optionalTerrain(data,s){return data.bosses?.find(b=>b.id===s?.bossId)?.optionalTerrain||[];}
  function photoCopies(cards=[]){
   return cards.flatMap(({id,name,count})=>Array.from({length:count},(_,i)=>({
    id:i===0?id:id+':'+(i+1),name,photoId:id,copyNumber:i+1,copies:count
@@ -29,6 +30,7 @@
  function cardIndex(data,s){
   const m=new Map();
   for(const e of data.expansions||[])for(const c of e.cards)m.set(c.id,{...c,expansion:e.id});
+  for(const c of optionalTerrain(data,s))m.set(c.id,{...c});
   for(const c of photoCopies(s?.customTerrain))m.set(c.id,c);
   return m;
  }
@@ -39,8 +41,8 @@
  function suppliesRequired(data,expansion,level){const need=requiredTerrain(data,level);return !!expansion&&!!level&&(expansion.cards||[]).some(c=>need.has(c.name));}
  // Accepts expansion ids ("Core") and/or single card ids, so older callers and
  // tests that pass an expansion list keep working.
- function resolvePool(data,ids){
-  const index=cardIndex(data),out=[];
+ function resolvePool(data,ids,s){
+  const index=cardIndex(data,s),out=[];
   for(const id of ids||[]){
     const expansion=expansionOf(data,id);
     if(expansion)out.push(...expansion.cards.map(c=>c.id));
@@ -77,8 +79,11 @@
  function poolCards(data,s){const index=cardIndex(data,s);return poolIds(data,s).map(id=>index.get(id)).filter(Boolean);}
  function groupsOf(data,ids){return [...new Set((ids||[]).map(id=>ownerOf(data,id)).filter(Boolean))];}
  function visibleExpansions(data,s){
+  const groups=[...(data.expansions||[])],special=optionalTerrain(data,s);
+  if(special.length)groups.unshift({id:'BossTerrain',name:'特殊地形',cards:special});
   const photos=photoCopies(s?.customTerrain);
-  return photos.length?[...data.expansions,{id:'CustomTerrain',name:'拍照录入',cards:photos}]:data.expansions||[];
+  if(photos.length)groups.push({id:'CustomTerrain',name:'拍照录入',cards:photos});
+  return groups;
  }
  function withDeck(data,s,settings){
   const {boss,level}=context(data,s);
@@ -125,7 +130,7 @@
  }
  function create(data,bossId,levelId,id,pool,rng,settings){
   const {boss,level}=context(data,{bossId,levelId});
-  const ids=pool&&pool.length?resolvePool(data,pool):defaultPool(data,boss,level);
+  const ids=pool&&pool.length?resolvePool(data,pool,{bossId}):defaultPool(data,boss,level);
   const s={schemaVersion:1,id,bossId,levelId,createdAt:new Date().toISOString(),pool:ids,expansions:groupsOf(data,ids),revision:0};
   return settings?draw(data,withDeck(data,s,settings),rng,true):draw(data,s,rng);
  }

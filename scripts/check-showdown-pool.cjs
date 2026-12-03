@@ -210,6 +210,22 @@ const clickCard = (value, checked) => {
   await window.KDMShowdown.battle({id:'photos',bossId:'white-lion',levelId:'level-2'});
   assert.equal(localPreview.terrainPhotos[photoId],photo,'restored battles keep using their drawn photos');
 
+  // The makeshift rock pile can be added by hand only in a Nukealope battle.
+  const rockId='screaming-nukealope:makeshift-rock-pile';
+  assert.ok(!expNode._html.includes(rockId));
+  assert.ok(!registeredDeck.cards.some(c=>c.id===rockId));
+  settings=null;
+  await window.KDMShowdown.battle({id:'nuke',bossId:'screaming-nukealope',levelId:'level-2'});
+  assert.match(expNode._html,/特殊地形/);
+  assert.equal(expNode._boxes.find(c=>c.value===rockId)?.checked,false);
+  clickCard(rockId,true);
+  assert.ok(saved().sessions.nuke.pool.includes(rockId));
+  assert.ok(!localPreview.random.some(c=>c.id===rockId),'adding to the pool does not change the current draw');
+  await window.KDMShowdown.battle({id:'b1',bossId:'white-lion',levelId:'level-2'});
+  assert.ok(!expNode._html.includes(rockId));
+  await window.KDMShowdown.battle({id:'nuke',bossId:'screaming-nukealope',levelId:'level-2'});
+  assert.equal(expNode._boxes.find(c=>c.value===rockId)?.checked,true);
+
   console.log('Passed: random terrain pool defaults to 基础, is editable one card at a time, and the header button opens the second screen itself.');
   console.log('Passed: saved terrain decks, required pieces, photo copies, the LAN gallery, and undersized-deck recovery.');
 })().catch(e => { console.error(e); process.exit(1); });

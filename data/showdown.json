@@ -32368,15 +32368,7 @@
           "source": {
             "file": "用户拍摄规则页（第 30–31 页，印刷内容）",
             "module": "ScreamingNukealope"
-          },
-          "referenceCards": [
-            {
-              "id": "screaming-nukealope:makeshift-rock-pile",
-              "name": "临时石堆地形（参考）",
-              "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
-            }
-          ]
+          }
         },
         {
           "id": "level-3",
@@ -32699,15 +32691,19 @@
           "source": {
             "file": "用户拍摄规则页（第 30–31 页，印刷内容）",
             "module": "ScreamingNukealope"
-          },
-          "referenceCards": [
-            {
-              "id": "screaming-nukealope:makeshift-rock-pile",
-              "name": "临时石堆地形（参考）",
-              "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
-            }
-          ]
+          }
+        }
+      ],
+      "optionalTerrain": [
+        {
+          "id": "screaming-nukealope:makeshift-rock-pile",
+          "name": "临时石堆地形",
+          "card": {
+            "id": "screaming-nukealope:makeshift-rock-pile",
+            "name": "临时石堆地形",
+            "localPhoto": true,
+            "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
+          }
         }
       ]
     },
@@ -53012,7 +53008,7 @@
     },
     "screaming-nukealope:makeshift-rock-pile": {
       "id": "screaming-nukealope:makeshift-rock-pile",
-      "name": "临时石堆地形（参考）",
+      "name": "临时石堆地形",
       "localPhoto": true,
       "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
     }
