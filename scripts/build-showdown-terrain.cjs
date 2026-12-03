@@ -10,7 +10,7 @@ function build(root,data){
   byId[c.id]=c;byName[c.name]??=c;
  }
  for(const c of optional){
-  if(!c?.localPhoto||!/^assets\/loot\/hd\/[^/]+\.jpg$/.test(c.file))throw Error('Invalid optional terrain photo: '+c?.name);
+  if(!c?.localPhoto||!/^assets\/loot\/nukealope\/[\w-]+\.jpg$/.test(c.file))throw Error('Invalid optional terrain photo: '+c?.name);
   byId[c.id]=c;byName[c.name]??=c;
  }
  const version=crypto.createHash('sha256').update(JSON.stringify(byId)).digest('hex').slice(0,16);

@@ -3822,7 +3822,7 @@
           "rule": {
             "book": "Vignette of Death: Screaming Nukealope",
             "title": "决战：尖啸核变羚羊",
-            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "file": "assets/loot/nukealope/screaming-nukealope-30-31.jpg",
             "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
           },
           "reward": {
@@ -3861,7 +3861,7 @@
           "rule": {
             "book": "Vignette of Death: Screaming Nukealope",
             "title": "决战：尖啸核变羚羊",
-            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "file": "assets/loot/nukealope/screaming-nukealope-30-31.jpg",
             "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
           },
           "reward": {
@@ -14091,14 +14091,14 @@
       "aspect": 0.645161
     },
     "screaming-nukealope--webbed-grabber": {
-      "file": "assets/loot/hd/nukealope-webbed-grabber.jpg",
+      "file": "assets/loot/nukealope/nukealope-webbed-grabber.jpg",
       "w": 1,
       "h": 1,
       "aspect": 0.645,
       "localPhoto": true
     },
     "screaming-nukealope--fission-pancreas": {
-      "file": "assets/loot/hd/nukealope-fission-pancreas.jpg",
+      "file": "assets/loot/nukealope/nukealope-fission-pancreas.jpg",
       "w": 1,
       "h": 1,
       "aspect": 0.645,

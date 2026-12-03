@@ -21,7 +21,23 @@ assets/cards/
 assets/hunt-backs/
 assets/hunt-sheets/
 assets/loot/*
-!assets/loot/kings-man-core.jpg
+assets/showdown/
+tools/android/launcher-icons/
+tools/assets/
+
+# Images are distributed through the asset archive.
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[sS][vV][gG]
+*.[gG][iI][fF]
+*.[iI][cC][oO]
+*.[bB][mM][pP]
+*.[aA][vV][iI][fF]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[hH][eE][iI][cC]
 
 # --- Private HD assets (not uploaded anywhere) ---
 # High-resolution (HD) images are private and kept locally only.
@@ -36,6 +52,7 @@ assets/**/hd/
 # APK files built locally should not be committed
 *.apk
 kdm-hunt-assets.tar.gz
+/.asset-download-*/
 
 # --- Android / Capacitor (generated at build time by CI, not committed) ---
 /android/
@@ -66,6 +83,3 @@ Desktop.ini
 *.swp
 *.tmp
 *~
-
-# Imported showdown images follow the existing local asset workflow.
-assets/showdown/

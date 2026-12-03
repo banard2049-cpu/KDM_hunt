@@ -99,6 +99,7 @@ git push origin v1.0.0
 
 ```bash
 npm install
+node scripts/download-assets.cjs
 npm run web:stage
 npx cap add android
 npm run android:sync
@@ -113,4 +114,4 @@ APK 输出在 `android/app/build/outputs/apk/debug/`。
 
 本分支移除社区扩展 Boss、追加狩猎牌、资源与地形。Bone Eaters 属于赌博者宝箱，保留并修正分类。王之侍卫恢复基础规则奖励表。
 
-GitHub Release 上的原始图包保持不变。下载后运行 `npm run assets:clean`（需要 Python 和 Pillow），按 `scripts/official-assets.json` 生成只保留所需图块的图集并删除本地未引用资源。`npm run web:stage` 自动执行清理并重建离线目录，旧图包不会把社区内容带入新版安装包。
+标准图片统一通过 `assets-v3` 资产包提供，包含尖啸核变羚羊的实拍规则页、卡图和 Android 启动图标。运行 `node scripts/download-assets.cjs` 恢复图片。`npm run web:stage` 会按 `scripts/official-assets.json` 清理并重建离线目录。打包和下载细节见 [资源管理说明](docs/ASSETS_MANAGEMENT.md)。

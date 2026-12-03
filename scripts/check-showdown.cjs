@@ -9,7 +9,10 @@ for(const b of data.bosses){assert.deepEqual(b.levels.map(l=>l.id),loot.bosses.f
  for(const t of [...l.fixed,...l.unfixed,...l.special])if(t.card?.file){assert.ok(/^Card/.test(t.card.source.objectType),t.name+' must be a card');assert.ok(['Terrain',''].includes(t.card.source.gmNotes),t.name+' must not be a terrain tile or innovation');assert.ok(!t.card.source.path.includes('Terrain Tiles'),t.name+' wrong archive');}
  for(const c of [l.basicAction,l.info,...l.starting]){
   if(c.localPhoto){
-   for(const file of [c.file,c.activeFile].filter(Boolean))assert.match(file,/^assets\/loot\/hd\/[^/]+\.jpg$/);
+   for(const file of [c.file,c.activeFile].filter(Boolean)){
+    assert.match(file,/^assets\/loot\/nukealope\/[\w-]+\.jpg$/);
+    assert.ok(fs.existsSync(path.join(root,file)),`Missing standard photo: ${file}`);
+   }
    assert.ok(c.file,`${c.name}: missing photo path`);
   }else if(c.file){
    assert.ok(fs.existsSync(path.join(root,c.file)));

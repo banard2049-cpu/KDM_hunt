@@ -3,6 +3,7 @@
 Run after downloading an older asset archive and before staging or packing.
 Pillow is required only when an original mixed atlas needs sanitizing.
 """
+import argparse
 import json
 import pathlib
 import re
@@ -19,6 +20,11 @@ def inside(relative):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--list-standard', action='store_true',
+                        help='list the standard assets for packaging without removing local files')
+    args = parser.parse_args()
+
     board = inside('assets/board/showdown-board-final.jpg')
     if not board.exists():
         board.parent.mkdir(parents=True, exist_ok=True)
@@ -55,9 +61,13 @@ def main():
     for p in (ROOT / 'assets/cards').rglob('*'):
         if p.is_file() and p.name in text:
             keep.add(p.relative_to(ROOT).as_posix())
-    missing = [p for p in keep if not inside(p).exists() and '/hd/' not in p and 'rulebook-hd/' not in p]
+    standard = [p for p in sorted(keep) if is_standard(p)]
+    missing = [p for p in standard if not inside(p).is_file()]
     if missing:
-        raise FileNotFoundError('Missing referenced assets: ' + ', '.join(sorted(missing)))
+        raise FileNotFoundError('Missing referenced assets: ' + ', '.join(missing))
+    if args.list_standard:
+        print('\n'.join(standard))
+        return
     removed = size = 0
     for directory in ['board', 'cards', 'hunt-backs', 'hunt-sheets', 'loot', 'showdown']:
         base = inside('assets/' + directory)
@@ -73,6 +83,12 @@ def main():
                 checked.unlink()
                 removed += 1
     print(f'Official assets: {generated} atlases generated; {removed} unused files removed ({size / 1048576:.1f} MiB).')
+
+
+def is_standard(relative):
+    path = pathlib.PurePosixPath(relative.lower())
+    return (not {'hd', 'rulebook-hd'}.intersection(path.parts[:-1])
+            and not path.stem.endswith(('-hd', '_hd')))
 
 
 if __name__ == '__main__':

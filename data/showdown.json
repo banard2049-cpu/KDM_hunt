@@ -32094,7 +32094,7 @@
           "rule": {
             "book": "Vignette of Death: Screaming Nukealope",
             "title": "决战：尖啸核变羚羊",
-            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "file": "assets/loot/nukealope/screaming-nukealope-30-31.jpg",
             "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
           },
           "figures": [
@@ -32331,35 +32331,35 @@
               "id": "screaming-nukealope:atomic-vitality",
               "name": "原子活力",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-atomic-vitality-dormant.jpg",
-              "activeFile": "assets/loot/hd/nukealope-atomic-vitality-active.jpg"
+              "file": "assets/loot/nukealope/nukealope-atomic-vitality-dormant.jpg",
+              "activeFile": "assets/loot/nukealope/nukealope-atomic-vitality-active.jpg"
             },
             {
               "id": "screaming-nukealope:coiled-tail",
               "name": "卷握之尾",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-coiled-tail-dormant.jpg",
-              "activeFile": "assets/loot/hd/nukealope-coiled-tail-active.jpg"
+              "file": "assets/loot/nukealope/nukealope-coiled-tail-dormant.jpg",
+              "activeFile": "assets/loot/nukealope/nukealope-coiled-tail-active.jpg"
             },
             {
               "id": "screaming-nukealope:critical-mass",
               "name": "临界质量",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-critical-mass-dormant.jpg",
-              "activeFile": "assets/loot/hd/nukealope-critical-mass-active.jpg"
+              "file": "assets/loot/nukealope/nukealope-critical-mass-dormant.jpg",
+              "activeFile": "assets/loot/nukealope/nukealope-critical-mass-active.jpg"
             }
           ],
           "basicAction": {
             "id": "screaming-nukealope:basic-action",
             "name": "基本行动 · 尖啸核变羚羊",
             "localPhoto": true,
-            "file": "assets/loot/hd/nukealope-basic-action.jpg"
+            "file": "assets/loot/nukealope/nukealope-basic-action.jpg"
           },
           "info": {
             "id": "screaming-nukealope:data",
             "name": "属性卡 · 尖啸核变羚羊",
             "localPhoto": true,
-            "file": "assets/loot/hd/nukealope-data.jpg"
+            "file": "assets/loot/nukealope/nukealope-data.jpg"
           },
           "warnings": [
             "命中部位牌组移除「陷阱！」和「毛茸茸的尾巴」，加入两张「裂变」。本能「啃食」会用到「吞噬」状态。",
@@ -32377,7 +32377,7 @@
           "rule": {
             "book": "Vignette of Death: Screaming Nukealope",
             "title": "决战：尖啸核变羚羊",
-            "file": "assets/loot/hd/screaming-nukealope-30-31.jpg",
+            "file": "assets/loot/nukealope/screaming-nukealope-30-31.jpg",
             "source": "用户拍摄规则页（第 30–31 页，印刷内容）"
           },
           "figures": [
@@ -32614,28 +32614,28 @@
               "id": "screaming-nukealope:atomic-vitality",
               "name": "原子活力",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-atomic-vitality-dormant.jpg",
-              "activeFile": "assets/loot/hd/nukealope-atomic-vitality-active.jpg"
+              "file": "assets/loot/nukealope/nukealope-atomic-vitality-dormant.jpg",
+              "activeFile": "assets/loot/nukealope/nukealope-atomic-vitality-active.jpg"
             },
             {
               "id": "screaming-nukealope:coiled-tail",
               "name": "卷握之尾",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-coiled-tail-dormant.jpg",
-              "activeFile": "assets/loot/hd/nukealope-coiled-tail-active.jpg"
+              "file": "assets/loot/nukealope/nukealope-coiled-tail-dormant.jpg",
+              "activeFile": "assets/loot/nukealope/nukealope-coiled-tail-active.jpg"
             },
             {
               "id": "screaming-nukealope:critical-mass",
               "name": "临界质量",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-critical-mass-dormant.jpg",
-              "activeFile": "assets/loot/hd/nukealope-critical-mass-active.jpg"
+              "file": "assets/loot/nukealope/nukealope-critical-mass-dormant.jpg",
+              "activeFile": "assets/loot/nukealope/nukealope-critical-mass-active.jpg"
             },
             {
               "id": "screaming-nukealope:exponential",
               "name": "指数狂飙",
               "localPhoto": true,
-              "file": "assets/loot/hd/nukealope-exponential.jpg"
+              "file": "assets/loot/nukealope/nukealope-exponential.jpg"
             },
             {
               "id": "0:0d5d26:265803",
@@ -32676,13 +32676,13 @@
             "id": "screaming-nukealope:basic-action",
             "name": "基本行动 · 尖啸核变羚羊",
             "localPhoto": true,
-            "file": "assets/loot/hd/nukealope-basic-action.jpg"
+            "file": "assets/loot/nukealope/nukealope-basic-action.jpg"
           },
           "info": {
             "id": "screaming-nukealope:data",
             "name": "属性卡 · 尖啸核变羚羊",
             "localPhoto": true,
-            "file": "assets/loot/hd/nukealope-data.jpg"
+            "file": "assets/loot/nukealope/nukealope-data.jpg"
           },
           "warnings": [
             "命中部位牌组移除「陷阱！」和「毛茸茸的尾巴」，加入两张「裂变」。本能「啃食」会用到「吞噬」状态。",
@@ -32702,7 +32702,7 @@
             "id": "screaming-nukealope:makeshift-rock-pile",
             "name": "临时石堆地形",
             "localPhoto": true,
-            "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
+            "file": "assets/loot/nukealope/nukealope-makeshift-rock-pile.jpg"
           }
         }
       ]
@@ -52971,46 +52971,46 @@
       "id": "screaming-nukealope:basic-action",
       "name": "基本行动 · 尖啸核变羚羊",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-basic-action.jpg"
+      "file": "assets/loot/nukealope/nukealope-basic-action.jpg"
     },
     "screaming-nukealope:data": {
       "id": "screaming-nukealope:data",
       "name": "属性卡 · 尖啸核变羚羊",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-data.jpg"
+      "file": "assets/loot/nukealope/nukealope-data.jpg"
     },
     "screaming-nukealope:atomic-vitality": {
       "id": "screaming-nukealope:atomic-vitality",
       "name": "原子活力",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-atomic-vitality-dormant.jpg",
-      "activeFile": "assets/loot/hd/nukealope-atomic-vitality-active.jpg"
+      "file": "assets/loot/nukealope/nukealope-atomic-vitality-dormant.jpg",
+      "activeFile": "assets/loot/nukealope/nukealope-atomic-vitality-active.jpg"
     },
     "screaming-nukealope:coiled-tail": {
       "id": "screaming-nukealope:coiled-tail",
       "name": "卷握之尾",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-coiled-tail-dormant.jpg",
-      "activeFile": "assets/loot/hd/nukealope-coiled-tail-active.jpg"
+      "file": "assets/loot/nukealope/nukealope-coiled-tail-dormant.jpg",
+      "activeFile": "assets/loot/nukealope/nukealope-coiled-tail-active.jpg"
     },
     "screaming-nukealope:critical-mass": {
       "id": "screaming-nukealope:critical-mass",
       "name": "临界质量",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-critical-mass-dormant.jpg",
-      "activeFile": "assets/loot/hd/nukealope-critical-mass-active.jpg"
+      "file": "assets/loot/nukealope/nukealope-critical-mass-dormant.jpg",
+      "activeFile": "assets/loot/nukealope/nukealope-critical-mass-active.jpg"
     },
     "screaming-nukealope:exponential": {
       "id": "screaming-nukealope:exponential",
       "name": "指数狂飙",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-exponential.jpg"
+      "file": "assets/loot/nukealope/nukealope-exponential.jpg"
     },
     "screaming-nukealope:makeshift-rock-pile": {
       "id": "screaming-nukealope:makeshift-rock-pile",
       "name": "临时石堆地形",
       "localPhoto": true,
-      "file": "assets/loot/hd/nukealope-makeshift-rock-pile.jpg"
+      "file": "assets/loot/nukealope/nukealope-makeshift-rock-pile.jpg"
     }
   },
   "warnings": []
