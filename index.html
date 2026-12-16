@@ -93,7 +93,7 @@ button.primary{background:#a25b3d;border-color:#d98760}
 .crop-nav{display:flex;gap:12px;margin:8px 0}.crop-nav button{font-size:18px;font-weight:600;padding:12px 28px;min-width:120px}
 .track-wrap{position:relative}.panel-gather-row{margin-left:auto;justify-content:flex-end}.panel-gather-row .gather-card{padding-top:6px;padding-bottom:6px}
 @media(max-width:760px){.crop-editor{grid-template-columns:1fr}.panel-gather-row{width:100%;margin-left:0;justify-content:flex-start}}
-</style><link rel="stylesheet" href="assets/loot.css?v=1.2.0"><link rel="stylesheet" href="assets/showdown.css"><link rel="stylesheet" href="assets/custom-decks.css"><link rel="stylesheet" href="assets/card-photo.css"></head><body>
+</style><link rel="stylesheet" href="assets/loot.css?v=1.3.2"><link rel="stylesheet" href="assets/showdown.css"><link rel="stylesheet" href="assets/custom-decks.css"><link rel="stylesheet" href="assets/card-photo.css"><link rel="stylesheet" href="assets/portrait.css?v=2"></head><body>
 <header><h1>KDM 自动狩猎工具 <small class="muted">独立离线版</small></h1><nav class="mode-nav" aria-label="功能切换"><button id="goHunt" class="primary">狩猎</button><button id="goLoot">战利品</button></nav><div class="header-actions"><button id="sdOpenTop" type="button" title="在电脑上另开一个窗口显示决战布场">第二屏幕</button></div></header>
 <div class="app"><aside><button id="sidebarToggle" class="sidebar-toggle" type="button" aria-expanded="true">收起侧栏</button>
 <label class="field"><span>扩展筛选</span><select id="exp"></select></label>
@@ -125,8 +125,8 @@ button.primary{background:#a25b3d;border-color:#d98760}
     <span><b class="event-o" style="color:#d7d2c3">O</b> 压倒性黑暗</span>
   </div>
   <div class="row"><button id="advance" class="primary" disabled>推进一步</button><button id="undo" disabled>撤销</button><button id="save">保存存档</button><button id="export">导出 JSON</button><div class="posrow">
-    <div class="poscontrol"><label for="partyPos">幸存者位置</label><button type="button" class="pos-step" data-pos="party" data-delta="-1" aria-label="幸存者位置减一">-</button><input type="number" id="partyPos" min="0" max="11"><button type="button" class="pos-step" data-pos="party" data-delta="1" aria-label="幸存者位置加一">+</button></div>
-    <div class="poscontrol"><label for="monsterPos">怪物位置</label><button type="button" class="pos-step" data-pos="monster" data-delta="-1" aria-label="怪物位置减一">-</button><input type="number" id="monsterPos" min="1" max="11"><button type="button" class="pos-step" data-pos="monster" data-delta="1" aria-label="怪物位置加一">+</button></div>
+    <div class="poscontrol"><label for="partyPos">幸存者位置</label><button type="button" class="pos-step" data-pos="party" data-delta="-1" aria-label="幸存者位置减一">-</button><input type="number" id="partyPos" min="0" max="12"><button type="button" class="pos-step" data-pos="party" data-delta="1" aria-label="幸存者位置加一">+</button></div>
+    <div class="poscontrol"><label for="monsterPos">怪物位置</label><button type="button" class="pos-step" data-pos="monster" data-delta="-1" aria-label="怪物位置减一">-</button><input type="number" id="monsterPos" min="1" max="12"><button type="button" class="pos-step" data-pos="monster" data-delta="1" aria-label="怪物位置加一">+</button></div>
     <span class="muted" id="posHint"></span>
   </div></div>
 </div>
@@ -151,7 +151,7 @@ button.primary{background:#a25b3d;border-color:#d98760}
 <div class="panel"><h3>日志</h3><div id="log" class="log muted"></div></div>
 </section>
 <section id="lootPage" hidden>
-<div id="lootNotice" class="loot-notice" role="status" aria-live="polite">正在载入战利品牌库…</div><div id="lootEmpty" class="loot-empty"><div class="loot-empty-message">选择 Boss 和等级，开始新战斗。</div><div id="lootPreStartRules" class="loot-prestart-rules" hidden><h3>当前等级规则书</h3><div class="loot-rule-grid"></div></div></div>
+<div id="lootStarvation" class="loot-notice" hidden></div><div id="lootNotice" class="loot-notice" role="status" aria-live="polite">正在载入战利品牌库…</div><div id="lootEmpty" class="loot-empty"><div class="loot-empty-message">选择 Boss 和等级，开始新战斗。</div><div id="lootPreStartRules" class="loot-prestart-rules" hidden><h3>当前等级规则书</h3><div class="loot-rule-grid"></div></div></div>
 <div id="lootBattle" hidden><div class="panel loot-reward">
  <div id="lootBattlePreview" class="loot-battle-preview">
   <details><summary>查看奖励规则原图</summary><div id="lootRules" class="loot-rule-grid"></div></details>
@@ -212,7 +212,7 @@ button.primary{background:#a25b3d;border-color:#d98760}
   <div class="custom-deck-body"><img id="customDeckPhotoImage" alt="卡牌照片"></div>
 </dialog>
 <script src="assets/card-photo.js"></script><script src="assets/custom-decks.js"></script>
-<script src="assets/loot-engine.js?v=1.3.0"></script><script src="assets/loot-card-names.js"></script><script src="assets/loot-ui.js?v=1.3.0"></script>
+<script src="assets/loot-engine.js?v=1.3.1"></script><script src="assets/loot-card-names.js"></script><script src="assets/loot-ui.js?v=1.3.3"></script>
 <script>
 const $=s=>document.querySelector(s);
 let D={monsters:[],expansions:[]},S=null,history=[],gatherMode=null;
@@ -505,6 +505,20 @@ function begin(){
 
 // Survivors advance one space toward the monster and resolve that space's
 // event. When they reach the monster's space the encounter begins.
+function recordEncounter(){
+  S.encountered=true;
+  const step=S.monsterPos;
+  const event={type:'遭遇 / 对峙',step,encounter:true};
+  if(step===STARVE_POS){
+    event.starvation=1+Math.floor(Math.random()*5);
+    event.type=starvationText(event.starvation);
+  }
+  S.drawn.push(event);
+  log(`格 ${step}/${STARVE_POS}：${event.type}，进入对峙！`);
+}
+function starvationText(roll){
+  return `饥饿 · 1d5 = ${roll}，请从营地库存移除 ${roll} 份资源`;
+}
 function advance(){
   if(!S||S.encountered)return;
   history.push(JSON.stringify(S));
@@ -528,9 +542,7 @@ function advance(){
   }
   if(c){S.drawn.push({type:c.name,sym:'G',step:nextPos,card:c,gather:true});log(`格 ${nextPos}：结算${c.name}`)}
   else if(S.partyPos>=S.monsterPos){
-    S.encountered=true;
-    S.drawn.push({type:'遭遇 / 对峙',step:nextPos,encounter:true});
-    log(`格 ${nextPos}/${S.track.length}：遭遇怪物，进入对峙！`);
+    recordEncounter();
   }else resolveHuntSpace(nextPos);
   render();autosave();
   if(S.encountered&&typeof window!=='undefined')window.KDMLoot?.encounter(S);
@@ -550,7 +562,7 @@ function resolveHuntSpace(step){
   const empty=!card&&!random&&(sym==='H'||sym==='M');
   const type=empty?'当前牌库没有可抽取的卡牌':(card?.photoId?card.name:EVENT_NAME[sym]||'狩猎事件');
   S.drawn.push({type,sym,step,card,random,empty});
-  log(`格 ${step}/${S.track.length}：${type}${random?' — 随机结果 '+random.roll:''}${card?.name&&card.name!==type?' — '+card.name:''}`);
+  log(`格 ${step}/${STARVE_POS}：${type}${random?' — 随机结果 '+random.roll:''}${card?.name&&card.name!==type?' — '+card.name:''}`);
 }
 
 // Return the card reference for a track symbol. M draws (without replacement)
@@ -603,11 +615,11 @@ function render(){
   if(!S){return}
   if($('#addArcSurvivor'))$('#addArcSurvivor').checked=!!S.addArcSurvivor;
   if($('#addScout'))$('#addScout').checked=!!S.addScout;
-  let n=S.track.length;
+  const n=STARVE_POS;
   const monsterName=D.monsters.find(m=>m.id===S.monster.id)?.name||S.monster.name;
   $('#title').textContent=`${monsterName} · ${S.levelName||('Level '+S.level)}`;
   let partyLabel=S.partyPos===0?'起始台':`${S.partyPos}/${n}`;
-  $('#status').textContent=S.encountered?`已遭遇（对峙格 ${S.monsterPos}）`:`幸存者 ${partyLabel}｜怪物 ${S.monsterPos}`;
+  $('#status').textContent=S.encountered&&S.monsterPos===STARVE_POS?S.drawn.at(-1).type:S.encountered?`已遭遇（对峙格 ${S.monsterPos}）`:`幸存者 ${partyLabel}｜怪物 ${S.monsterPos===STARVE_POS?'饥饿格 12':S.monsterPos}`;
   $('#partyPos').value=S.partyPos;$('#monsterPos').value=S.monsterPos;
   $('#partyPos').max=$('#monsterPos').max=n;
   $('#posHint').textContent='';
@@ -615,11 +627,11 @@ function render(){
   // "Hunt Track Start" (pos 0, leftmost) holds no card — the party begins here
   // and resolves each space only after moving onto it. Rendered as a real cell
   // so the token has a home, matching the TTS board.
-  // The cropped board already contains the printed start/starvation artwork;
-  // keep those side panels free of extra boxes and labels.
-  let startToken=S.partyPos===0?`<div class="step" style="left:0;width:${(CELL_BOX[0][1]*100).toFixed(2)}%"><div class="token party" title="幸存者（起始）">⚔</div></div>`:'';
+  // The printed board supplies both end labels on desktop.
+
+  let startToken=S.partyPos===0?`<div class="step hunt-start" style="left:0;width:${(CELL_BOX[0][1]*100).toFixed(2)}%"><div class="token party" title="幸存者（起始）">⚔</div></div>`:'<div class="step hunt-start empty-start"></div>';
   $('#track').innerHTML=`<div class="track-slots">`+startToken+
-    S.track.map((x,i)=>{
+    [...S.track,null].map((x,i)=>{
       let idx=i+1,cls=EVENT_CLASS[x]||'';
       if(idx<S.partyPos)cls+=' done';
       // The monster's space glows red only once the encounter actually begins;
@@ -631,6 +643,9 @@ function render(){
       if(idx===S.monsterPos)tokens+='<div class="token monster" title="怪物起始位">✦</div>';
       let box=CELL_BOX[idx]||[0,0];
       let style=`left:${(box[0]*100).toFixed(2)}%;width:${(box[1]*100).toFixed(2)}%`;
+      if(idx===STARVE_POS){
+        return `<div class="step starvation ${cls}" style="${style}" title="饥饿：在此遭遇时从营地库存移除 1d5 资源"><small>12</small><span class="starvation-label">饥饿 · 从营地库存移除 1d5 资源</span>${tokens}</div>`;
+      }
       let label=EVENT_NAME[x]||'狩猎事件';
       let overlays=(S.overlays&&S.overlays[idx])||[];
       let topOverlay=overlays[overlays.length-1];
@@ -643,6 +658,7 @@ function render(){
       return `<div class="step ${cls}" data-step="${idx}" style="${style}" title="${idx}：${label}"><small>${idx}</small>${back}${cardFace}${overlayMarkup}<span class="track-symbol">${x}</span>${tokens}</div>`;
     }).join('')+`</div>`;
   let e=S.drawn[S.drawn.length-1];
+  window.KDMLoot?.setStarvation(S.battleId,S.encountered?e?.starvation:null);
   const instruction=e?.encounter?'布置遭遇卡与幸存者/怪物起始位，开始对峙。'
     :e?.gather?'采集卡已结算。':e?.card?.photoId?'请按照片上的卡牌说明结算。':'请按规则书或卡牌说明结算并记录。';
   $('#current').innerHTML=e?`<div class="drawcard">${cardMarkup(e.card,true)}<div class="meta"><b>${escapeHuntText(e.type)}</b>${e.sym?`<span class="tag ${e.sym.toLowerCase()}">${e.sym}</span>`:''}<div class="muted">轨道格 ${e.step}/${n}</div>${randomMarkup(e.random)}${e.empty?'':`<div class="muted" style="margin-top:6px">${instruction}</div>`}</div></div>`:'—';
@@ -693,12 +709,12 @@ function renderDeckView(){
 function setPos(which,val){
   if(!S)return;
   history.push(JSON.stringify(S));
-  // Party may sit on the start pad (0); monster stays on a numbered space (>=1).
-  let n=S.track.length;
+  const n=STARVE_POS;
   if(which==='party'){let v=Math.min(n,Math.max(0,+val||0));S.partyPos=Math.min(v,S.monsterPos)}
   else{let v=Math.min(n,Math.max(1,+val||1));S.monsterPos=Math.max(v,S.partyPos)}
   const wasEncountered=S.encountered;
-  S.encountered=S.partyPos>=S.monsterPos;
+  if(!wasEncountered&&S.partyPos===S.monsterPos)recordEncounter();
+  else S.encountered=S.partyPos===S.monsterPos;
   render();log(`手动调整：幸存者@${S.partyPos}，怪物@${S.monsterPos}`);autosave();
   if(!wasEncountered&&S.encountered&&typeof window!=='undefined')window.KDMLoot?.encounter(S);
 }
@@ -718,18 +734,40 @@ $('#huntPage').addEventListener('click',event=>{
   if(card)window.KDMDecks?.preview(card.dataset.huntPhoto,card.dataset.cardName);
 });
 $('#exp').onchange=renderMonsters;$('#search').oninput=renderMonsters;
-$('#sidebarToggle').onclick=()=>{let app=$('.app'),collapsed=app.classList.toggle('sidebar-collapsed'),btn=$('#sidebarToggle');btn.setAttribute('aria-expanded',String(!collapsed));btn.textContent=collapsed?'展开侧栏':'收起侧栏';};
+const compactLayout=matchMedia('(max-width:760px), (orientation:portrait)');
+function setSidebarCollapsed(collapsed){
+  document.querySelector('.app').classList.toggle('sidebar-collapsed',collapsed);
+  for(const id of ['sidebarToggle','lootSidebarToggle']){
+    const btn=document.getElementById(id);
+    const action=collapsed?'展开':'收起';
+    btn.setAttribute('aria-expanded',String(!collapsed));
+    btn.removeAttribute('aria-label');
+    btn.textContent=action+(compactLayout.matches?(id==='sidebarToggle'?'狩猎设置':'战利品设置'):'侧栏');
+  }
+}
+for(const id of ['sidebarToggle','lootSidebarToggle']){
+  document.getElementById(id).onclick=()=>setSidebarCollapsed(!document.querySelector('.app').classList.contains('sidebar-collapsed'));
+}
+setSidebarCollapsed(false);
+compactLayout.addEventListener('change',()=>setSidebarCollapsed(document.querySelector('.app').classList.contains('sidebar-collapsed')));
+function focusPlayArea(){
+  if(!compactLayout.matches)return;
+  setSidebarCollapsed(true);
+  window.scrollTo(0,0);
+}
+$('#lootNew').addEventListener('click',()=>{if(!$('#lootBattle').hidden)focusPlayArea()});
+$('#lootSessions').addEventListener('change',()=>{if($('#lootSessions').value)focusPlayArea()});
 $('#rulebookVersion').value=rulebookVersion;
 $('#rulebookVersion').onchange=e=>{localStorage.setItem(cropStorageKey(),JSON.stringify(randomCrops));rulebookVersion=e.target.value==='hd'?'hd':'standard';localStorage.setItem('kdm-rulebook-version',rulebookVersion);loadRandomCrops();RANDOM_EVENT_PAGES=rulebookVersion==='hd'?RANDOM_EVENT_PAGES_HD:RANDOM_EVENT_PAGES_STANDARD;initCropEditor();$('#cropImage').src=rulebookAsset($('#cropPage').value);renderRandomEvent();window.KDMLoot?.refresh();};
 document.querySelectorAll('.gather-card').forEach(b=>b.onclick=()=>{if(!S){$('#gatherHint').textContent='请先开始狩猎';return}gatherMode=b.dataset.gather;document.querySelectorAll('.gather-card').forEach(x=>x.classList.toggle('primary',x===b));$('#gatherHint').textContent='请选择轨道格';});
 $('#level').onchange=renderStartPositionHint;
-$('#start').onclick=begin;$('#advance').onclick=advance;
+$('#start').onclick=()=>{begin();if(S)focusPlayArea()};$('#advance').onclick=advance;
 $('#randomEvent').onclick=rollRandomEvent;$('#randomAgain').onclick=rollRandomEvent;
 $('#partyPos').onchange=e=>setPos('party',e.target.value);
 $('#monsterPos').onchange=e=>setPos('monster',e.target.value);
 document.querySelectorAll('.pos-step').forEach(b=>b.onclick=()=>{if(S)setPos(b.dataset.pos,S[b.dataset.pos+'Pos']+Number(b.dataset.delta))});
 $('#undo').onclick=()=>{if(history.length){S=JSON.parse(history.pop());render();log('已撤销上一步');autosave()}};
-$('#clear').onclick=()=>{S=null;history=[];gatherMode=null;if($('#ordinaryDeckPanel'))$('#ordinaryDeckPanel').open=false;$('#gatherHint').textContent='';document.querySelectorAll('.gather-card').forEach(b=>b.classList.remove('primary'));$('#addArcSurvivor').checked=false;$('#addScout').checked=false;randomEventState=null;localStorage.removeItem('kdm-current-official-v1');localStorage.removeItem('kdm-random-event');$('#title').textContent='尚未开始';$('#status').textContent='';$('#track').className='track';$('#track').innerHTML='<span class="muted">选择怪物和等级后开始</span>';$('#current').innerHTML='—';$('#drawn').innerHTML='<span class="muted">—</span>';$('#advance').disabled=true;$('#undo').disabled=true;renderDeckView();renderRandomEvent()};
+$('#clear').onclick=()=>{window.KDMLoot?.setStarvation(null,null);S=null;history=[];gatherMode=null;if($('#ordinaryDeckPanel'))$('#ordinaryDeckPanel').open=false;$('#gatherHint').textContent='';document.querySelectorAll('.gather-card').forEach(b=>b.classList.remove('primary'));$('#addArcSurvivor').checked=false;$('#addScout').checked=false;randomEventState=null;localStorage.removeItem('kdm-current-official-v1');localStorage.removeItem('kdm-random-event');$('#title').textContent='尚未开始';$('#status').textContent='';$('#track').className='track';$('#track').innerHTML='<span class="muted">选择怪物和等级后开始</span>';$('#current').innerHTML='—';$('#drawn').innerHTML='<span class="muted">—</span>';$('#advance').disabled=true;$('#undo').disabled=true;renderDeckView();renderRandomEvent()};
 $('#note').oninput=e=>{if(S){S.note=e.target.value;autosave()}};
 $('#save').onclick=()=>{if(S){S.id=prompt('存档名称',S.id)||S.id;autosave();alert('已保存')}};
 $('#export').onclick=()=>{if(S){autosave();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=(S.id||'kdm-hunt')+'.json';a.click()}};

@@ -129,7 +129,12 @@
     return copy(state);
   }
   function change(s,label,fn) {
-    const next=copy(s);fn(next);next.history.push({label,state:checkpoint(s)});return next;
+    // Previous checkpoints and the battle's deck configuration are immutable.
+    const next=checkpoint(s);
+    if(s.deckOverrides)next.deckOverrides=s.deckOverrides;
+    fn(next);
+    next.history=[...s.history,{label,state:checkpoint(s)}];
+    return next;
   }
   function drawInto(data,s,id,count,random) {
     integer(count); if(!count)return;
@@ -164,7 +169,7 @@
   function discard(data,s,cid) {return change(s,'弃置',n=>{const i=n.held.indexOf(cid);if(i<0)throw new Error('这张卡不在已获得区域。');n.held.splice(i,1);n.discarded.push(cid);});}
   function undo(s) {
     if(!s.history.length)throw new Error('没有可撤销的操作。');
-    const next=copy(s.history[s.history.length-1].state);next.history=copy(s.history.slice(0,-1));
+    const next=copy(s.history[s.history.length-1].state);next.history=s.history.slice(0,-1);
     if(s.deckOverrides)next.deckOverrides=copy(s.deckOverrides);
     return next;
   }

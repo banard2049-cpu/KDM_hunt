@@ -35,7 +35,7 @@ vm.runInContext(huntScript + `
   generateRandomEvent=()=>({roll:42});
   registerHuntDecks();
   globalThis.hunt={
-    begin, resolveHuntSpace, drawCardFor, faceStyle, cardMarkup,
+    begin, advance, setPos, resolveHuntSpace, drawCardFor, faceStyle, cardMarkup,
     get state(){return S},
     reload(state){S=JSON.parse(state)}
   };
@@ -78,3 +78,31 @@ assert.equal(hunt.state.drawn.at(-1).random.roll, 42, 'default hunts retain thei
 assert.ok(hunt.drawCardFor('M').sheet);
 
 console.log('Passed: ordinary and monster hunt deck edits, photo draws, empty deck handling, save/restore and defaults.');
+
+hunt.begin();
+hunt.setPos('monster',12);
+assert.equal(hunt.state.monsterPos,12);
+assert.equal(hunt.state.drawn.length,0);
+hunt.setPos('party',11);
+hunt.advance();
+assert.equal(hunt.state.drawn.at(-1).step,11);
+assert.equal(hunt.state.encountered,false);
+const remaining=hunt.state.huntPile.length;
+hunt.advance();
+const end=hunt.state.drawn.at(-1);
+assert.equal(end.step,12);
+assert.ok(end.encounter && end.starvation>=1 && end.starvation<=5);
+assert.equal(hunt.state.huntPile.length,remaining);
+hunt.reload(JSON.stringify(hunt.state));
+hunt.advance();
+hunt.setPos('party',12);
+assert.equal(hunt.state.drawn.length,2);
+assert.equal(hunt.state.drawn.at(-1).starvation,end.starvation);
+hunt.begin();
+hunt.setPos('monster',12);
+hunt.setPos('party',12);
+assert.ok(hunt.state.drawn.at(-1).starvation);
+hunt.begin();
+hunt.setPos('party',hunt.state.monsterPos);
+assert.equal(hunt.state.drawn.at(-1).starvation,undefined);
+console.log('Passed: starvation at 12, final event at 11, manual encounters and saved roll.');

@@ -79,3 +79,50 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px}he
 .loot-deck-gallery{margin-top:18px;border-top:1px solid #504253;padding-top:14px}.loot-deck-gallery summary{cursor:pointer;font-size:16px;min-height:32px}.loot-deck-gallery .loot-card-caption button{background:#a25b3d;border-color:#d98760;color:#fff}.loot-deck-gallery .loot-card-caption button:hover{background:#b66b48}
 
 .loot-stack-count{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:12px;background:#2a232eee;color:#ffdbad;font-size:15px;line-height:1.4;font-weight:700;box-shadow:0 1px 5px #0006;pointer-events:none}
+
+/* Narrow windows and portrait tablets use the full width below the settings. */
+@media(max-width:760px), (orientation:portrait){
+  header{flex-wrap:wrap;gap:10px;padding:12px 14px}
+  header h1{font-size:17px}
+  header h1 small{display:none}
+  .mode-nav,.header-actions{gap:6px}
+  .mode-nav button,.header-actions button{min-width:0;padding:9px 12px}
+  .app,.app.sidebar-collapsed,body.loot-mode .app,body.loot-mode .app.sidebar-collapsed{
+    grid-template-columns:minmax(0,1fr);align-content:start;transition:none
+  }
+  .app aside,body.loot-mode #lootSidebar{padding:12px;border:0;border-bottom:1px solid #493c4d}
+  .app aside .sidebar-toggle,.app.sidebar-collapsed aside .sidebar-toggle{font-size:14px;text-align:center;color:#ffd7bd;min-height:40px}
+  .app.sidebar-collapsed aside .sidebar-toggle::before{content:'☰  ';font-size:14px}
+  main{padding:12px}
+  .panel{padding:12px;margin-bottom:12px}
+  #lootSidebar .loot-heading{display:none}
+  #lootSidebar .loot-selectors,#lootSidebar .loot-session-row,.loot-controls{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end
+  }
+  #lootNew,.loot-controls .loot-input:nth-of-type(2){grid-column:1/-1}
+
+  #lootSidebar .loot-session-row{grid-template-columns:minmax(0,1fr) auto}
+  .loot-controls>.loot-input,#lootPage .loot-input{min-width:0}
+  #lootSidebar :is(select,button,input:not([type=checkbox])),#lootPage :is(select,input,.row button,.loot-controls button,.loot-card-caption button){min-height:42px;box-sizing:border-box}
+  #lootPage .loot-cards,#lootPage .loot-showdown-cards .sd-cards{
+    grid-template-columns:repeat(auto-fill,minmax(min(155px,calc((100% - 10px)/2)),1fr));gap:10px;margin:12px 0
+  }
+  #lootPage .loot-card{display:flex;flex-direction:column;max-width:none}
+  .loot-card-caption{flex:1;gap:6px;padding:9px}
+  .loot-card-caption b{font-size:13px;line-height:1.45}
+  .loot-card-caption small{font-size:11px;line-height:1.45;margin-bottom:4px}
+  .loot-card-caption :is(button,.loot-discard-label){margin-top:auto}
+  .loot-heading{gap:6px}
+  .loot-heading h2{font-size:19px}
+  .loot-notice,.loot-empty{margin:0 0 12px;padding:12px;line-height:1.6}
+  .loot-reward .loot-rule-grid{justify-content:center}
+  .loot-rule-preview{max-width:100%}
+  .loot-reward-content .row button{flex:1 1 120px}
+  .loot-optional-switches{margin-top:12px;padding-top:12px}
+  .loot-session-row,.loot-quality-side{margin-top:12px}
+}
+@media(max-width:520px){
+  header h1{width:100%}
+  .mode-nav{margin-left:0;flex:1}
+  .mode-nav button{flex:1}
+}
