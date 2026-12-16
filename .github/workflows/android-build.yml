@@ -16,7 +16,6 @@ on:
       - 'v*'
       - '!assets-v*'  # Exclude assets-v* tags
     branches:
-      - nofans
       - main
 
 jobs:
