@@ -1,0 +1,275 @@
+/* Shared palette and controls. Keep all fonts and artwork available offline. */
+:root {
+  --paper: #fff;
+  --ink: #423f3f;
+  --text: #5e5c5c;
+  --muted: #706d6b;
+  --line: #dedcda;
+  --tint: #f6f5f4;
+  --accent: #87582b;
+  --gutter: clamp(24px, 3.6vw, 76px);
+  accent-color: var(--ink);
+  scroll-padding-top: 98px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 14px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+h1, h2, h3, h4 { color: var(--ink); font-weight: 400; line-height: 1.4; margin: 0 }
+h2 { font-size: 26px }
+h3 { font-size: 21px; margin-bottom: 16px }
+button, select, input, textarea {
+  box-sizing: border-box;
+  border: 1px solid #cbc9c7;
+  border-radius: 2px;
+  padding: 9px 12px;
+  font: inherit;
+  line-height: 1.4;
+  color: var(--ink);
+  background-color: var(--paper);
+  max-width: 100%;
+}
+button, select, summary, input[type=checkbox] { cursor: pointer }
+button { transition: background-color .16s, color .16s, border-color .16s }
+button.primary, button[aria-pressed=true] {
+  color: white;
+  border-color: var(--ink);
+  background-color: var(--ink);
+}
+button:disabled { cursor: default; color: #827e7b; background-color: var(--tint); border-color: var(--line) }
+input[type=checkbox] { width: 16px; height: 16px; margin: 0 5px 0 0; vertical-align: -3px }
+input::placeholder, textarea::placeholder { color: #817e7b }
+textarea { resize: vertical; line-height: 1.7 }
+:focus-visible { outline: 2px solid #996233; outline-offset: 3px }
+@media (hover:hover) {
+  button:enabled:hover, select:hover, input:hover, textarea:hover { border-color: var(--ink) }
+  :where(main, aside, dialog) button.primary:enabled:hover { background-color: #232121 }
+  summary:hover { text-decoration: underline; text-underline-offset: 4px }
+}
+
+/* Brand, mode switch, in-page links and actions share one dark bar. */
+/* Keep the brand bar, mode switch and section links pinned while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ink);
+}
+.site-header svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round }
+.masthead {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(12px, 1.8vw, 32px);
+  padding-inline: var(--gutter);
+  background: var(--ink);
+  color: white;
+  min-height: 82px;
+}
+.site-header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border-radius: 0;
+  font-size: 15px;
+}
+.masthead h1 { grid-column: 1; display: flex; align-items: center; gap: 12px; color: white; font-size: 11px; letter-spacing: .18em; white-space: nowrap }
+.masthead h1 b { display: block; font: 28px/1.05 Georgia, serif; letter-spacing: .12em; margin-bottom: 3px }
+.masthead .lantern { width: 24px; height: 46px; stroke: none; fill: currentColor; flex: none }
+
+/* Mode switch sits inside the masthead as a segmented pill. */
+.masthead .mode-nav {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, .26);
+  border-radius: 999px;
+}
+.site-header .mode-nav button {
+  min-height: 34px;
+  padding: 0 15px;
+  gap: 7px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .72);
+}
+.site-header .mode-nav button svg { width: 17px; height: 17px }
+.mode-nav button.primary {
+  color: #fff;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: none;
+  font-weight: 600;
+}
+.mode-nav button:hover { color: #fff }
+
+.masthead .section-nav {
+  grid-column: 3;
+  display: flex;
+  min-width: 0;
+  gap: clamp(16px, 2.1vw, 36px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.masthead .section-nav::-webkit-scrollbar { display: none }
+.section-nav a { color: inherit; font-size: 15px; text-decoration: none; white-space: nowrap; padding: 10px 0 }
+.section-nav a:hover, .header-actions button:enabled:hover { text-decoration: underline; text-underline-offset: 6px }
+.masthead :focus-visible { outline-color: white }
+.loot-mode .hunt-links, body:not(.loot-mode) .loot-links,
+body:has(#lootBattle[hidden]) .loot-links a:not(:first-child) { display: none }
+.header-actions { grid-column: 4; justify-self: end }
+.header-actions button:disabled { color: #d1cecd; background: none }
+.header-actions svg { width: 24px; height: 24px; stroke-width: 1.25 }
+
+/* White workspace with a single dividing rule between sections. */
+.app { grid-template-columns: clamp(256px, 20vw, 320px) minmax(0, 1fr) }
+body.loot-mode .app { grid-template-columns: clamp(280px, 21vw, 330px) minmax(0, 1fr) }
+.app > aside, body.loot-mode #lootSidebar {
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--tint);
+  border-right: 1px solid var(--line);
+  padding: 32px clamp(20px, 2vw, 36px);
+}
+.app aside .sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 0 14px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.app:not(.sidebar-collapsed) .sidebar-toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(45deg);
+}
+.app.sidebar-collapsed aside .sidebar-toggle { justify-content: center; border: none }
+.app aside .field { margin: 18px 0 }
+.field span { margin-bottom: 6px }
+#monster { margin-top: 8px }
+.app aside:first-child label.muted { font-size: 13px; color: var(--text) }
+.app aside:first-child > .row { margin-top: 20px }
+#start { flex: 1 }
+#start, #clear, #editHuntDecks, #lootNew { min-height: 43px }
+#editHuntDecks { width: 100% }
+main { padding: 32px var(--gutter) 64px; min-width: 0 }
+.panel + .panel { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 28px }
+.panel > .row { gap: 12px }
+.panel p { line-height: 1.8 }
+#status:empty, #posHint:empty, #gatherHint:empty, #lootNotice:empty { display: none }
+#gatherHint, #startPositionHint { color: var(--accent) }
+.panel-gather-row .gather-card {
+  font-weight: 400;
+  padding-left: 38px;
+  min-height: 38px;
+  background-size: 19px 29px;
+  background-position: 9px center;
+}
+#track { margin: 22px 0 0 }
+#track:not(.track-board) {
+  aspect-ratio: 3380 / 606;
+  background: var(--tint) url("board/hunt-board.png") center / 100% 100% no-repeat;
+}
+.legend { align-items: center; column-gap: 20px; row-gap: 5px }
+.legend b { font-size: 14px; margin-right: 2px }
+.legend .event-h { color: #856122 }
+.legend .event-m { color: #a04a25 }
+.posrow { margin-left: auto }
+.posrow .poscontrol { gap: 0; font-size: 13px }
+.poscontrol label { margin-right: 10px }
+.poscontrol input { width: 42px; padding-inline: 0; appearance: textfield; border-inline: 0; border-radius: 0 }
+.poscontrol input::-webkit-inner-spin-button { appearance: none }
+.poscontrol .pos-step { min-height: 40px; min-width: 34px }
+#advance, #randomEvent { padding-inline: 22px }
+#current:not(:empty) { margin-bottom: 16px }
+#note { display: block; background: #fbfbfb; padding: 14px }
+#note:focus { background: white }
+.cards, .deckgrid { gap: 16px }
+.cards .face { margin-bottom: 8px }
+.cards .face, .deckgrid .face, .loot-card-image { transition: box-shadow .18s }
+.cards .face:hover, .deckgrid .face:hover, .loot-card-image:hover { box-shadow: 0 4px 14px #423f3f30 }
+.random-inline h3 { font-weight: 500 }
+.log { line-height: 1.9 }
+.custom-deck-dialog, .loot-modal, .deck-card-camera { box-shadow: 0 12px 48px #1b191942 }
+
+@media(max-width:1050px) {
+  .masthead .section-nav { gap: 18px }
+  .section-nav a { font-size: 14px }
+  .panel-gather-row { margin-left: 0; justify-content: flex-start }
+  .posrow { margin-left: 0 }
+}
+@media(max-width:940px), (orientation:portrait) {
+  :root { scroll-padding-top: 124px }
+  .masthead {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand modes actions" "links links links";
+    row-gap: 2px;
+    padding-block: 10px 0;
+    min-height: 0;
+  }
+  .masthead h1 { grid-area: brand; gap: 8px; font-size: 10px }
+  .masthead .mode-nav { grid-area: modes; justify-self: start }
+  .masthead .section-nav { grid-area: links; justify-content: space-between }
+  .header-actions { grid-area: actions }
+  .masthead h1 b { font-size: 23px }
+  .masthead .lantern { width: 19px; height: 36px }
+}
+@media(max-width:760px), (orientation:portrait) {
+  :root { --gutter: clamp(14px, 4vw, 28px) }
+  .site-header .mode-nav button { min-height: 38px; padding: 0 12px; font-size: 14px }
+  .app, body.loot-mode .app { grid-template-columns: minmax(0, 1fr) }
+  .app > aside, body.loot-mode #lootSidebar, .app.sidebar-collapsed aside,
+  body.loot-mode .app.sidebar-collapsed #lootSidebar { border-right: none; padding: 10px var(--gutter) 16px }
+  .app.sidebar-collapsed aside, body.loot-mode .app.sidebar-collapsed #lootSidebar { padding-block: 4px }
+  .app aside .sidebar-toggle, .app.sidebar-collapsed aside .sidebar-toggle { margin: 0; padding: 4px 0 10px; font-size: 15px }
+  .app.sidebar-collapsed aside .sidebar-toggle { padding: 4px; gap: 8px }
+  .app:not(.sidebar-collapsed) .sidebar-toggle::after { transform: rotate(135deg); margin-right: 5px }
+  #monster { margin: 0 }
+  main { padding: 20px var(--gutter) 36px }
+  .panel { margin: 0; padding: 0 }
+  .panel + .panel { margin-top: 22px; padding-top: 20px }
+  .panel > .row { gap: 8px }
+  h3 { font-size: 18px }
+  #huntPage #title { margin: 0; font-size: 21px }
+  .panel-gather-row .gather-card { padding: 4px 2px 4px 27px; background-position: 5px center }
+  #track { margin: 14px 0 }
+  .legend { column-gap: 12px }
+  .poscontrol label { margin: 0 0 5px }
+  .poscontrol input { width: 100% }
+  .cards, .deckgrid { gap: 8px }
+}
+@media(max-width:560px) {
+  :root { scroll-padding-top: 150px }
+  .masthead {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand actions" "modes modes" "links links";
+    row-gap: 4px;
+  }
+  .masthead .mode-nav { justify-self: start; margin-top: 4px }
+  .masthead .section-nav { margin-top: 2px }
+}
+@media(max-width:520px) {
+  .section-nav { gap: 6px }
+  .section-nav a { font-size: 13px }
+  .section-nav a span { display: none }
+}
+@media(max-width:375px) {
+  .panel-gather-row .gather-card { padding: 4px }
+}

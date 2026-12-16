@@ -8,7 +8,7 @@
 
 ### 📦 公开资源（通过 Release 分发）
 - `assets/board/` - 游戏面板图片 (3.7MB)
-- `assets/cards/` - 卡牌图片 (34MB，不含 HD)
+- `assets/cards/` - 卡牌、采集卡与规则书页图片 (34MB，不含 HD)
 - `assets/hunt-backs/` - 狩猎背景图 (41MB)
 - `assets/hunt-sheets/` - 狩猎表单 (117MB)
 - `assets/loot/` - 战利品图片 (289MB，不含 HD)
@@ -16,8 +16,10 @@
 - `assets/loot/nukealope/` - 尖啸核变羚羊的实拍规则页和卡图，作为标准资源分发
 - `tools/assets/`、`tools/android/launcher-icons/` - 备用决战棋盘和 Android 启动图标
 
+原版规则书随机事件扫描页（`assets/cards/hunt-events-*.jpg` 及 `assets/cards/rulebook-hd/hunt-events-*.jpg`）已不再使用：随机事件改由 `data/hunt-events.json` 的文字与掷骰表渲染，打包脚本会始终排除这些扫描页。`assets/cards/hunt-events.png` 仍作为牌背兜底背景保留。
+
 ### 🔒 私有资源（仅本地保留）
-- `assets/cards/rulebook-hd/` - 高清规则书卡牌
+- `assets/cards/rulebook-hd/` - 高清规则书卡牌（本地「清晰度：高」仍在使用，仅废弃其中的随机事件扫描页）
 - `assets/loot/hd/` - 高清战利品图片
 - 任何带 `-hd` 或 `_hd` 后缀的文件
 
@@ -107,7 +109,7 @@ GitHub Actions 会在构建 APK 前自动执行：
 
 ## 本地构建完整版（含 HD）
 
-如果你本地有 HD 资源，可以构建包含 HD 的完整版 APK：
+如果你本地有 HD 资源，可以构建包含 HD 的完整版 APK（本地「清晰度：高」依赖这些资源，继续保留）：
 
 ```bash
 # 确保 assets/ 包含 HD 资源
@@ -120,7 +122,7 @@ npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
-生成的本地 APK 会包含 HD 资源，但这个版本不会通过 CI 发布。
+生成的本地 APK 会包含 HD 资源，但这个版本不会通过 CI 发布。原版遭遇扫描页不会再参与打包，不影响高清版的正常构建。
 
 ## 使用自定义下载源
 
@@ -145,9 +147,9 @@ ASSETS_URL=https://your-cdn.com/kdm-hunt-assets.tar.gz node scripts/download-ass
 
 ## 故障排查
 
-### 打包时意外包含了 HD 资源
+### 打包时意外包含了 HD 资源或原版遭遇扫描页
 
-标准图片清单由 `scripts/clean-assets.py --list-standard` 生成。打包脚本另外加入 `scripts/asset-package.cjs` 中列出的构建用图片。
+HD 资源仅用于本地构建（见上节），公开资源包不应包含；标准图片清单由 `scripts/clean-assets.py --list-standard` 生成。打包脚本另外加入 `scripts/asset-package.cjs` 中列出的构建用图片。`rulebook-hd/`、`hd/` 等 HD 文件以及已废弃的 `hunt-events-*.jpg` 原版遭遇扫描页都会被排除。
 
 ### 下载失败
 
@@ -186,8 +188,8 @@ assets/
 - ⚠️ 打包前可以手动检查压缩包内容：
 
 ```bash
-# 列出压缩包内容，确认没有 hd 目录
-tar -tzf dist/assets-v3/kdm-hunt-assets.tar.gz | grep -Ei '(^|/)(hd|rulebook-hd)/|[-_]hd\.[^/]+$'
+# 列出压缩包内容，确认没有 hd 目录或已废弃的原版遭遇扫描页
+tar -tzf dist/assets-v3/kdm-hunt-assets.tar.gz | grep -Ei '(^|/)(hd|rulebook-hd)/|[-_]hd\.[^/]+$|hunt-events-[0-9]'
 # 有输出时检查列出的路径。
 ```
 

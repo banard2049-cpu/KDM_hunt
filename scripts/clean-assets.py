@@ -85,10 +85,17 @@ def main():
     print(f'Official assets: {generated} atlases generated; {removed} unused files removed ({size / 1048576:.1f} MiB).')
 
 
+# The original printed hunt-event pages are no longer shown: random events are
+# rendered from data/hunt-events.json. Never pack those legacy scans even if
+# an old crop index still mentions them.
+LEGACY_HUNT_SCAN = re.compile(r'hunt-events-\d+(?:-\d+)?\.jpe?g$')
+
+
 def is_standard(relative):
     path = pathlib.PurePosixPath(relative.lower())
     return (not {'hd', 'rulebook-hd'}.intersection(path.parts[:-1])
-            and not path.stem.endswith(('-hd', '_hd')))
+            and not path.stem.endswith(('-hd', '_hd'))
+            and not LEGACY_HUNT_SCAN.search(path.name))
 
 
 if __name__ == '__main__':

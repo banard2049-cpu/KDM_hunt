@@ -11,8 +11,6 @@ const filesToCheck = [
   'data/loot.json',
   'data/huntdecks.json',
   'data/monsters.json',
-  'data/random-crops-standard.json',
-  'data/random-crops-hd.json',
   'index.html',
   'test-loot-images.html',
   'debug-loot.html'

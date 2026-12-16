@@ -2,10 +2,10 @@
   box-sizing: border-box;
   width: min(90vw, 550px);
   padding: 18px;
-  border: 1px solid #66536b;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #211c24;
-  color: #eee;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .deck-card-camera::backdrop { background: rgb(0 0 0 / 65%); }

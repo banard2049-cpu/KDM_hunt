@@ -102,7 +102,7 @@ const clickCard = (value, checked) => {
   // The open second screen prints the address other devices type, under the panel
   // in the left sidebar: the LAN link itself, never the host's loopback window.
   const uiSource = fs.readFileSync(path.join(root, 'assets/showdown-ui.js'), 'utf8');
-  assert.match(uiSource, /<p id="sdBattleLabel">[^<]*<\/p><p id="sdShareInfo" class="sd-share-address" hidden aria-label="第二屏幕地址"><span id="sdShareUrl"><\/span><\/p>/, 'the address row sits directly under the battle line, prints nothing but the link, and starts hidden');
+  assert.match(uiSource, /<details class="sd-host-fold"><summary>第二屏幕控制<\/summary><p id="sdShareInfo" class="sd-share-address" hidden aria-label="第二屏幕地址"><span id="sdShareUrl"><\/span><\/p><div class="sd-controls">/, 'the fold opens on the address row (no battle summary line), which prints nothing but the link, and starts hidden');
   assert.match(uiSource, /function shareUrls\(\)\{return \(share\?\.urls\|\|\[\]\)\.filter\(Boolean\);\}/, 'the printed addresses are the LAN links the host handed out');
   assert.equal(/sdQR|qrcode/.test(uiSource), false, 'the panel prints the address, it still draws no QR code');
   assert.equal(el('sdShareInfo').hidden, false, 'the address shows once the second screen is open');

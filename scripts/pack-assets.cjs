@@ -24,7 +24,10 @@ try {
   const standardImages = fs.readFileSync(manifest, 'utf8').trim().split(/\r?\n/);
   const files = [...standardImages, ...BUILD_IMAGES].sort();
   fs.writeFileSync(manifest, files.join('\n') + '\n');
-  execFileSync('tar', ['-czf', temporaryArchive, '-T', manifest], {
+  // Relative, forward-slash paths keep tar from reading a Windows drive letter
+  // as a remote host name.
+  const relative = file => path.relative(ROOT, file).split(path.sep).join('/');
+  execFileSync('tar', ['-czf', relative(temporaryArchive), '-T', relative(manifest)], {
     cwd: ROOT,
     stdio: 'inherit',
   });

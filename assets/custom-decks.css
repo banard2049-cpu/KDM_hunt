@@ -4,10 +4,10 @@
   width: min(780px, calc(100vw - 24px));
   max-width: none;
   max-height: min(850px, calc(100dvh - 24px));
-  border: 1px solid #66536b;
-  border-radius: 12px;
-  background: #211c24;
-  color: #eee;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
   box-shadow: 0 12px 48px #0009;
 }
 .custom-deck-dialog[open] { display: flex; flex-direction: column; }
@@ -18,9 +18,9 @@
   align-items: center;
   gap: 8px;
   padding: 12px 18px;
-  background: #29222d;
+  background: var(--tint);
 }
-.custom-deck-header { justify-content: space-between; border-bottom: 1px solid #493c4d; }
+.custom-deck-header { justify-content: space-between; border-bottom: 1px solid var(--line); }
 .custom-deck-header h2 { margin: 0; font-size: 19px; }
 .custom-deck-body { padding: 16px 18px; overflow-y: auto; min-height: 0; }
 .custom-deck-selectors {
@@ -32,7 +32,7 @@
   display: grid;
   min-width: 0;
   gap: 5px;
-  color: #d5c6d7;
+  color: var(--ink);
 }
 .custom-deck-selectors select, .custom-deck-form input, .custom-deck-search input {
   box-sizing: border-box;
@@ -60,9 +60,9 @@
   gap: 8px;
   padding: 6px;
   min-height: 52px;
-  border: 1px solid #493c4d;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  background: #28212b;
+  background: var(--tint);
 }
 .custom-deck-card-title { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .custom-deck-card-title small { display: block; margin-top: 2px; }
@@ -77,16 +77,16 @@
   align-items: start;
   gap: 10px;
   padding: 12px;
-  border: 1px solid #66536b;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #28212b;
+  background: var(--tint);
 }
 .custom-deck-dialog [hidden] { display: none !important; }
 .custom-deck-photo-actions, .custom-deck-form-actions, .custom-deck-photo-preview { grid-column: 1 / -1; }
 .custom-deck-photo-preview { display: block; width: auto; max-width: 100%; height: 116px; object-fit: contain; border-radius: 4px; }
 .custom-deck-form-actions { justify-content: flex-end; }
-.custom-deck-footer { justify-content: space-between; border-top: 1px solid #493c4d; }
-.custom-deck-footer [role="status"] { flex: 1 1 140px; color: #e8d4a3; }
+.custom-deck-footer { justify-content: space-between; border-top: 1px solid var(--line); }
+.custom-deck-footer [role="status"] { flex: 1 1 140px; color: var(--accent); }
 .custom-deck-dialog button:disabled { opacity: .5; cursor: default; }
 .custom-deck-photo-dialog { width: max-content; max-width: calc(100vw - 24px); }
 .custom-deck-photo-dialog img {

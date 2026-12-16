@@ -1,10 +1,6 @@
 /* Main window only. Keep the printed board and its coordinates on desktop. */
 .track-board .empty-start{display:none}
 @media(max-width:760px), (orientation:portrait){
-  body>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  body>header h1{grid-column:1/-1}
-  .mode-nav{margin:0}
-  .mode-nav button{flex:1}
   .app aside .sidebar-toggle,.app.sidebar-collapsed aside .sidebar-toggle{font-size:14px;grid-column:1/-1;margin:0}
   body.loot-mode #lootSidebar>.panel{margin-top:12px}
   body:not(.loot-mode) .app:not(.sidebar-collapsed)>aside:first-child{
@@ -23,38 +19,59 @@
   #huntPage .panel{overflow-wrap:anywhere}
   #huntPage h3,#title{margin:0 0 8px}
   #title{font-size:19px;line-height:1.35}
-  #status{font-size:13px;color:#e7c794}
+  #status{font-size:13px;color:var(--muted)}
   #huntPage .panel:first-child>.row:first-child{display:grid;gap:4px}
   #huntPage :is(#status,#gatherHint,#posHint):empty{display:none}
   .panel-gather-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:6px}
   .panel-gather-row span{grid-column:1/-1;font-size:12px}
   .panel-gather-row .gather-card{padding:5px 2px 5px 29px;background-size:21px 32px;background-position:5px center;font-size:13px}
-  #track:not(.track-board){margin:14px 0;padding:18px 8px;border:1px dashed #564759;border-radius:8px;text-align:center}
   .track-board{aspect-ratio:auto;background:none;min-height:0;margin:14px 0}
-  .track-slots{position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .track-slots{position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:start}
   .track-slots .step{
-    position:relative;inset:auto!important;width:auto!important;height:clamp(85px,16vw,138px);
-    display:grid;background:#171419;border-radius:8px
+    position:relative;inset:auto!important;width:100%!important;height:auto;
+    display:grid;place-items:center;background:#fff;border:0;border-radius:0
   }
-  .step.hunt-start{border:1px dashed #79654b;color:#dbc295}
-  .step.hunt-start::before{content:'起点';font-size:13px}
-  .step :is(.track-card-back,.track-card-face,.overlay-card){
+  /* Every space except starvation shares the card's exact footprint: a white
+     square-cornered backing with the real playing-card aspect ratio. */
+  .track-slots .step:not(.starvation){
+    aspect-ratio:.645/1;justify-self:stretch;background:#fff;border:0;border-radius:0
+  }
+  .track-slots .step>.track-card-back,.track-slots .step>.track-card-face{
+    top:0;left:0;transform:none;width:100%;height:100%;max-width:none;border-radius:0;border:0
+  }
+  .track-slots .step>.overlay-card{
     top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:100%;max-width:100%
   }
-  .step.event-o{background:radial-gradient(#42364e,#100d13)}
-  .step small,.step .track-symbol{position:absolute;top:2px;left:2px;z-index:3;opacity:1;width:auto;height:auto;padding:2px 5px;border-radius:4px;background:#100e14ec;font:600 12px/1.2 system-ui;color:#ffebcc}
-  .step .track-symbol{left:auto;right:2px;color:inherit}
-  .step.event-o .track-symbol{inset:auto;font-size:20px;background:none}
-  .step .token{width:23px;height:23px;top:auto;bottom:1px;transform:none;z-index:4}
-  .step .party{left:1px}
-  .step .monster{left:auto;right:1px}
+  /* Start uses the parchment colour sampled from the board's start space. */
+  .track-slots .step.hunt-start{background:#c4ba95;border:1px solid #8f7f5f;border-radius:0;color:#33291b;text-shadow:none}
+  .step.hunt-start::before{content:'起点';font-size:15px;font-weight:700}
+  /* Overwhelming Darkness shows a card-sized crop of the board's own artwork. */
+  .track-slots .step.event-o{background:#1b1714 url("board/darkness-card.png") center/100% 100% no-repeat;border:0;border-radius:0;color:#ffd8ac;text-shadow:none}
+  .track-slots .step small{
+    position:absolute;top:3px;left:6px;z-index:3;opacity:1;width:auto;height:auto;
+    padding:0;border-radius:0;background:none;font:700 14px/1 system-ui;
+    color:#1d140d;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)
+  }
+  .track-slots .step.hunt-start small{color:#33291b;text-shadow:none}
+  .track-slots .step.event-o small{color:#1d140d;text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.8)}
+  .track-slots .starvation small{
+    top:50%;left:8px;transform:translateY(-50%);padding:2px 6px;border-radius:4px;
+    background:#100e14ec;font:600 12px/1.2 system-ui;color:#ffebcc;text-shadow:none
+  }
+  /* Card-type letters live in the desktop legend only; on portrait cards the
+     O crop already contains its own printed "黑暗来袭" plaque. */
+  .track-slots .step .track-symbol{display:none}
+  .step .token{width:28px;height:28px;top:auto;bottom:2px;transform:none;z-index:4}
+  .step .token .token-icon{width:17px;height:17px}
+  .step .party{left:3px}
+  .step .monster{left:auto;right:3px}
   .step:has(.party){outline:2px solid #80afff}
   .step.done{opacity:.68}
   .legend{gap:5px 12px;margin:0 0 14px;line-height:1.5}
-  .row:has(>#advance),.posrow,.crop-controls,.custom-deck-form-actions{
+  .row:has(>#advance),.posrow,.custom-deck-form-actions{
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
   }
-  .posrow{grid-column:1/-1;margin:4px 0 0;border-top:1px solid #493c4d;padding-top:10px}
+  .posrow{grid-column:1/-1;margin:4px 0 0;border-top:1px solid var(--line);padding-top:10px}
   .posrow .poscontrol{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px}
   .poscontrol label,#posHint{grid-column:1/-1;text-align:center}
   .poscontrol input{width:100%;padding:4px;appearance:textfield}
@@ -62,26 +79,18 @@
   #huntPage .drawcard{align-items:center;line-height:1.6}
   #huntPage .drawcard:has(.wide,.special-rule-resolve,.gather-resolve,.random-inline){flex-direction:column}
   .drawcard .meta,.gather-resolve,.special-rule-resolve{width:100%;min-width:0}
-  .gather-resolve,.random-event-view{justify-content:center}
-  #huntPage :is(.face,.random-crop,.gather-rules,.crop-stage,.special-rule-resolve img){box-sizing:border-box}
+  .gather-resolve{justify-content:center}
+  #huntPage :is(.face,.gather-rules,.special-rule-resolve img){box-sizing:border-box}
   #huntPage .face.big:not(.wide){max-width:min(100%,300px);margin:auto}
   #note{margin-top:10px}
   #randomPanel>.row:has(#randomEvent),.row:has(>#editMonsterHuntDeck){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #openCropEditor,#deckInfo{grid-column:1/-1}
+  #eventLookup,#deckInfo{grid-column:1/-1}
+  #huntPage .random-inline button.event-die{min-height:32px;padding:3px 8px}
   .row:has(>#editMonsterHuntDeck) h3{grid-column:1/-1}
   .cards{grid-template-columns:repeat(auto-fill,minmax(min(156px,calc(50% - 5px)),1fr))}
   .cards .face{margin-bottom:6px}
   .deckgrid{grid-template-columns:repeat(auto-fill,minmax(min(100px,calc((100% - 16px)/3)),1fr))}
   .ordinary-deck summary{padding:10px 0}
-  .crop-editor-panel{inset:8px;margin:0;overscroll-behavior:contain}
-  .crop-editor{grid-template-columns:minmax(0,1fr)}
-  .crop-editor-panel>.row h3{flex:1;font-size:16px;margin:0}
-  .crop-nav button,.crop-controls .row button{padding:6px;flex:1}
-  .crop-controls .row{flex-wrap:nowrap;grid-column:1/-1}
-  .crop-controls label{min-width:0}
-  #cropStatus,#cropList{grid-column:1/-1}
-  .crop-review-item{width:calc(50% - 4px)}
-  .crop-review-item .random-crop{width:100%}
   .custom-deck-header,.custom-deck-footer,.custom-deck-body,.deck-card-camera{padding:12px}
   .custom-deck-footer [role=status]{order:-1;flex-basis:100%}
   .custom-deck-footer [role=status]:empty{display:none}
@@ -91,8 +100,8 @@
   #lootModalClose{flex:none}
 }
 @media(max-width:540px){
-  .track-slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-  .track-slots .step{height:clamp(85px,24vw,120px)}
+  .track-slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .track-slots .step{height:auto}
   #huntPage .drawcard{flex-direction:column}
   .custom-deck-selectors{grid-template-columns:minmax(0,1fr);gap:8px}
 }
@@ -110,5 +119,4 @@
   }
   .starvation-label{display:block;font-size:13px;line-height:1.5}
   .step.starvation.encounter{border-color:#e8564b}
-  .step.starvation.monster-here{border-color:#e0a34b}
 }

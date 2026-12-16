@@ -23,7 +23,10 @@
     if(page==='showdown')page='loot';
     document.body.classList.remove('showdown-mode');if(document.getElementById('showdownPage'))document.getElementById('showdownPage').hidden=true;
     document.body.classList.toggle('loot-mode',page==='loot');$('huntPage').hidden=page==='loot';$('lootPage').hidden=page!=='loot';
-    $('goHunt').classList.toggle('primary',page==='hunt');$('goLoot').classList.toggle('primary',page==='loot');
+    for(const [id,mode] of [['goHunt','hunt'],['goLoot','loot']]){
+      $(id).classList.toggle('primary',page===mode);
+      $(id).setAttribute('aria-pressed',String(page===mode));
+    }
     try{localStorage.setItem('kdm-page',page);}catch(_){}
     if(page==='loot'){if(data)render();else notice(loadError||'正在载入战利品牌库…',!!loadError);}
   }
@@ -215,6 +218,7 @@
     const s=current();window.KDMShowdown?.battle(s);$('lootBattle').hidden=!s;$('lootEmpty').hidden=!!s;$('lootExport').disabled=!sessions.length;
     if(!s){
       const b=data.bosses.find(x=>x.id===selectedBoss),l=b?.levels.find(x=>x.id===selectedLevel);
+      $('lootSelection').textContent=b&&l ? bossName(b)+' · '+levelName(l) : '选择 Boss 和等级，开始新战斗。';
       const hd=localStorage.getItem('kdm-rulebook-version')==='hd';
       const allRules=(hd&&l?.rule?.hdFiles)||l?.rule?.files||[l?.rule?.file].filter(Boolean);
       const isCrocPrologue=b?.id==='crimson-crocodile'&&l?.id==='prologue-crimson-crocodile';
@@ -247,7 +251,7 @@
     const sideRule=isCrocPrologue&&rules.length>1?[rules[1]]:rules.length?[rules[0]]:[level.rule?.file].filter(Boolean);
     $('lootRuleSource').textContent=`自动奖励依据${r.source||'TTS 模组规则'}。清晰度只影响规则图片。`+(hd&&level.rule?.hdDifference?'\n版本差异：'+level.rule.hdDifference:'');
     const rulesDetails=$('lootRules')?.closest('details');if(rulesDetails)rulesDetails.open=true;
-    $('lootRules').innerHTML=sideRule.map((file,i)=>`<button class="loot-rule-preview" data-loot-rule="${esc(file)}">${ruleImageMarkup(file,level.rule?.title||'奖励规则',true)}<span>点击放大查看完整规则</span></button>`).join('')||'<p class="muted">模组未提供此条目的可用规则页，请按实体规则结算。</p>';
+    $('lootRules').innerHTML=sideRule.map((file,i)=>`<button class="loot-rule-preview" data-loot-rule="${esc(file)}">${ruleImageMarkup(file,level.rule?.title||'奖励规则',true)}</button>`).join('')||'<p class="muted">模组未提供此条目的可用规则页，请按实体规则结算。</p>';
     renderResources(s);
     renderDeck();
   }
