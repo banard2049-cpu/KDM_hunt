@@ -117,3 +117,7 @@
   .starvation-label{display:block;font-size:13px;line-height:1.5}
   .step.starvation.encounter{border-color:#e8564b}
 }
+
+@media (orientation:portrait){
+  #status.position-summary,.panel-gather-row .gather-label{display:none}
+}
