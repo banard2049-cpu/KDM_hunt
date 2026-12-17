@@ -249,14 +249,21 @@ main { padding: 32px var(--gutter) 64px; min-width: 0 }
   .cards, .deckgrid { gap: 8px }
 }
 @media(max-width:560px) {
-  :root { scroll-padding-top: 170px }
-  .masthead {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "brand actions" "modes modes" "links links";
-    row-gap: 4px;
-  }
-  .masthead .mode-nav { justify-self: start; margin-top: 4px }
-  .masthead .section-nav { margin-top: 2px }
+  :root { scroll-padding-top: 110px }
+  .masthead { column-gap: 8px }
+  .masthead .mode-nav { justify-self: center; white-space: nowrap }
+  .header-actions button { white-space: nowrap }
+}
+@media(max-width:425px) {
+  .header-actions button span { display: none }
+  .header-actions button { min-width: 42px }
+}
+@media(max-width:360px) {
+  .site-header .mode-nav button svg { display: none }
+  .site-header .mode-nav button { padding-inline: 10px }
+}
+@media(max-width:305px) {
+  .masthead h1 span { display: none }
 }
 @media(max-width:520px) {
   .section-nav { gap: 6px }

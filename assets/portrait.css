@@ -44,9 +44,9 @@
   }
   /* Start uses the parchment colour sampled from the board's start space. */
   .track-slots .step.hunt-start{background:#c4ba95;border:1px solid #8f7f5f;border-radius:0;color:#33291b;text-shadow:none}
-  .step.hunt-start::before{content:'起点';font-size:15px;font-weight:700}
-  /* Overwhelming Darkness shows a card-sized crop of the board's own artwork. */
-  .track-slots .step.event-o{background:#1b1714 url("board/darkness-card.png") center/100% 100% no-repeat;border:0;border-radius:0;color:#ffd8ac;text-shadow:none}
+  .step.hunt-start::before{content:'狩猎开始';font-size:min(15px,4.8vw);white-space:nowrap;font-weight:700}
+  /* The central 240px of the 3379px board contains the Darkness panel. */
+  .track-slots .step.event-o{background:#1b1714 url("board/hunt-board.png") center/1408% auto no-repeat;border:0;border-radius:0;color:#ffd8ac;text-shadow:none}
   .track-slots .step small{
     position:absolute;top:3px;left:6px;z-index:3;opacity:1;width:auto;height:auto;
     padding:0;border-radius:0;background:none;font:700 14px/1 system-ui;
