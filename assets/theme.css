@@ -130,7 +130,7 @@ body:has(#lootBattle[hidden]) .loot-links a:not(:first-child) { display: none }
 .header-actions button:disabled { color: #d1cecd; background: none }
 .header-actions svg { width: 24px; height: 24px; stroke-width: 1.25 }
 
-/* White workspace with a single dividing rule between sections. */
+/* Workspace and sidebars */
 .app { grid-template-columns: clamp(256px, 20vw, 320px) minmax(0, 1fr) }
 body.loot-mode .app { grid-template-columns: clamp(280px, 21vw, 330px) minmax(0, 1fr) }
 .app > aside, body.loot-mode #lootSidebar {
@@ -170,7 +170,6 @@ body.loot-mode .app { grid-template-columns: clamp(280px, 21vw, 330px) minmax(0,
 #start, #clear, #editHuntDecks, #lootNew { min-height: 43px }
 #editHuntDecks { width: 100% }
 main { padding: 32px var(--gutter) 64px; min-width: 0 }
-.panel + .panel { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 28px }
 .panel > .row { gap: 12px }
 .panel p { line-height: 1.8 }
 #status:empty, #posHint:empty, #gatherHint:empty, #lootNotice:empty { display: none }
@@ -182,15 +181,11 @@ main { padding: 32px var(--gutter) 64px; min-width: 0 }
   background-size: 19px 29px;
   background-position: 9px center;
 }
-#track { margin: 22px 0 0 }
+#track { margin: 22px 0 18px }
 #track:not(.track-board) {
   aspect-ratio: 3380 / 606;
   background: var(--tint) url("board/hunt-board.png") center / 100% 100% no-repeat;
 }
-.legend { align-items: center; column-gap: 20px; row-gap: 5px }
-.legend b { font-size: 14px; margin-right: 2px }
-.legend .event-h { color: #856122 }
-.legend .event-m { color: #a04a25 }
 .posrow { margin-left: auto }
 .posrow .poscontrol { gap: 0; font-size: 13px }
 .poscontrol label { margin-right: 10px }
@@ -244,19 +239,17 @@ main { padding: 32px var(--gutter) 64px; min-width: 0 }
   #monster { margin: 0 }
   main { padding: 20px var(--gutter) 36px }
   .panel { margin: 0; padding: 0 }
-  .panel + .panel { margin-top: 22px; padding-top: 20px }
   .panel > .row { gap: 8px }
   h3 { font-size: 18px }
   #huntPage #title { margin: 0; font-size: 21px }
   .panel-gather-row .gather-card { padding: 4px 2px 4px 27px; background-position: 5px center }
   #track { margin: 14px 0 }
-  .legend { column-gap: 12px }
   .poscontrol label { margin: 0 0 5px }
   .poscontrol input { width: 100% }
   .cards, .deckgrid { gap: 8px }
 }
 @media(max-width:560px) {
-  :root { scroll-padding-top: 150px }
+  :root { scroll-padding-top: 170px }
   .masthead {
     grid-template-columns: 1fr auto;
     grid-template-areas: "brand actions" "modes modes" "links links";
@@ -272,4 +265,51 @@ main { padding: 32px var(--gutter) 64px; min-width: 0 }
 }
 @media(max-width:375px) {
   .panel-gather-row .gather-card { padding: 4px }
+}
+
+/* Separate sections while keeping headings aligned with their content. */
+main .panel + .panel, main .loot-reward-content, main #sdTerrainPanel {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #aaa;
+}
+main .panel > .row:first-child,
+main .panel > h3:first-child,
+#battleTitle, main .loot-heading, #sdTerrainPanel > h3,
+#lootEmpty .loot-empty-message {
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+#huntPage .panel > h3:first-child { margin-bottom: 14px }
+#huntPage #title, #lootTitle { margin: 0 }
+main .panel > h3, main .panel > .row > h3,
+#sdTerrainPanel > h3, #lootTitle, #title, #battleTitle,
+#lootEmpty .loot-empty-message {
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 700;
+  letter-spacing: .035em;
+  color: #242424;
+}
+#title, #battleTitle { font-size: clamp(21px, 1.85vw, 28px) }
+#status, #randomResult, #deckInfo, #gatherHint, #lootRemaining {
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+#current .meta > b { color: var(--ink); font-size: 18px }
+#lootNotes:empty { display: none }
+#lootPage .loot-section-title, main summary, .app aside .field > span,
+#lootSidebar .loot-input, #lootShowdownCardsTitle, #lootPreStartRules h3 {
+  font-weight: 600;
+  color: var(--ink);
+}
+#lootPage .loot-section-title, #lootShowdownCardsTitle { font-size: 17px }
+#lootStarvation, #lootNotice.error, #startPositionHint { font-weight: 600 }
+#lootStarvation { background: #fff0e8; border-color: #ad401b; color: #892d12 }
+#randomResult:empty, #deckInfo:empty, #sdTerrainHint:empty { display: none }
+@media (max-width: 760px) {
+  main .panel + .panel, main .loot-reward-content, main #sdTerrainPanel {
+    margin-top: 22px;
+    padding-top: 14px;
+  }
 }

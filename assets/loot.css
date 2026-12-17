@@ -35,35 +35,63 @@
 .loot-reward .loot-rule-frame{max-width:none;cursor:zoom-in}
 .loot-reward .loot-rule-preview>span:not(.loot-rule-frame){display:none}
 
-@media(min-width:761px){
-  #lootBattle{container:loot-battle / inline-size}
-  .loot-battle-preview{
-    --loot-card-gap:10px;
-    --loot-card-columns:1;
-  }
-  .loot-battle-preview.packed{
+@media (orientation:landscape) {
+  #lootBattle { container:loot-battle / inline-size }
+  /* Four card widths approximate a spread at two rows high. The rest of
+     the grid flows in reading order, including the tracks below the page. */
+  .loot-battle-preview:has(.sd-card) {
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(min(270px,calc((100% - var(--loot-card-gap))/2)),1fr));
-    grid-auto-flow:row dense;
-    grid-auto-rows:4px;
-    column-gap:var(--loot-card-gap);
-    align-items:start;
+    --gap:clamp(4px, .6vw, 10px);
+    gap:var(--gap);
+    --columns:5;
+    --cell:calc((100% + var(--gap)) / var(--columns) - var(--gap));
+    grid-template-columns:repeat(auto-fill,minmax(min(220px,var(--cell)),1fr));
+    grid-auto-rows:1fr;
   }
-  .loot-battle-preview.packed>details{
-    grid-column:calc(var(--loot-card-columns) + 1)/-1;
-    grid-row:1/span var(--loot-preview-span,1);
+  @container loot-battle (min-width:900px) {
+    .loot-battle-preview:has(.sd-card) { --columns:6 }
+  }
+  @container loot-battle (min-width:1250px) {
+    .loot-battle-preview:has(.sd-card) { --columns:7 }
+  }
+  .loot-battle-preview:has(.sd-card)>details {
+    grid-area:1 / 1 / span 2 / span 4;
+    position:relative;
     min-width:0;
   }
-  .loot-battle-preview>details>summary{display:none}
-
-  .loot-battle-preview.packed :is(.loot-showdown-cards,#lootShowdownGallery,.sd-cards){display:contents}
-  .loot-battle-preview.packed .loot-showdown-cards h3{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-  .loot-battle-preview.packed .sd-card{grid-row-end:span var(--loot-preview-span,1);width:100%;max-width:none}
-
-  @container loot-battle (min-width:1154px){.loot-battle-preview{--loot-card-columns:2}}
-  @container loot-battle (min-width:1714px){.loot-battle-preview{--loot-card-columns:3}}
-  @container loot-battle (min-width:2274px){.loot-battle-preview{--loot-card-columns:4}}
-  @container loot-battle (min-width:2834px){.loot-battle-preview{--loot-card-columns:5}}
+  .loot-battle-preview>details>summary { display:none }
+  .loot-battle-preview:has(.sd-card) #lootRules {
+    position:absolute;
+    inset:0;
+  }
+  .loot-battle-preview:has(.sd-card) .loot-rule-preview { height:100%; align-items:flex-start }
+  .loot-battle-preview:has(.sd-card) .loot-rule-frame {
+    width:auto;
+    max-width:100%;
+    height:100%;
+  }
+  .loot-battle-preview .loot-rule-frame img { object-fit:contain }
+  .loot-battle-preview:has(.sd-card) :is(.loot-showdown-cards,#lootShowdownGallery,.sd-cards) { display:contents }
+  .loot-battle-preview:has(.sd-card) .loot-showdown-cards h3 {
+    position:absolute;
+    width:1px;
+    height:1px;
+    margin:0;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+  .loot-battle-preview .sd-card { width:100%; max-width:none; min-width:0 }
+  .loot-battle-preview .sd-card [data-sd-zoom] {
+    aspect-ratio:.645;
+    display:grid;
+    place-items:center;
+    container-type:size;
+  }
+  .loot-battle-preview .sd-card .sd-face {
+    width:min(100cqw,calc(100cqh * var(--sd-face-ratio,.645)));
+    aspect-ratio:var(--sd-face-ratio,.645);
+  }
+  .loot-battle-preview .sd-card .sd-photo img { height:100%; object-fit:contain }
 }
 
 .loot-optional-resource{display:flex;align-items:flex-start;gap:6px;line-height:1.5}.loot-optional-resource input{flex:none;margin-top:4px}
@@ -113,3 +141,67 @@
   .loot-optional-switches{margin-top:12px;padding-top:12px}
   .loot-session-row,.loot-quality-side{margin-top:12px}
 }
+
+/* Single-card shortcuts and compact deck controls */
+#drawPanel { container: loot-draw / inline-size }
+.loot-quick, .loot-specific { max-width: 880px }
+.loot-quick {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+.loot-quick button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  font-size: 16px;
+}
+.loot-quick small { color: var(--muted); font-size: 12px }
+.loot-quick button:enabled:hover { background: var(--tint) }
+.loot-quick button:enabled:active { background: var(--ink); color: white }
+.loot-quick button:active small { color: inherit }
+.loot-specific {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.loot-picker, .loot-picker label, .loot-actions, .loot-random, .loot-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.loot-picker label { font-weight: 600; flex: 1 }
+.loot-picker select { flex: 1; font-weight: 400 }
+#drawPanel .loot-specific :is(input,select,button) {
+  margin: 0;
+  padding: 5px 9px;
+  min-width: 0;
+  min-height: 34px;
+}
+.loot-specific button { flex: none }
+.loot-actions { margin-top: 12px; gap: 18px }
+.loot-random { padding-right: 18px; border-right: 1px solid var(--line) }
+#lootCount { width: 65px }
+.loot-pick { flex: 1 }
+#lootCardSearch { flex: 1 }
+#lootCard { flex: 2 }
+@container loot-draw (max-width: 660px) {
+  .loot-quick { gap: 6px }
+  .loot-quick button { flex-direction: column; font-size: 13px; gap: 3px; padding: 10px 2px }
+  .loot-picker { flex-wrap: wrap; justify-content: space-between }
+  .loot-picker label { flex-basis: 100% }
+  .loot-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px }
+  .loot-random { border-right: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line) }
+  .loot-pick { display: grid; grid-template-columns: minmax(0,1fr) auto }
+  #lootCardSearch { grid-column: 1/-1 }
+  #drawPanel .loot-specific :is(input,select,button) { min-height: 40px }
+}
+
+#lootModalTitle { min-width:0; overflow-wrap:anywhere; font-weight:600; font-size:clamp(17px,2vw,21px) }
+#lootModalTitle small { display:block; margin-top:3px; font-size:13px; font-weight:400; color:var(--muted) }
+#lootModalClose { flex:none }
