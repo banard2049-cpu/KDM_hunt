@@ -1,7 +1,9 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),java=path.join(root,'android/app/src/main/java/com/kdmhunt/hunt');
 if(!fs.existsSync(java))throw Error('Run capacitor add android first');
-fs.copyFileSync(path.join(root,'tools/android/native/ShowdownHostPlugin.java'),path.join(java,'ShowdownHostPlugin.java'));
+for (const name of ['ShowdownHostPlugin.java','ScribeClientPlugin.java']) {
+ fs.copyFileSync(path.join(root,'tools/android/native',name),path.join(java,name));
+}
 const file=path.join(java,'MainActivity.java');let text=fs.readFileSync(file,'utf8');
 if(!text.includes('registerPlugin(ShowdownHostPlugin.class)')){
  text=text.replace(/public class MainActivity extends BridgeActivity\s*\{/,`public class MainActivity extends BridgeActivity {
@@ -11,7 +13,13 @@ if(!text.includes('registerPlugin(ShowdownHostPlugin.class)')){
     }
  `);fs.writeFileSync(file,text);
 }
-console.log('Installed native ShowdownHost plugin');
+if(!text.includes('registerPlugin(ScribeClientPlugin.class)')){
+ text=text.replace('registerPlugin(ShowdownHostPlugin.class);',
+   'registerPlugin(ShowdownHostPlugin.class);\n        registerPlugin(ScribeClientPlugin.class);');
+ if(!text.includes('registerPlugin(ScribeClientPlugin.class)'))throw Error('Unable to register native LAN plugins');
+ fs.writeFileSync(file,text);
+}
+console.log('Installed native ShowdownHost and ScribeClient plugins');
 
 // Capacitor resolves the system camera activity before opening a capture input.
 // Declare that intent under package visibility so Android 11+ can find it.

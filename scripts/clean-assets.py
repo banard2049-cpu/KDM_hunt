@@ -61,6 +61,9 @@ def main():
     for p in (ROOT / 'assets/cards').rglob('*'):
         if p.is_file() and p.name in text:
             keep.add(p.relative_to(ROOT).as_posix())
+    # Survivor milestone rule pages are assembled as assets/survivors/rules/<id>.jpg.
+    for rule_id in ('age', 'retirement', 'bold', 'truth', 'insight', 'white-secret', 'philosophy', 'dandelions'):
+        keep.add(f'assets/survivors/rules/{rule_id}.jpg')
     standard = [p for p in sorted(keep) if is_standard(p)]
     missing = [p for p in standard if not inside(p).is_file()]
     if missing:

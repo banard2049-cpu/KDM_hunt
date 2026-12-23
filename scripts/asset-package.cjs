@@ -3,9 +3,9 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const ARCHIVE = 'kdm-hunt-assets.tar.gz';
-const RELEASE_TAG = 'assets-v3';
+const RELEASE_TAG = 'assets-v4';
 const PACKAGE_DIR = path.join(ROOT, 'dist', RELEASE_TAG);
-const DIRECTORIES = ['board', 'cards', 'hunt-backs', 'hunt-sheets', 'loot', 'showdown']
+const DIRECTORIES = ['board', 'cards', 'hunt-backs', 'hunt-sheets', 'loot', 'showdown', 'survivors']
   .map(name => `assets/${name}`);
 const LAUNCHER_ICONS = ['hdpi', 'mdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'].flatMap(density =>
   ['ic_launcher.png', 'ic_launcher_foreground.png', 'ic_launcher_round.png'].map(name =>
@@ -21,6 +21,10 @@ function requiredFiles() {
     ...BUILD_IMAGES,
     'assets/board/showdown-board-final.jpg',
     'assets/loot/kings-man-core.jpg',
+    'assets/survivors/rules/age.jpg',
+    'assets/survivors/rules/philosophy.jpg',
+    'assets/survivors/icons/fightingArts.png',
+    'assets/survivors/philosophiesBook-ambitionism-1.webp',
     ...photos,
   ])];
 }

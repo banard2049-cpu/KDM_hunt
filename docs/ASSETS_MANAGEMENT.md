@@ -13,6 +13,7 @@
 - `assets/hunt-sheets/` - 狩猎表单 (117MB)
 - `assets/loot/` - 战利品图片 (289MB，不含 HD)
 - `assets/showdown/` - 决战布场地形图片 (345MB)
+- `assets/survivors/` - 幸存者中文卡面、哲学小册子内页、规则书节点页与图标
 - `assets/loot/nukealope/` - 尖啸核变羚羊的实拍规则页和卡图，作为标准资源分发
 - `tools/assets/`、`tools/android/launcher-icons/` - 备用决战棋盘和 Android 启动图标
 
@@ -42,7 +43,7 @@
 node scripts/download-assets.cjs
 ```
 
-脚本优先使用本地资产包。可以把下载的 `kdm-hunt-assets.tar.gz` 放在项目根目录。没有可用的本地包时，脚本从 GitHub Release 的 `assets-v3` 下载。
+脚本优先使用本地资产包。可以把下载的 `kdm-hunt-assets.tar.gz` 放在项目根目录。没有可用的本地包时，脚本从 GitHub Release 的 `assets-v4` 下载。
 
 ## 创建/更新 Release 资源包
 
@@ -52,31 +53,31 @@ node scripts/download-assets.cjs
 node scripts/pack-assets.cjs
 ```
 
-脚本按项目引用收集标准图片，并加入棋盘和 Android 图标。HD 目录及带 `-hd`、`_hd` 后缀的文件会被排除。输出为 `dist/assets-v3/kdm-hunt-assets.tar.gz`。
+脚本按项目引用收集标准图片，并加入棋盘和 Android 图标。HD 目录及带 `-hd`、`_hd` 后缀的文件会被排除。输出为 `dist/assets-v4/kdm-hunt-assets.tar.gz`。
 
 ### 2. 上传到 GitHub Release
 
-**重要：** 新版 CI 使用 `assets-v3`。`assets-v*` 标签不触发 APK 构建。
+**重要：** 新版 CI 使用 `assets-v4`。`assets-v*` 标签不触发 APK 构建。
 
 **方式 A：使用 gh CLI（推荐）**
 
 ```bash
-gh release create assets-v3 \
+gh release create assets-v4 \
   --title "Game Assets" \
   --notes "游戏资源包（不含HD资源）- 用于CI自动构建" \
-  dist/assets-v3/kdm-hunt-assets.tar.gz
+  dist/assets-v4/kdm-hunt-assets.tar.gz
 ```
 
 更新已有 Release：
 
 ```bash
-gh release upload assets-v3 dist/assets-v3/kdm-hunt-assets.tar.gz --clobber
+gh release upload assets-v4 dist/assets-v4/kdm-hunt-assets.tar.gz --clobber
 ```
 
 **方式 B：通过网页上传**
 
 1. 访问 https://github.com/banard2049-cpu/KDM_hunt/releases/new
-2. 在 "Choose a tag" 下拉框中输入：`assets-v3`（选择 "Create new tag: assets-v3 on publish"）
+2. 在 "Choose a tag" 下拉框中输入：`assets-v4`（选择 "Create new tag: assets-v4 on publish"）
 3. 在 "Release title" 填写：`Game Assets`
 4. 在描述填写：`游戏资源包（不含HD资源）- 用于CI自动构建`
 5. 拖拽 `kdm-hunt-assets.tar.gz` 文件到上传区域
@@ -100,7 +101,7 @@ ls -lh assets/*/
 GitHub Actions 会在构建 APK 前自动执行：
 
 1. 检查 `assets/` 目录是否完整
-2. 如果不完整，从 Release `assets-v3` 下载 `kdm-hunt-assets.tar.gz`
+2. 如果不完整，从 Release `assets-v4` 下载 `kdm-hunt-assets.tar.gz`
 3. 解压到项目根目录
 4. 验证所需目录、棋盘、Android 图标和尖啸核变羚羊实拍图
 5. 继续构建流程
@@ -153,7 +154,7 @@ HD 资源仅用于本地构建（见上节），公开资源包不应包含；�
 
 ### 下载失败
 
-1. 确认 Release `assets-v3` 存在
+1. 确认 Release `assets-v4` 存在
 2. 确认其中包含 `kdm-hunt-assets.tar.gz` 文件
 3. 检查网络连接和 GitHub API 访问
 
@@ -189,7 +190,7 @@ assets/
 
 ```bash
 # 列出压缩包内容，确认没有 hd 目录或已废弃的原版遭遇扫描页
-tar -tzf dist/assets-v3/kdm-hunt-assets.tar.gz | grep -Ei '(^|/)(hd|rulebook-hd)/|[-_]hd\.[^/]+$|hunt-events-[0-9]'
+tar -tzf dist/assets-v4/kdm-hunt-assets.tar.gz | grep -Ei '(^|/)(hd|rulebook-hd)/|[-_]hd\.[^/]+$|hunt-events-[0-9]'
 # 有输出时检查列出的路径。
 ```
 

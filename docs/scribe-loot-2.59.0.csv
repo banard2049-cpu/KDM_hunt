@@ -1,0 +1,694 @@
+﻿卡牌实例,来源牌组,项目原名,中文名,类型,Scribe 库存名,库存分组,库存 ID,来源,同名备用 ID,扩展,战役限制,模块,补充条目 ID
+vermin-archive--vermin:0,Vermin,Carmine Cochineal,胭脂虫,资源,Carmine Cochineal,Vermin,964926c2-f19e-504b-abe5-195f24618c12,KDM Hunt Loot 补充包,,,,,964926c2-f19e-504b-abe5-195f24618c12
+vermin-archive--vermin:1,Vermin,Hissing Cockroach,嘶鸣蟑螂,资源,Hissing Cockroach,Vermin,hissingCockroach,Scribe 原生,,,,,ff2e0355-37ce-5b43-8093-d7ecc9c6777a
+vermin-archive--vermin:2,Vermin,Nightmare Tick,梦魇蜱虫,资源,Nightmare Tick,Vermin,nightmareTick,Scribe 原生,,,,,2e24840a-0e77-5354-b770-f868b4c83dce
+vermin-archive--vermin:6,Vermin,Splitting Salamander,分裂蝾螈,资源,Splitting Salamander,Vermin,a532fc67-4108-5db2-8a64-cde924c006aa,KDM Hunt Loot 补充包,,,,,a532fc67-4108-5db2-8a64-cde924c006aa
+vermin-archive--vermin:10,Vermin,Crab Spider,蟹蛛,资源,Crab Spider,Vermin,crabSpider,Scribe 原生,,,,,4d2b4032-a421-5ee9-85d2-b75396ce1e5b
+vermin-archive--vermin:15,Vermin,Crab Spider,蟹蛛,资源,Crab Spider,Vermin,crabSpider,Scribe 原生,,,,,4d2b4032-a421-5ee9-85d2-b75396ce1e5b
+vermin-archive--vermin:17,Vermin,Sword Beetle,剑甲虫,资源,Sword Beetle,Vermin,swordBeetle,Scribe 原生,,,,,64ff4f06-5b70-5e2d-8977-b07764e1804a
+vermin-archive--vermin:18,Vermin,Crab Spider,蟹蛛,资源,Crab Spider,Vermin,crabSpider,Scribe 原生,,,,,4d2b4032-a421-5ee9-85d2-b75396ce1e5b
+vermin-archive--vermin:22,Vermin,Lonely Ant,孤独蚁,资源,Lonely Ant,Vermin,lonelyAnt,Scribe 原生,,,,,fdf0ce24-37d6-57ec-8c93-ec778186a2e0
+vermin-archive--vermin:25,Vermin,Cyclops Fly,独眼蝇,资源,Cyclops Fly,Vermin,cyclopsFly,Scribe 原生,,,,,c79d6bdb-f101-55e1-b908-38aba639089b
+rare-gear-archive--rare-gear:0,Rare Gear,Scoopy Club,勺形棍棒,装备,Scoopy Club,Rare Gear,c5b4361e-4ccd-5618-a8df-5a3fd6f1e76f,KDM Hunt Loot 补充包,,,,,c5b4361e-4ccd-5618-a8df-5a3fd6f1e76f
+rare-gear-archive--rare-gear:1,Rare Gear,Butcher Cleaver,屠夫砍刀,装备,Butcher Cleaver,Rare Gear,butcherCleaver,Scribe 原生,,,,,d0636a70-2a5b-57e9-b3c6-69b76c62c6ed
+rare-gear-archive--rare-gear:2,Rare Gear,Adventure Sword,冒险之剑,装备,Adventure Sword,Rare Gear,adventureSword,Scribe 原生,,,,,52122d79-e667-5947-aad4-07e9ae9e1c64
+rare-gear-archive--rare-gear:3,Rare Gear,Thundermaul,雷霆重锤,装备,Thunder Maul,Rare Gear,thunderMaul,Scribe 原生,,,,,5c8a0f5f-74ea-5ab5-9474-367fb7ff61a9
+rare-gear-archive--rare-gear:4,Rare Gear,Forsaker Mask,遗弃者面具,装备,Forsaker Mask,Rare Gear,forsakerMask,Scribe 原生,,,,,b4dae830-36e0-5c35-8eae-245a80b0aa16
+rare-gear-archive--rare-gear:5,Rare Gear,Twilight Sword,暮光剑,装备,Twilight Sword,Rare Gear,twilightSword,Scribe 原生,,,,,84082b18-b143-53d8-8f19-418711c4a23f
+rare-gear-archive--rare-gear:6,Rare Gear,Excalibur,誓约胜利之剑,装备,Excalibur,Rare Gear,f2051fd3-053c-500d-8ce3-e0d5cdcf1cbd,KDM Hunt Loot 补充包,,,,,f2051fd3-053c-500d-8ce3-e0d5cdcf1cbd
+rare-gear-archive--rare-gear:7,Rare Gear,Muramasa,村正,装备,Muramasa,Rare Gear,muramasa,Scribe 原生,,,,,3001b129-bed2-5208-a042-0d1fdd47c4ee
+rare-gear-archive--rare-gear:8,Rare Gear,Lovelorn Rock,失恋之石,装备,Lovelorn Rock,Rare Gear,lovelornRock,Scribe 原生,,gigalion,,,87fddcf7-a7c9-5051-99b3-98d02828f7d9
+rare-gear-archive--rare-gear:9,Rare Gear,Regal Gauntlet,王者护手,装备,Regal Gauntlet,Rare Gear,regalGauntlet,Scribe 原生,regalGauntletGC,,,,3c978fd2-784a-5f18-ac7c-df1a158eeca6
+rare-gear-archive--rare-gear:10,Rare Gear,Regal Faulds,王者裙甲,装备,Regal Faulds,Rare Gear,regalFaulds,Scribe 原生,regalFauldsGC,,,,55b510d8-a9a5-5659-930b-89859ce86234
+rare-gear-archive--rare-gear:11,Rare Gear,Regal Greaves,王者护胫,装备,Regal Greaves,Rare Gear,regalGreaves,Scribe 原生,regalGreavesGC,,,,cf1aad03-4f37-5d9f-a143-824cbbe00625
+rare-gear-archive--rare-gear:12,Rare Gear,Regal Helm,王者头盔,装备,Regal Helm,Rare Gear,regalHelm,Scribe 原生,regalHelmGC,,,,c93a9084-8d0c-5f99-a668-16d348f9921c
+rare-gear-archive--rare-gear:13,Rare Gear,Regal Plackart,王者胸甲,装备,Regal Plackart,Rare Gear,regalPlackart,Scribe 原生,regalPlackartGC,,,,b8e4884c-4dc7-5347-a623-c96017104607
+rare-gear-archive--rare-gear:14,Rare Gear,Steel Shield,钢盾,装备,Steel Shield,Rare Gear,steelShield,Scribe 原生,,,,,4d02de4e-80ef-587a-9d24-f7052c6af73a
+rare-gear-archive--rare-gear:15,Rare Gear,Brazen Bat,黄铜蝙蝠,装备,Brazen Bat,Rare Gear,9b906a00-2b4f-567e-b7d0-1d7c3f4fb711,KDM Hunt Loot 补充包,,,,,9b906a00-2b4f-567e-b7d0-1d7c3f4fb711
+rare-gear-archive--rare-gear:16,Rare Gear,Tempered Spear,淬火长矛,装备,Tempered Spear,Rare Gear,f63c0ec9-e029-5f62-83cc-ac72e0c7a7fb,KDM Hunt Loot 补充包,,,,,f63c0ec9-e029-5f62-83cc-ac72e0c7a7fb
+rare-gear-archive--rare-gear:17,Rare Gear,Teltric Eye Tac,泰尔特里克眼钉,装备,Teltric Eye Tac,Rare Gear,e3747fd9-662b-5087-b107-91c20887a400,KDM Hunt Loot 补充包,,,,,e3747fd9-662b-5087-b107-91c20887a400
+rare-gear-archive--rare-gear:18,Rare Gear,Durendal,杜兰达尔,装备,Durendal,Rare Gear,800b5647-20f4-5358-8cc9-85caf5d566e9,KDM Hunt Loot 补充包,,,,,800b5647-20f4-5358-8cc9-85caf5d566e9
+rare-gear-archive--rare-gear:19,Rare Gear,Vault Key Earrings,宝库钥匙耳环,装备,Vault Key Earrings,Rare Gear,ae17d4d3-14ac-53c7-b8d9-5ea724945f15,KDM Hunt Loot 补充包,,,,,ae17d4d3-14ac-53c7-b8d9-5ea724945f15
+rare-gear-archive--rare-gear:20,Rare Gear,Tempered Axe,淬火斧,装备,Tempered Axe,Rare Gear,2f290c08-f4dc-5425-9d9b-763b34060ec3,KDM Hunt Loot 补充包,,,,,2f290c08-f4dc-5425-9d9b-763b34060ec3
+rare-gear-archive--rare-gear:21,Rare Gear,Plated Shield,覆甲盾,装备,Plated Shield,Rare Gear,28116ecd-298a-5777-9177-cfbf4f4bd1c9,KDM Hunt Loot 补充包,,,,,28116ecd-298a-5777-9177-cfbf4f4bd1c9
+rare-gear-archive--rare-gear:22,Rare Gear,Tempered Dagger,淬火匕首,装备,Tempered Dagger,Rare Gear,bf60c610-b201-5d35-8e8b-c6c83b0e5d44,KDM Hunt Loot 补充包,,,,,bf60c610-b201-5d35-8e8b-c6c83b0e5d44
+rare-gear-archive--rare-gear:23,Rare Gear,Brave Dirndl,勇者连衣裙,装备,Brave Dirndl,Rare Gear,a3e6bf70-1682-5d28-9c6e-65d4f012ff6d,KDM Hunt Loot 补充包,,,,,a3e6bf70-1682-5d28-9c6e-65d4f012ff6d
+rare-gear-archive--rare-gear:24,Rare Gear,Black Ghost Dagger,黑幽灵匕首,装备,Black Ghost Dagger,Rare Gear,a39b6b18-81de-5088-85a3-fd194975aea1,KDM Hunt Loot 补充包,,,,,a39b6b18-81de-5088-85a3-fd194975aea1
+rare-gear-archive--rare-gear:25,Rare Gear,Vixen Tail,雌狐尾,装备,Vixen Tail,Rare Gear,c9dcdfcb-5bfe-588f-8306-09ad49b269e2,KDM Hunt Loot 补充包,,,,,c9dcdfcb-5bfe-588f-8306-09ad49b269e2
+rare-gear-archive--rare-gear:26,Rare Gear,Leather Bodysuit,皮革连体衣,装备,Leather Bodysuit,Rare Gear,27ec5d79-4b4b-53ea-818d-5916658950c8,KDM Hunt Loot 补充包,,,,,27ec5d79-4b4b-53ea-818d-5916658950c8
+rare-gear-archive--rare-gear:27,Rare Gear,Rawhide Corset,生皮束腰,装备,Rawhide Corset,Rare Gear,cbbf55fa-dab6-5ca7-a737-3584d05f91ea,KDM Hunt Loot 补充包,,,,,cbbf55fa-dab6-5ca7-a737-3584d05f91ea
+rare-gear-archive--rare-gear:28,Rare Gear,Lantern Brassiere,提灯胸衣,装备,Lantern Brassiere,Rare Gear,c66995be-e198-5d22-b8ad-f6874cff73c0,KDM Hunt Loot 补充包,,,,,c66995be-e198-5d22-b8ad-f6874cff73c0
+rare-gear-archive--rare-gear:29,Rare Gear,Teeth Bikini,牙齿比基尼,装备,Teeth Bikini,Rare Gear,9f9134da-44a9-5373-a683-042bfcb5bb4d,KDM Hunt Loot 补充包,,,,,9f9134da-44a9-5373-a683-042bfcb5bb4d
+rare-gear-archive--rare-gear:30,Rare Gear,Steel Sword,钢剑,装备,Steel Sword,Rare Gear,steelSword,Scribe 原生,,,,,4b272d85-ce40-5560-aaee-a591d1754022
+rare-gear-archive--rare-gear:31,Rare Gear,Lantern Halberd,提灯长戟,装备,Lantern Halberd,Rare Gear,lanternHalberd,Scribe 原生,,,,,4501f465-5e94-580b-bfb7-3b8d8988f1d0
+kingdom-death-monster-archive--core-strange-resources:0,Core Strange Resources,Hooked Claw,钩爪,资源,Hooked Claw,Strange,hookedClaw,Scribe 原生,,gigalion,,,156d2e19-5de9-52d3-98fd-4f7a647c3dab
+kingdom-death-monster-archive--core-strange-resources:1,Core Strange Resources,Hooked Claw,钩爪,资源,Hooked Claw,Strange,hookedClaw,Scribe 原生,,gigalion,,,156d2e19-5de9-52d3-98fd-4f7a647c3dab
+kingdom-death-monster-archive--core-strange-resources:2,Core Strange Resources,Black Lichen,黑色地衣,资源,Black Lichen,Strange,blackLichen,Scribe 原生,,,,,86ce7c30-79e9-57ad-b2f6-6a067555177f
+kingdom-death-monster-archive--core-strange-resources:3,Core Strange Resources,Second Heart,第二颗心脏,资源,Second Heart,Strange,secondHeart,Scribe 原生,,,,,0a0613f6-7236-5386-9681-db790b273a15
+kingdom-death-monster-archive--core-strange-resources:4,Core Strange Resources,Elder Cat Teeth,古老猫牙,资源,Elder Cat Teeth,Strange,elderCatTeeth,Scribe 原生,,,,,8c61bbcc-5b6e-576f-9f85-bcb45b315363
+kingdom-death-monster-archive--core-strange-resources:5,Core Strange Resources,Phoenix Crest,凤凰冠,资源,Phoenix Crest,Strange,phoenixCrest,Scribe 原生,,,,,dc56dda8-fd0f-5e1c-87ba-ef995d780fc6
+kingdom-death-monster-archive--core-strange-resources:6,Core Strange Resources,Legendary Horns,传奇之角,资源,Legendary Horns,Strange,legendaryHorns,Scribe 原生,,,,,f5dc7c42-f0be-59ca-88c9-41226c0e4895
+kingdom-death-monster-archive--core-strange-resources:7,Core Strange Resources,Perfect Crucible,完美坩埚,资源,Perfect Crucible,Strange,perfectCrucible,Scribe 原生,,,,,bd344ac9-1a66-5d9a-9374-6ad349080d05
+kingdom-death-monster-archive--core-strange-resources:8,Core Strange Resources,Lantern Tube,提灯管,资源,Lantern Tube,Strange,lanternTube,Scribe 原生,,,,,92663a44-7ba5-55ef-ab84-fd97ef56e943
+kingdom-death-monster-archive--core-strange-resources:9,Core Strange Resources,Cocoon Membrane,茧膜,资源,Cocoon Membrane,Strange,cocoonMembrane,Scribe 原生,,,,,8c574d5f-f1ec-51bd-ab01-8b070e8696f4
+kingdom-death-monster-archive--core-strange-resources:10,Core Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+kingdom-death-monster-archive--core-strange-resources:11,Core Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+kingdom-death-monster-archive--core-strange-resources:12,Core Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+kingdom-death-monster-archive--core-strange-resources:13,Core Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+kingdom-death-monster-archive--core-strange-resources:14,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:15,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:16,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:17,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:18,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:19,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:20,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:21,Core Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+kingdom-death-monster-archive--core-strange-resources:22,Core Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+kingdom-death-monster-archive--core-strange-resources:23,Core Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+kingdom-death-monster-archive--core-strange-resources:24,Core Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+kingdom-death-monster-archive--core-strange-resources:25,Core Strange Resources,Gore Silk,血污丝,资源,Gore Silk,Strange,00909796-0b49-55e4-baaf-d24d16f442e2,KDM Hunt Loot 补充包,,,,,00909796-0b49-55e4-baaf-d24d16f442e2
+kingdom-death-monster-archive--core-strange-resources:26,Core Strange Resources,Gore Silk,血污丝,资源,Gore Silk,Strange,00909796-0b49-55e4-baaf-d24d16f442e2,KDM Hunt Loot 补充包,,,,,00909796-0b49-55e4-baaf-d24d16f442e2
+kingdom-death-monster-archive--core-strange-resources:27,Core Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+kingdom-death-monster-archive--core-strange-resources:28,Core Strange Resources,Coffin Bone,棺骨,资源,Coffin Bone,Strange,813873e7-c865-50c3-a053-27120060b8ca,KDM Hunt Loot 补充包,,,,,813873e7-c865-50c3-a053-27120060b8ca
+kingdom-death-monster-archive--core-strange-resources:29,Core Strange Resources,Gore Silk,血污丝,资源,Gore Silk,Strange,00909796-0b49-55e4-baaf-d24d16f442e2,KDM Hunt Loot 补充包,,,,,00909796-0b49-55e4-baaf-d24d16f442e2
+kingdom-death-monster-archive--core-strange-resources:30,Core Strange Resources,Bleeding Corpse Lily,泣血尸百合,资源,Bleeding Corpse Lily,Strange,16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c,KDM Hunt Loot 补充包,,,,,16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c
+kingdom-death-monster-archive--core-strange-resources:31,Core Strange Resources,Gore Silk,血污丝,资源,Gore Silk,Strange,00909796-0b49-55e4-baaf-d24d16f442e2,KDM Hunt Loot 补充包,,,,,00909796-0b49-55e4-baaf-d24d16f442e2
+kingdom-death-monster-archive--core-strange-resources:32,Core Strange Resources,Fresh Kill,新鲜猎物,资源,Fresh Kill,Strange,69562d20-db96-527c-9224-8dff6cdb27b4,KDM Hunt Loot 补充包,,,,,69562d20-db96-527c-9224-8dff6cdb27b4
+kingdom-death-monster-archive--core-strange-resources:33,Core Strange Resources,Undying Heart,不死之心,资源,Undying Heart,Strange,5fd181e8-57f6-523e-a207-653f81a47c60,KDM Hunt Loot 补充包,,,,,5fd181e8-57f6-523e-a207-653f81a47c60
+kingdom-death-monster-archive--core-rare-gear:0,Core Rare Gear,Sword of Silence,沉默之剑,装备,Sword of Silence,Rare Gear,4142f99a-aecb-5281-a180-5e4c704e3faf,KDM Hunt Loot 补充包,,,,,4142f99a-aecb-5281-a180-5e4c704e3faf
+kingdom-death-monster-archive--core-rare-gear:1,Core Rare Gear,Centipede Claw,蜈蚣爪,装备,Centipede Claw,Rare Gear,b7fa37f5-53ac-57ef-a079-df2f8628a9bc,KDM Hunt Loot 补充包,,,,,b7fa37f5-53ac-57ef-a079-df2f8628a9bc
+kingdom-death-monster-archive--core-rare-gear:2,Core Rare Gear,Gold Cat Costume,金猫装束,装备,Gold Cat Costume,Rare Gear,47c4cb32-13a2-5cf6-9c67-f26f40e631b1,KDM Hunt Loot 补充包,,,,,47c4cb32-13a2-5cf6-9c67-f26f40e631b1
+kingdom-death-monster-archive--core-rare-gear:3,Core Rare Gear,Big Bite Costume,巨口装束,装备,Big Bite Costume,Rare Gear,2e191d8b-5fc4-54b4-a98c-5f70594b13f7,KDM Hunt Loot 补充包,,,,,2e191d8b-5fc4-54b4-a98c-5f70594b13f7
+kingdom-death-monster-archive--core-rare-gear:4,Core Rare Gear,Lagomorph Kanobo,兔形金棒,装备,Lagomorph Kanobo,Rare Gear,0c58bc19-b54a-5b03-bc9b-ac451a01f746,KDM Hunt Loot 补充包,,,,,0c58bc19-b54a-5b03-bc9b-ac451a01f746
+kingdom-death-monster-archive--core-rare-gear:5,Core Rare Gear,Brazen Bat,黄铜蝙蝠,装备,Brazen Bat,Rare Gear,9b906a00-2b4f-567e-b7d0-1d7c3f4fb711,KDM Hunt Loot 补充包,,,,,9b906a00-2b4f-567e-b7d0-1d7c3f4fb711
+kingdom-death-monster-archive--core-rare-gear:6,Core Rare Gear,Scoopy Club,勺形棍棒,装备,Scoopy Club,Rare Gear,c5b4361e-4ccd-5618-a8df-5a3fd6f1e76f,KDM Hunt Loot 补充包,,,,,c5b4361e-4ccd-5618-a8df-5a3fd6f1e76f
+kingdom-death-monster-archive--core-rare-gear:7,Core Rare Gear,Newborn,新生儿,装备,Newborn,Rare Gear,0397bb6f-4648-5399-8ea5-b7090b02fb16,KDM Hunt Loot 补充包,,,,,0397bb6f-4648-5399-8ea5-b7090b02fb16
+kingdom-death-monster-archive--core-rare-gear:8,Core Rare Gear,Robes of Dedheim,德德海姆长袍,装备,Robes of Dedheim,Rare Gear,c4c3b5ee-e0c6-5a54-8c2b-a039b65e4c03,KDM Hunt Loot 补充包,,,,,c4c3b5ee-e0c6-5a54-8c2b-a039b65e4c03
+kingdom-death-monster-archive--core-rare-gear:9,Core Rare Gear,Tempered Dagger,淬火匕首,装备,Tempered Dagger,Rare Gear,bf60c610-b201-5d35-8e8b-c6c83b0e5d44,KDM Hunt Loot 补充包,,,,,bf60c610-b201-5d35-8e8b-c6c83b0e5d44
+kingdom-death-monster-archive--core-rare-gear:10,Core Rare Gear,Tempered Dagger,淬火匕首,装备,Tempered Dagger,Rare Gear,bf60c610-b201-5d35-8e8b-c6c83b0e5d44,KDM Hunt Loot 补充包,,,,,bf60c610-b201-5d35-8e8b-c6c83b0e5d44
+kingdom-death-monster-archive--core-rare-gear:11,Core Rare Gear,Plated Shield,覆甲盾,装备,Plated Shield,Rare Gear,28116ecd-298a-5777-9177-cfbf4f4bd1c9,KDM Hunt Loot 补充包,,,,,28116ecd-298a-5777-9177-cfbf4f4bd1c9
+kingdom-death-monster-archive--core-rare-gear:12,Core Rare Gear,Vixen Tail,雌狐尾,装备,Vixen Tail,Rare Gear,c9dcdfcb-5bfe-588f-8306-09ad49b269e2,KDM Hunt Loot 补充包,,,,,c9dcdfcb-5bfe-588f-8306-09ad49b269e2
+kingdom-death-monster-archive--core-rare-gear:13,Core Rare Gear,Tempered Axe,淬火斧,装备,Tempered Axe,Rare Gear,2f290c08-f4dc-5425-9d9b-763b34060ec3,KDM Hunt Loot 补充包,,,,,2f290c08-f4dc-5425-9d9b-763b34060ec3
+kingdom-death-monster-archive--core-rare-gear:14,Core Rare Gear,Tempered Spear,淬火长矛,装备,Tempered Spear,Rare Gear,f63c0ec9-e029-5f62-83cc-ac72e0c7a7fb,KDM Hunt Loot 补充包,,,,,f63c0ec9-e029-5f62-83cc-ac72e0c7a7fb
+kingdom-death-monster-archive--core-rare-gear:15,Core Rare Gear,Tempered Axe,淬火斧,装备,Tempered Axe,Rare Gear,2f290c08-f4dc-5425-9d9b-763b34060ec3,KDM Hunt Loot 补充包,,,,,2f290c08-f4dc-5425-9d9b-763b34060ec3
+kingdom-death-monster-archive--core-rare-gear:16,Core Rare Gear,Brave Dirndl,勇者连衣裙,装备,Brave Dirndl,Rare Gear,a3e6bf70-1682-5d28-9c6e-65d4f012ff6d,KDM Hunt Loot 补充包,,,,,a3e6bf70-1682-5d28-9c6e-65d4f012ff6d
+kingdom-death-monster-archive--core-rare-gear:17,Core Rare Gear,Steel Sword,钢剑,装备,Steel Sword,Rare Gear,steelSword,Scribe 原生,,,,,4b272d85-ce40-5560-aaee-a591d1754022
+kingdom-death-monster-archive--core-rare-gear:18,Core Rare Gear,Lantern Halberd,提灯长戟,装备,Lantern Halberd,Rare Gear,lanternHalberd,Scribe 原生,,,,,4501f465-5e94-580b-bfb7-3b8d8988f1d0
+kingdom-death-monster-archive--core-rare-gear:19,Core Rare Gear,Muramasa (CE),村正（CE）,装备,Muramasa,Rare Gear,muramasa,Scribe 原生,,,,,3001b129-bed2-5208-a042-0d1fdd47c4ee
+kingdom-death-monster-archive--core-rare-gear:20,Core Rare Gear,Regal Gauntlet (CE),王者护手（CE）,装备,Regal Gauntlet,Rare Gear,regalGauntlet,Scribe 原生,regalGauntletGC,,,,3c978fd2-784a-5f18-ac7c-df1a158eeca6
+kingdom-death-monster-archive--core-rare-gear:21,Core Rare Gear,Regal Plackart (CE),王者胸甲（CE）,装备,Regal Plackart,Rare Gear,regalPlackart,Scribe 原生,regalPlackartGC,,,,b8e4884c-4dc7-5347-a623-c96017104607
+kingdom-death-monster-archive--core-rare-gear:22,Core Rare Gear,Regal Helm (CE),王者头盔（CE）,装备,Regal Helm,Rare Gear,regalHelm,Scribe 原生,regalHelmGC,,,,c93a9084-8d0c-5f99-a668-16d348f9921c
+kingdom-death-monster-archive--core-rare-gear:23,Core Rare Gear,Forsaker Mask (CE),遗弃者面具（CE）,装备,Forsaker Mask,Rare Gear,forsakerMask,Scribe 原生,,,,,b4dae830-36e0-5c35-8eae-245a80b0aa16
+kingdom-death-monster-archive--core-rare-gear:24,Core Rare Gear,Regal Greaves (CE),王者护胫（CE）,装备,Regal Greaves,Rare Gear,regalGreaves,Scribe 原生,regalGreavesGC,,,,cf1aad03-4f37-5d9f-a143-824cbbe00625
+kingdom-death-monster-archive--core-rare-gear:25,Core Rare Gear,Teltric Eye Tac,泰尔特里克眼钉,装备,Teltric Eye Tac,Rare Gear,e3747fd9-662b-5087-b107-91c20887a400,KDM Hunt Loot 补充包,,,,,e3747fd9-662b-5087-b107-91c20887a400
+kingdom-death-monster-archive--core-rare-gear:26,Core Rare Gear,Adventure Sword,冒险之剑,装备,Adventure Sword,Rare Gear,adventureSword,Scribe 原生,,,,,52122d79-e667-5947-aad4-07e9ae9e1c64
+kingdom-death-monster-archive--core-rare-gear:27,Core Rare Gear,Butcher Cleaver,屠夫砍刀,装备,Butcher Cleaver,Rare Gear,butcherCleaver,Scribe 原生,,,,,d0636a70-2a5b-57e9-b3c6-69b76c62c6ed
+kingdom-death-monster-archive--core-rare-gear:28,Core Rare Gear,Thunder Maul (CE),雷霆重锤（CE）,装备,Thunder Maul,Rare Gear,thunderMaul,Scribe 原生,,,,,5c8a0f5f-74ea-5ab5-9474-367fb7ff61a9
+kingdom-death-monster-archive--core-rare-gear:29,Core Rare Gear,Regal Faulds (CE),王者裙甲（CE）,装备,Regal Faulds,Rare Gear,regalFaulds,Scribe 原生,regalFauldsGC,,,,55b510d8-a9a5-5659-930b-89859ce86234
+kingdom-death-monster-archive--core-rare-gear:30,Core Rare Gear,Excalibur,誓约胜利之剑,装备,Excalibur,Rare Gear,f2051fd3-053c-500d-8ce3-e0d5cdcf1cbd,KDM Hunt Loot 补充包,,,,,f2051fd3-053c-500d-8ce3-e0d5cdcf1cbd
+kingdom-death-monster-archive--core-rare-gear:31,Core Rare Gear,Brazen Bat,黄铜蝙蝠,装备,Brazen Bat,Rare Gear,9b906a00-2b4f-567e-b7d0-1d7c3f4fb711,KDM Hunt Loot 补充包,,,,,9b906a00-2b4f-567e-b7d0-1d7c3f4fb711
+kingdom-death-monster-archive--core-rare-gear:32,Core Rare Gear,Lovelorn Rock,失恋之石,装备,Lovelorn Rock,Rare Gear,lovelornRock,Scribe 原生,,gigalion,,,87fddcf7-a7c9-5051-99b3-98d02828f7d9
+kingdom-death-monster-archive--core-rare-gear:33,Core Rare Gear,Steel Shield,钢盾,装备,Steel Shield,Rare Gear,steelShield,Scribe 原生,,,,,4d02de4e-80ef-587a-9d24-f7052c6af73a
+kingdom-death-monster-archive--core-rare-gear:34,Core Rare Gear,Durendal,杜兰达尔,装备,Durendal,Rare Gear,800b5647-20f4-5358-8cc9-85caf5d566e9,KDM Hunt Loot 补充包,,,,,800b5647-20f4-5358-8cc9-85caf5d566e9
+kingdom-death-monster-archive--core-rare-gear:35,Core Rare Gear,Black Ghost Dagger,黑幽灵匕首,装备,Black Ghost Dagger,Rare Gear,a39b6b18-81de-5088-85a3-fd194975aea1,KDM Hunt Loot 补充包,,,,,a39b6b18-81de-5088-85a3-fd194975aea1
+kingdom-death-monster-archive--core-rare-gear:36,Core Rare Gear,Leather Bodysuit,皮革连体衣,装备,Leather Bodysuit,Rare Gear,27ec5d79-4b4b-53ea-818d-5916658950c8,KDM Hunt Loot 补充包,,,,,27ec5d79-4b4b-53ea-818d-5916658950c8
+kingdom-death-monster-archive--core-rare-gear:37,Core Rare Gear,Vault Key Earrings,宝库钥匙耳环,装备,Vault Key Earrings,Rare Gear,ae17d4d3-14ac-53c7-b8d9-5ea724945f15,KDM Hunt Loot 补充包,,,,,ae17d4d3-14ac-53c7-b8d9-5ea724945f15
+kingdom-death-monster-archive--core-rare-gear:38,Core Rare Gear,Needle Sword,针剑,装备,Needle Sword,Rare Gear,620afaef-a11c-5fb0-9710-b26b659dc6a8,KDM Hunt Loot 补充包,,,,,620afaef-a11c-5fb0-9710-b26b659dc6a8
+kingdom-death-monster-archive--core-rare-gear:39,Core Rare Gear,Mechanical Heart,机械之心,装备,Mechanical Heart,Rare Gear,fc1a267b-684a-595e-ac21-3e2f0259cf5f,KDM Hunt Loot 补充包,,,,,fc1a267b-684a-595e-ac21-3e2f0259cf5f
+kingdom-death-monster-archive--core-rare-gear:40,Core Rare Gear,Hope Stealer,希望窃贼,装备,Hope Stealer,Rare Gear,1b05fc92-1c6f-5152-aced-92b6b98592eb,KDM Hunt Loot 补充包,,,,,1b05fc92-1c6f-5152-aced-92b6b98592eb
+kingdom-death-monster-archive--core-rare-gear:41,Core Rare Gear,Dragon Vestments,龙之法衣,装备,Dragon Vestments,Rare Gear,dragonVestments,Scribe 原生,,dragon-king,,,b3f606ef-636d-5af2-831a-64a637f9c034
+kingdom-death-monster-archive--core-rare-gear:42,Core Rare Gear,Eye Patch,眼罩,装备,Eye Patch,Rare Gear,eyePatch,Scribe 原生,,sunstalker,,,fc4d414b-6ef9-5e99-a91b-49d51b39163f
+kingdom-death-monster-archive--core-rare-gear:43,Core Rare Gear,Rawhide Corset,生皮束腰,装备,Rawhide Corset,Rare Gear,cbbf55fa-dab6-5ca7-a737-3584d05f91ea,KDM Hunt Loot 补充包,,,,,cbbf55fa-dab6-5ca7-a737-3584d05f91ea
+kingdom-death-monster-archive--core-rare-gear:44,Core Rare Gear,Leather Bodysuit,皮革连体衣,装备,Leather Bodysuit,Rare Gear,27ec5d79-4b4b-53ea-818d-5916658950c8,KDM Hunt Loot 补充包,,,,,27ec5d79-4b4b-53ea-818d-5916658950c8
+kingdom-death-monster-archive--core-rare-gear:45,Core Rare Gear,Twilight Sword,暮光剑,装备,Twilight Sword,Rare Gear,twilightSword,Scribe 原生,,,,,84082b18-b143-53d8-8f19-418711c4a23f
+kingdom-death-monster-archive--core-rare-gear:46,Core Rare Gear,Hazmat Shield,防化盾,装备,Hazmat Shield,Rare Gear,hazmatShield,Scribe 原生,,dragon-king,,,1cfacf1e-cd26-5eca-9e5e-4b595ab3bb38
+kingdom-death-monster-archive--core-rare-gear:47,Core Rare Gear,Lantern Brassiere,提灯胸衣,装备,Lantern Brassiere,Rare Gear,c66995be-e198-5d22-b8ad-f6874cff73c0,KDM Hunt Loot 补充包,,,,,c66995be-e198-5d22-b8ad-f6874cff73c0
+kingdom-death-monster-archive--core-rare-gear:48,Core Rare Gear,Lantern Festival Top,提灯节上衣,装备,Lantern Festival Top,Rare Gear,lanternFestivalTop,Scribe 原生,,gamblersChest,,,86fee267-0b74-58e3-b52a-5825b50dd956
+kingdom-death-monster-archive--core-rare-gear:49,Core Rare Gear,Teeth Bikini,牙齿比基尼,装备,Teeth Bikini,Rare Gear,9f9134da-44a9-5373-a683-042bfcb5bb4d,KDM Hunt Loot 补充包,,,,,9f9134da-44a9-5373-a683-042bfcb5bb4d
+kingdom-death-monster-archive--core-rare-gear:50,Core Rare Gear,Rawhide Corset,生皮束腰,装备,Rawhide Corset,Rare Gear,cbbf55fa-dab6-5ca7-a737-3584d05f91ea,KDM Hunt Loot 补充包,,,,,cbbf55fa-dab6-5ca7-a737-3584d05f91ea
+kingdom-death-monster-archive--phoenix-resources:0,Phoenix Resources,Muculent Droppings,黏液粪便,资源,Muculent Droppings,Phoenix,muculentDroppings,Scribe 原生,,,,,bba67936-00b5-52e8-bebd-877f5e2c7cc3
+kingdom-death-monster-archive--phoenix-resources:1,Phoenix Resources,Muculent Droppings,黏液粪便,资源,Muculent Droppings,Phoenix,muculentDroppings,Scribe 原生,,,,,bba67936-00b5-52e8-bebd-877f5e2c7cc3
+kingdom-death-monster-archive--phoenix-resources:2,Phoenix Resources,Muculent Droppings,黏液粪便,资源,Muculent Droppings,Phoenix,muculentDroppings,Scribe 原生,,,,,bba67936-00b5-52e8-bebd-877f5e2c7cc3
+kingdom-death-monster-archive--phoenix-resources:3,Phoenix Resources,Hollow Wing Bones,中空翼骨,资源,Hollow Wing Bones,Phoenix,hollowWingBones,Scribe 原生,,,,,6e848827-8249-589c-9941-5acd945baa06
+kingdom-death-monster-archive--phoenix-resources:4,Phoenix Resources,Hollow Wing Bones,中空翼骨,资源,Hollow Wing Bones,Phoenix,hollowWingBones,Scribe 原生,,,,,6e848827-8249-589c-9941-5acd945baa06
+kingdom-death-monster-archive--phoenix-resources:5,Phoenix Resources,Pustules,脓疱,资源,Pustules,Phoenix,pustules,Scribe 原生,,,,,d766de47-d015-5e4d-87cf-b45fd1078280
+kingdom-death-monster-archive--phoenix-resources:6,Phoenix Resources,Bird Beak,鸟喙,资源,Bird Beak,Phoenix,birdBeak,Scribe 原生,,,,,98f90046-6e2c-5f9b-850f-a056c939d365
+kingdom-death-monster-archive--phoenix-resources:7,Phoenix Resources,Black Skull,黑色头骨,资源,Black Skull,Phoenix,blackSkull,Scribe 原生,,,,,b69d7860-a525-571f-a0d3-44886845c253
+kingdom-death-monster-archive--phoenix-resources:8,Phoenix Resources,Hollow Wing Bones,中空翼骨,资源,Hollow Wing Bones,Phoenix,hollowWingBones,Scribe 原生,,,,,6e848827-8249-589c-9941-5acd945baa06
+kingdom-death-monster-archive--phoenix-resources:9,Phoenix Resources,Phoenix Eye,凤凰眼,资源,Phoenix Eye,Phoenix,phoenixEye,Scribe 原生,,,,,e15dcbf1-2f65-5757-a6ad-e6c87ebbd9a7
+kingdom-death-monster-archive--phoenix-resources:10,Phoenix Resources,Phoenix Finger,凤凰手指,资源,Phoenix Finger,Phoenix,phoenixFinger,Scribe 原生,,,,,5df49d1f-097d-596e-84cc-d100b3394791
+kingdom-death-monster-archive--phoenix-resources:11,Phoenix Resources,Phoenix Whisker,凤凰须,资源,Phoenix Whisker,Phoenix,phoenixWhisker,Scribe 原生,,,,,b312efd2-102d-5dbe-844d-96d588e00697
+kingdom-death-monster-archive--phoenix-resources:12,Phoenix Resources,Pustules,脓疱,资源,Pustules,Phoenix,pustules,Scribe 原生,,,,,d766de47-d015-5e4d-87cf-b45fd1078280
+kingdom-death-monster-archive--phoenix-resources:13,Phoenix Resources,Rainbow Droppings,彩虹粪便,资源,Rainbow Droppings,Phoenix,rainbowDroppings,Scribe 原生,,,,,067f9ae8-89b1-5dfd-9f4a-efe18e6d1ef3
+kingdom-death-monster-archive--phoenix-resources:14,Phoenix Resources,Shimmering Halo,微光光环,资源,Shimmering Halo,Phoenix,shimmeringHalo,Scribe 原生,,,,,d04935b4-9bfa-5c1a-8e32-2065155758cb
+kingdom-death-monster-archive--phoenix-resources:15,Phoenix Resources,Small Hand Parasites,小手寄生虫,资源,Small Hand Parasites,Phoenix,smallHandParasites,Scribe 原生,,,,,a1557382-3ef7-5dca-a35e-14bd24cadbbd
+kingdom-death-monster-archive--phoenix-resources:16,Phoenix Resources,Tail Feathers,尾羽,资源,Tail Feathers,Phoenix,tailFeathers,Scribe 原生,,,,,34cf19c7-f963-5eb8-8bd9-f8b05169c654
+kingdom-death-monster-archive--phoenix-resources:17,Phoenix Resources,Wishbone,叉骨,资源,Wishbone,Phoenix,wishbone,Scribe 原生,,,,,3d45cfd1-5dc8-569d-bd10-792ddcb7176d
+kingdom-death-monster-archive--phoenix-resources:18,Phoenix Resources,Small Feathers,小羽毛,资源,Small Feathers,Phoenix,smallFeathers,Scribe 原生,,,,,4964562d-59f9-5dd7-93a9-385bccc9626b
+kingdom-death-monster-archive--phoenix-resources:19,Phoenix Resources,Small Feathers,小羽毛,资源,Small Feathers,Phoenix,smallFeathers,Scribe 原生,,,,,4964562d-59f9-5dd7-93a9-385bccc9626b
+kingdom-death-monster-archive--phoenix-resources:20,Phoenix Resources,Small Feathers,小羽毛,资源,Small Feathers,Phoenix,smallFeathers,Scribe 原生,,,,,4964562d-59f9-5dd7-93a9-385bccc9626b
+kingdom-death-monster-archive--screaming-antelope-resources:0,Screaming Antelope Resources,Large Flat Tooth,大型扁齿,资源,Large Flat Tooth,Screaming Antelope,largeFlatTooth,Scribe 原生,,,,,a351fd92-ad54-5cab-bc3b-f1e06db190d6
+kingdom-death-monster-archive--screaming-antelope-resources:1,Screaming Antelope Resources,Large Flat Tooth,大型扁齿,资源,Large Flat Tooth,Screaming Antelope,largeFlatTooth,Scribe 原生,,,,,a351fd92-ad54-5cab-bc3b-f1e06db190d6
+kingdom-death-monster-archive--screaming-antelope-resources:2,Screaming Antelope Resources,Beast Steak,野兽肉排,资源,Beast Steak,Screaming Antelope,beastSteak,Scribe 原生,,,,,07f8ef3e-0a23-5587-b97b-e6ad2dafcdff
+kingdom-death-monster-archive--screaming-antelope-resources:3,Screaming Antelope Resources,Beast Steak,野兽肉排,资源,Beast Steak,Screaming Antelope,beastSteak,Scribe 原生,,,,,07f8ef3e-0a23-5587-b97b-e6ad2dafcdff
+kingdom-death-monster-archive--screaming-antelope-resources:4,Screaming Antelope Resources,Bladder,膀胱,资源,Bladder,Screaming Antelope,bladder,Scribe 原生,,,,,626463f0-e534-5de8-9812-f52647b69404
+kingdom-death-monster-archive--screaming-antelope-resources:5,Screaming Antelope Resources,Muscly Gums,肌肉牙龈,资源,Muscly Gums,Screaming Antelope,musclyGums,Scribe 原生,,,,,249c7603-089e-5230-a794-a1eb9ff379d5
+kingdom-death-monster-archive--screaming-antelope-resources:6,Screaming Antelope Resources,Screaming Brain,尖叫脑,资源,Screaming Brain,Screaming Antelope,screamingBrain,Scribe 原生,,,,,3d4d8f5a-c834-5f36-97e0-cb1a92572f4c
+kingdom-death-monster-archive--screaming-antelope-resources:7,Screaming Antelope Resources,Spiral Horn,螺旋角,资源,Spiral Horn,Screaming Antelope,spiralHorn,Scribe 原生,,,,,c344c7cc-dd69-5312-8311-a4143f026a4c
+kingdom-death-monster-archive--screaming-antelope-resources:8,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+kingdom-death-monster-archive--screaming-antelope-resources:9,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+kingdom-death-monster-archive--screaming-antelope-resources:10,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+kingdom-death-monster-archive--screaming-antelope-resources:11,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+kingdom-death-monster-archive--screaming-antelope-resources:12,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+kingdom-death-monster-archive--screaming-antelope-resources:13,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+kingdom-death-monster-archive--screaming-antelope-resources:14,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+kingdom-death-monster-archive--screaming-antelope-resources:15,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+kingdom-death-monster-archive--white-lion-resources:0,White Lion Resources,Sinew,筋腱,资源,Sinew,White Lion,sinew,Scribe 原生,,,,,abb0c050-3bea-5d42-b1fe-40091eba96d9
+kingdom-death-monster-archive--white-lion-resources:1,White Lion Resources,Sinew,筋腱,资源,Sinew,White Lion,sinew,Scribe 原生,,,,,abb0c050-3bea-5d42-b1fe-40091eba96d9
+kingdom-death-monster-archive--white-lion-resources:2,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+kingdom-death-monster-archive--white-lion-resources:3,White Lion Resources,Lion Tail,狮尾,资源,Lion Tail,White Lion,lionTail,Scribe 原生,,,,,e50a677c-0454-5c1f-b6f5-a78cff1021d7
+kingdom-death-monster-archive--white-lion-resources:4,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+kingdom-death-monster-archive--white-lion-resources:5,White Lion Resources,Lion Claw,狮爪,资源,Lion Claw,White Lion,lionClaw,Scribe 原生,,,,,4a6371b8-c8ef-5fdf-b760-4a8064d68c67
+kingdom-death-monster-archive--white-lion-resources:6,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+kingdom-death-monster-archive--white-lion-resources:7,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+kingdom-death-monster-archive--white-lion-resources:8,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+kingdom-death-monster-archive--white-lion-resources:9,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+kingdom-death-monster-archive--white-lion-resources:10,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+kingdom-death-monster-archive--white-lion-resources:11,White Lion Resources,Golden Whiskers,金色胡须,资源,Golden Whiskers,White Lion,goldenWhiskers,Scribe 原生,,,,,63de4456-878d-56d3-9570-57fd00658522
+kingdom-death-monster-archive--white-lion-resources:12,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+kingdom-death-monster-archive--white-lion-resources:13,White Lion Resources,Curious Hand,奇异之手,资源,Curious Hand,White Lion,curiousHand,Scribe 原生,,,,,168bedb5-80bb-508e-bdb1-40f863e6156d
+kingdom-death-monster-archive--white-lion-resources:14,White Lion Resources,Lion Testes,狮睾丸,资源,Lion Testes,White Lion,lionTestes,Scribe 原生,,,,,240eb246-68dc-5815-a4d4-2bbff84994bc
+kingdom-death-monster-archive--white-lion-resources:15,White Lion Resources,Eye of Cat,猫眼,资源,Eye of Cat,White Lion,eyeOfCat,Scribe 原生,,,,,a2d65748-200a-5af9-8efd-a5f4f2bc940c
+kingdom-death-monster-archive--white-lion-resources:16,White Lion Resources,Lion Claw,狮爪,资源,Lion Claw,White Lion,lionClaw,Scribe 原生,,,,,4a6371b8-c8ef-5fdf-b760-4a8064d68c67
+kingdom-death-monster-archive--white-lion-resources:17,White Lion Resources,Shimmering Mane,微光鬃毛,资源,Shimmering Mane,White Lion,shimmeringMane,Scribe 原生,,,,,9a897b84-460c-53b6-8e2d-0438e251e151
+kingdom-death-monster-archive--white-lion-resources:18,White Lion Resources,Lion Claw,狮爪,资源,Lion Claw,White Lion,lionClaw,Scribe 原生,,,,,4a6371b8-c8ef-5fdf-b760-4a8064d68c67
+kingdom-death-monster-archive--core-basic-resources:0,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:1,Core Basic Resources,Skull,头骨,资源,Skull,Basic,skull,Scribe 原生,,,,,86dc1a3e-39ca-5c11-a91b-f478041bd94d
+kingdom-death-monster-archive--core-basic-resources:2,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:3,Core Basic Resources,Monster Organ,怪物器官,资源,Monster Organ,Basic,monsterOrgan,Scribe 原生,,,,,dbe4f463-cf9b-5998-8f1e-e626c1dbef89
+kingdom-death-monster-archive--core-basic-resources:4,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:5,Core Basic Resources,Love Juice,爱之汁,资源,Love Juice,Basic,loveJuice,Scribe 原生,,,,,72e38fdf-e637-55b7-a16f-564ebaa608ed
+kingdom-death-monster-archive--core-basic-resources:6,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:7,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:8,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:9,Core Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+kingdom-death-monster-archive--core-basic-resources:10,Core Basic Resources,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+kingdom-death-monster-archive--core-basic-resources:11,Core Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+kingdom-death-monster-archive--core-basic-resources:12,Core Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+kingdom-death-monster-archive--core-basic-resources:13,Core Basic Resources,Monster Organ,怪物器官,资源,Monster Organ,Basic,monsterOrgan,Scribe 原生,,,,,dbe4f463-cf9b-5998-8f1e-e626c1dbef89
+kingdom-death-monster-archive--core-basic-resources:14,Core Basic Resources,Perfect Hide,完美皮,资源,Perfect Hide,Basic,perfectHide,Scribe 原生,,,,,0dc72800-1b5a-53a8-a856-579c2d0253d8
+kingdom-death-monster-archive--core-basic-resources:15,Core Basic Resources,Perfect Organ,完美器官,资源,Perfect Organ,Basic,perfectOrgan,Scribe 原生,,,,,b8810666-a7e5-5ea7-8931-3bf51f6ea40c
+kingdom-death-monster-archive--core-basic-resources:16,Core Basic Resources,Love Juice,爱之汁,资源,Love Juice,Basic,loveJuice,Scribe 原生,,,,,72e38fdf-e637-55b7-a16f-564ebaa608ed
+kingdom-death-monster-archive--core-basic-resources:17,Core Basic Resources,Monster Organ,怪物器官,资源,Monster Organ,Basic,monsterOrgan,Scribe 原生,,,,,dbe4f463-cf9b-5998-8f1e-e626c1dbef89
+kingdom-death-monster-archive--core-basic-resources:18,Core Basic Resources,???,未知之物,资源,???,Basic,???,Scribe 原生,,,,,65a51595-4498-50f4-9968-1dda7ce05a1f
+kingdom-death-monster-archive--core-basic-resources:19,Core Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+kingdom-death-monster-archive--core-basic-resources:20,Core Basic Resources,???,未知之物,资源,???,Basic,???,Scribe 原生,,,,,65a51595-4498-50f4-9968-1dda7ce05a1f
+kingdom-death-monster-archive--core-basic-resources:21,Core Basic Resources,Perfect Bone,完美骨,资源,Perfect Bone,Basic,perfectBone,Scribe 原生,,,,,79c081e5-01bc-5c05-bfe8-3a91028a7166
+kingdom-death-monster-archive--core-basic-resources:22,Core Basic Resources,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+kingdom-death-monster-archive--core-basic-resources:23,Core Basic Resources,Lump of Atnas,甥啖老人肉块,资源,Lump of Atnas,Basic,8bf0989d-3c2a-5d89-aad2-baebb6edbbee,KDM Hunt Loot 补充包,,,,,8bf0989d-3c2a-5d89-aad2-baebb6edbbee
+kingdom-death-monster-archive--core-basic-resources:24,Core Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+kingdom-death-monster-archive--core-vermin:12,Core Vermin,Crab Spider,蟹蛛,资源,Crab Spider,Vermin,crabSpider,Scribe 原生,,,,,4d2b4032-a421-5ee9-85d2-b75396ce1e5b
+kingdom-death-monster-archive--core-vermin:13,Core Vermin,Crab Spider,蟹蛛,资源,Crab Spider,Vermin,crabSpider,Scribe 原生,,,,,4d2b4032-a421-5ee9-85d2-b75396ce1e5b
+kingdom-death-monster-archive--core-vermin:14,Core Vermin,Crab Spider,蟹蛛,资源,Crab Spider,Vermin,crabSpider,Scribe 原生,,,,,4d2b4032-a421-5ee9-85d2-b75396ce1e5b
+kingdom-death-monster-archive--core-vermin:16,Core Vermin,Cyclops Fly,独眼蝇,资源,Cyclops Fly,Vermin,cyclopsFly,Scribe 原生,,,,,c79d6bdb-f101-55e1-b908-38aba639089b
+kingdom-death-monster-archive--core-vermin:17,Core Vermin,Lonely Ant,孤独蚁,资源,Lonely Ant,Vermin,lonelyAnt,Scribe 原生,,,,,fdf0ce24-37d6-57ec-8c93-ec778186a2e0
+kingdom-death-monster-archive--core-vermin:18,Core Vermin,Sword Beetle,剑甲虫,资源,Sword Beetle,Vermin,swordBeetle,Scribe 原生,,,,,64ff4f06-5b70-5e2d-8977-b07764e1804a
+kingdom-death-monster-archive--core-vermin:19,Core Vermin,Nightmare Tick,梦魇蜱虫,资源,Nightmare Tick,Vermin,nightmareTick,Scribe 原生,,,,,2e24840a-0e77-5354-b770-f868b4c83dce
+kingdom-death-monster-archive--core-vermin:20,Core Vermin,Hissing Cockroach,嘶鸣蟑螂,资源,Hissing Cockroach,Vermin,hissingCockroach,Scribe 原生,,,,,ff2e0355-37ce-5b43-8093-d7ecc9c6777a
+basic-resources-archive--basic-resources:0,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:1,Basic Resources,Skull,头骨,资源,Skull,Basic,skull,Scribe 原生,,,,,86dc1a3e-39ca-5c11-a91b-f478041bd94d
+basic-resources-archive--basic-resources:2,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:3,Basic Resources,Monster Organ,怪物器官,资源,Monster Organ,Basic,monsterOrgan,Scribe 原生,,,,,dbe4f463-cf9b-5998-8f1e-e626c1dbef89
+basic-resources-archive--basic-resources:4,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:5,Basic Resources,Love Juice,爱之汁,资源,Love Juice,Basic,loveJuice,Scribe 原生,,,,,72e38fdf-e637-55b7-a16f-564ebaa608ed
+basic-resources-archive--basic-resources:6,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:7,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:8,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:9,Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+basic-resources-archive--basic-resources:10,Basic Resources,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+basic-resources-archive--basic-resources:11,Basic Resources,Monster Hide,怪物皮,资源,Monster Hide,Basic,monsterHide,Scribe 原生,,,,,fb5f4e22-705f-5d23-8e79-65e439b90232
+basic-resources-archive--basic-resources:12,Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+basic-resources-archive--basic-resources:13,Basic Resources,Monster Organ,怪物器官,资源,Monster Organ,Basic,monsterOrgan,Scribe 原生,,,,,dbe4f463-cf9b-5998-8f1e-e626c1dbef89
+basic-resources-archive--basic-resources:14,Basic Resources,Perfect Hide,完美皮,资源,Perfect Hide,Basic,perfectHide,Scribe 原生,,,,,0dc72800-1b5a-53a8-a856-579c2d0253d8
+basic-resources-archive--basic-resources:15,Basic Resources,Perfect Organ,完美器官,资源,Perfect Organ,Basic,perfectOrgan,Scribe 原生,,,,,b8810666-a7e5-5ea7-8931-3bf51f6ea40c
+basic-resources-archive--basic-resources:16,Basic Resources,Love Juice,爱之汁,资源,Love Juice,Basic,loveJuice,Scribe 原生,,,,,72e38fdf-e637-55b7-a16f-564ebaa608ed
+basic-resources-archive--basic-resources:17,Basic Resources,Monster Organ,怪物器官,资源,Monster Organ,Basic,monsterOrgan,Scribe 原生,,,,,dbe4f463-cf9b-5998-8f1e-e626c1dbef89
+basic-resources-archive--basic-resources:18,Basic Resources,???,未知之物,资源,???,Basic,???,Scribe 原生,,,,,65a51595-4498-50f4-9968-1dda7ce05a1f
+basic-resources-archive--basic-resources:19,Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+basic-resources-archive--basic-resources:20,Basic Resources,???,未知之物,资源,???,Basic,???,Scribe 原生,,,,,65a51595-4498-50f4-9968-1dda7ce05a1f
+basic-resources-archive--basic-resources:21,Basic Resources,Perfect Bone,完美骨,资源,Perfect Bone,Basic,perfectBone,Scribe 原生,,,,,79c081e5-01bc-5c05-bfe8-3a91028a7166
+basic-resources-archive--basic-resources:22,Basic Resources,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+basic-resources-archive--basic-resources:23,Basic Resources,Lump of Atnas,甥啖老人肉块,资源,Lump of Atnas,Basic,8bf0989d-3c2a-5d89-aad2-baebb6edbbee,KDM Hunt Loot 补充包,,,,,8bf0989d-3c2a-5d89-aad2-baebb6edbbee
+basic-resources-archive--basic-resources:24,Basic Resources,Monster Bone,怪物骨,资源,Monster Bone,Basic,monsterBone,Scribe 原生,,,,,cbcd1733-331b-53c5-a425-a6cf2d1043f5
+white-lion-archive--white-lion-strange-resources:0,White Lion Strange Resources,Bleeding Corpse Lily,泣血尸百合,资源,Bleeding Corpse Lily,Strange,16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c,KDM Hunt Loot 补充包,,,,,16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c
+white-lion-archive--white-lion-strange-resources:1,White Lion Strange Resources,Elder Cat Teeth,古老猫牙,资源,Elder Cat Teeth,Strange,elderCatTeeth,Scribe 原生,,,,,8c61bbcc-5b6e-576f-9f85-bcb45b315363
+white-lion-archive--white-lion-resources:0,White Lion Resources,Sinew,筋腱,资源,Sinew,White Lion,sinew,Scribe 原生,,,,,abb0c050-3bea-5d42-b1fe-40091eba96d9
+white-lion-archive--white-lion-resources:1,White Lion Resources,Sinew,筋腱,资源,Sinew,White Lion,sinew,Scribe 原生,,,,,abb0c050-3bea-5d42-b1fe-40091eba96d9
+white-lion-archive--white-lion-resources:2,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+white-lion-archive--white-lion-resources:3,White Lion Resources,Lion Tail,狮尾,资源,Lion Tail,White Lion,lionTail,Scribe 原生,,,,,e50a677c-0454-5c1f-b6f5-a78cff1021d7
+white-lion-archive--white-lion-resources:4,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+white-lion-archive--white-lion-resources:5,White Lion Resources,Lion Claw,狮爪,资源,Lion Claw,White Lion,lionClaw,Scribe 原生,,,,,4a6371b8-c8ef-5fdf-b760-4a8064d68c67
+white-lion-archive--white-lion-resources:6,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+white-lion-archive--white-lion-resources:7,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+white-lion-archive--white-lion-resources:8,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+white-lion-archive--white-lion-resources:9,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+white-lion-archive--white-lion-resources:10,White Lion Resources,Great Cat Bones,巨猫骨,资源,Great Cat Bones,White Lion,greatCatBones,Scribe 原生,,,,,98f5bb6f-903c-5ac4-ab64-c4e608cba07b
+white-lion-archive--white-lion-resources:11,White Lion Resources,Golden Whiskers,金色胡须,资源,Golden Whiskers,White Lion,goldenWhiskers,Scribe 原生,,,,,63de4456-878d-56d3-9570-57fd00658522
+white-lion-archive--white-lion-resources:12,White Lion Resources,White Fur,白色毛皮,资源,White Fur,White Lion,whiteFur,Scribe 原生,,,,,fc1d470e-bdeb-5608-9dc5-9fa229c2c232
+white-lion-archive--white-lion-resources:13,White Lion Resources,Curious Hand,奇异之手,资源,Curious Hand,White Lion,curiousHand,Scribe 原生,,,,,168bedb5-80bb-508e-bdb1-40f863e6156d
+white-lion-archive--white-lion-resources:14,White Lion Resources,Lion Testes,狮睾丸,资源,Lion Testes,White Lion,lionTestes,Scribe 原生,,,,,240eb246-68dc-5815-a4d4-2bbff84994bc
+white-lion-archive--white-lion-resources:15,White Lion Resources,Eye of Cat,猫眼,资源,Eye of Cat,White Lion,eyeOfCat,Scribe 原生,,,,,a2d65748-200a-5af9-8efd-a5f4f2bc940c
+white-lion-archive--white-lion-resources:16,White Lion Resources,Lion Claw,狮爪,资源,Lion Claw,White Lion,lionClaw,Scribe 原生,,,,,4a6371b8-c8ef-5fdf-b760-4a8064d68c67
+white-lion-archive--white-lion-resources:17,White Lion Resources,Shimmering Mane,微光鬃毛,资源,Shimmering Mane,White Lion,shimmeringMane,Scribe 原生,,,,,9a897b84-460c-53b6-8e2d-0438e251e151
+white-lion-archive--white-lion-resources:18,White Lion Resources,Lion Claw,狮爪,资源,Lion Claw,White Lion,lionClaw,Scribe 原生,,,,,4a6371b8-c8ef-5fdf-b760-4a8064d68c67
+screaming-antelope-archive--screaming-antelope-resources:0,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+screaming-antelope-archive--screaming-antelope-resources:1,Screaming Antelope Resources,Large Flat Tooth,大型扁齿,资源,Large Flat Tooth,Screaming Antelope,largeFlatTooth,Scribe 原生,,,,,a351fd92-ad54-5cab-bc3b-f1e06db190d6
+screaming-antelope-archive--screaming-antelope-resources:2,Screaming Antelope Resources,Large Flat Tooth,大型扁齿,资源,Large Flat Tooth,Screaming Antelope,largeFlatTooth,Scribe 原生,,,,,a351fd92-ad54-5cab-bc3b-f1e06db190d6
+screaming-antelope-archive--screaming-antelope-resources:3,Screaming Antelope Resources,Beast Steak,野兽肉排,资源,Beast Steak,Screaming Antelope,beastSteak,Scribe 原生,,,,,07f8ef3e-0a23-5587-b97b-e6ad2dafcdff
+screaming-antelope-archive--screaming-antelope-resources:4,Screaming Antelope Resources,Beast Steak,野兽肉排,资源,Beast Steak,Screaming Antelope,beastSteak,Scribe 原生,,,,,07f8ef3e-0a23-5587-b97b-e6ad2dafcdff
+screaming-antelope-archive--screaming-antelope-resources:5,Screaming Antelope Resources,Bladder,膀胱,资源,Bladder,Screaming Antelope,bladder,Scribe 原生,,,,,626463f0-e534-5de8-9812-f52647b69404
+screaming-antelope-archive--screaming-antelope-resources:6,Screaming Antelope Resources,Muscly Gums,肌肉牙龈,资源,Muscly Gums,Screaming Antelope,musclyGums,Scribe 原生,,,,,249c7603-089e-5230-a794-a1eb9ff379d5
+screaming-antelope-archive--screaming-antelope-resources:7,Screaming Antelope Resources,Screaming Brain,尖叫脑,资源,Screaming Brain,Screaming Antelope,screamingBrain,Scribe 原生,,,,,3d4d8f5a-c834-5f36-97e0-cb1a92572f4c
+screaming-antelope-archive--screaming-antelope-resources:8,Screaming Antelope Resources,Spiral Horn,螺旋角,资源,Spiral Horn,Screaming Antelope,spiralHorn,Scribe 原生,,,,,c344c7cc-dd69-5312-8311-a4143f026a4c
+screaming-antelope-archive--screaming-antelope-resources:9,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+screaming-antelope-archive--screaming-antelope-resources:10,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+screaming-antelope-archive--screaming-antelope-resources:11,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+screaming-antelope-archive--screaming-antelope-resources:12,Screaming Antelope Resources,Pelt,毛皮,资源,Pelt,Screaming Antelope,pelt,Scribe 原生,,,,,0a67a418-c263-512b-a2c6-548bca271c06
+screaming-antelope-archive--screaming-antelope-resources:13,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+screaming-antelope-archive--screaming-antelope-resources:14,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+screaming-antelope-archive--screaming-antelope-resources:15,Screaming Antelope Resources,Shank Bone,胫骨,资源,Shank Bone,Screaming Antelope,shankBone,Scribe 原生,,,,,f3bbdb3f-fbc9-57a3-b926-697b4c686b52
+screaming-antelope-archive--screaming-antelope-strange-resources:0,Screaming Antelope Strange Resources,Legendary Horns,传奇之角,资源,Legendary Horns,Strange,legendaryHorns,Scribe 原生,,,,,f5dc7c42-f0be-59ca-88c9-41226c0e4895
+screaming-antelope-archive--screaming-antelope-strange-resources:1,Screaming Antelope Strange Resources,Second Heart,第二颗心脏,资源,Second Heart,Strange,secondHeart,Scribe 原生,,,,,0a0613f6-7236-5386-9681-db790b273a15
+phoenix-archive--phoenix-rare-gear:0,Phoenix Rare Gear,Beast Hunter Helm,猎兽者头盔,装备,Beast Hunter Helm,Seed Pattern,beastHunterHelm,Scribe 原生,,gamblersChest,,seedPattern,84ce122c-1a09-55bf-9a4a-354247aa86ab
+phoenix-archive--phoenix-rare-gear:1,Phoenix Rare Gear,Vivid Bian Pao,鲜艳鞭炮,装备,Vivid Bian Pao,Rare Gear,7dd41441-6174-5b08-9bd6-fe0cabcc8a2e,KDM Hunt Loot 补充包,,,,,7dd41441-6174-5b08-9bd6-fe0cabcc8a2e
+phoenix-archive--phoenix-strange-resources:0,Phoenix Strange Resources,Phoenix Crest,凤凰冠,资源,Phoenix Crest,Strange,phoenixCrest,Scribe 原生,,,,,dc56dda8-fd0f-5e1c-87ba-ef995d780fc6
+phoenix-archive--phoenix-strange-resources:1,Phoenix Strange Resources,Undying Heart,不死之心,资源,Undying Heart,Strange,5fd181e8-57f6-523e-a207-653f81a47c60,KDM Hunt Loot 补充包,,,,,5fd181e8-57f6-523e-a207-653f81a47c60
+phoenix-archive--phoenix-resources:0,Phoenix Resources,Muculent Droppings,黏液粪便,资源,Muculent Droppings,Phoenix,muculentDroppings,Scribe 原生,,,,,bba67936-00b5-52e8-bebd-877f5e2c7cc3
+phoenix-archive--phoenix-resources:1,Phoenix Resources,Muculent Droppings,黏液粪便,资源,Muculent Droppings,Phoenix,muculentDroppings,Scribe 原生,,,,,bba67936-00b5-52e8-bebd-877f5e2c7cc3
+phoenix-archive--phoenix-resources:2,Phoenix Resources,Muculent Droppings,黏液粪便,资源,Muculent Droppings,Phoenix,muculentDroppings,Scribe 原生,,,,,bba67936-00b5-52e8-bebd-877f5e2c7cc3
+phoenix-archive--phoenix-resources:3,Phoenix Resources,Hollow Wing Bones,中空翼骨,资源,Hollow Wing Bones,Phoenix,hollowWingBones,Scribe 原生,,,,,6e848827-8249-589c-9941-5acd945baa06
+phoenix-archive--phoenix-resources:4,Phoenix Resources,Hollow Wing Bones,中空翼骨,资源,Hollow Wing Bones,Phoenix,hollowWingBones,Scribe 原生,,,,,6e848827-8249-589c-9941-5acd945baa06
+phoenix-archive--phoenix-resources:5,Phoenix Resources,Pustules,脓疱,资源,Pustules,Phoenix,pustules,Scribe 原生,,,,,d766de47-d015-5e4d-87cf-b45fd1078280
+phoenix-archive--phoenix-resources:6,Phoenix Resources,Bird Beak,鸟喙,资源,Bird Beak,Phoenix,birdBeak,Scribe 原生,,,,,98f90046-6e2c-5f9b-850f-a056c939d365
+phoenix-archive--phoenix-resources:7,Phoenix Resources,Black Skull,黑色头骨,资源,Black Skull,Phoenix,blackSkull,Scribe 原生,,,,,b69d7860-a525-571f-a0d3-44886845c253
+phoenix-archive--phoenix-resources:8,Phoenix Resources,Hollow Wing Bones,中空翼骨,资源,Hollow Wing Bones,Phoenix,hollowWingBones,Scribe 原生,,,,,6e848827-8249-589c-9941-5acd945baa06
+phoenix-archive--phoenix-resources:9,Phoenix Resources,Phoenix Eye,凤凰眼,资源,Phoenix Eye,Phoenix,phoenixEye,Scribe 原生,,,,,e15dcbf1-2f65-5757-a6ad-e6c87ebbd9a7
+phoenix-archive--phoenix-resources:10,Phoenix Resources,Phoenix Whisker,凤凰须,资源,Phoenix Whisker,Phoenix,phoenixWhisker,Scribe 原生,,,,,b312efd2-102d-5dbe-844d-96d588e00697
+phoenix-archive--phoenix-resources:11,Phoenix Resources,Pustules,脓疱,资源,Pustules,Phoenix,pustules,Scribe 原生,,,,,d766de47-d015-5e4d-87cf-b45fd1078280
+phoenix-archive--phoenix-resources:12,Phoenix Resources,Rainbow Droppings,彩虹粪便,资源,Rainbow Droppings,Phoenix,rainbowDroppings,Scribe 原生,,,,,067f9ae8-89b1-5dfd-9f4a-efe18e6d1ef3
+phoenix-archive--phoenix-resources:13,Phoenix Resources,Shimmering Halo,微光光环,资源,Shimmering Halo,Phoenix,shimmeringHalo,Scribe 原生,,,,,d04935b4-9bfa-5c1a-8e32-2065155758cb
+phoenix-archive--phoenix-resources:14,Phoenix Resources,Small Hand Parasites,小手寄生虫,资源,Small Hand Parasites,Phoenix,smallHandParasites,Scribe 原生,,,,,a1557382-3ef7-5dca-a35e-14bd24cadbbd
+phoenix-archive--phoenix-resources:15,Phoenix Resources,Wishbone,叉骨,资源,Wishbone,Phoenix,wishbone,Scribe 原生,,,,,3d45cfd1-5dc8-569d-bd10-792ddcb7176d
+phoenix-archive--phoenix-resources:16,Phoenix Resources,Small Feathers,小羽毛,资源,Small Feathers,Phoenix,smallFeathers,Scribe 原生,,,,,4964562d-59f9-5dd7-93a9-385bccc9626b
+phoenix-archive--phoenix-resources:17,Phoenix Resources,Small Feathers,小羽毛,资源,Small Feathers,Phoenix,smallFeathers,Scribe 原生,,,,,4964562d-59f9-5dd7-93a9-385bccc9626b
+phoenix-archive--phoenix-resources:18,Phoenix Resources,Small Feathers,小羽毛,资源,Small Feathers,Phoenix,smallFeathers,Scribe 原生,,,,,4964562d-59f9-5dd7-93a9-385bccc9626b
+phoenix-archive--phoenix-resources:19,Phoenix Resources,Tail Feathers,尾羽,资源,Tail Feathers,Phoenix,tailFeathers,Scribe 原生,,,,,34cf19c7-f963-5eb8-8bd9-f8b05169c654
+phoenix-archive--phoenix-resources:20,Phoenix Resources,Tail Feathers,尾羽,资源,Tail Feathers,Phoenix,tailFeathers,Scribe 原生,,,,,34cf19c7-f963-5eb8-8bd9-f8b05169c654
+phoenix-archive--phoenix-resources:21,Phoenix Resources,Phoenix Finger,凤凰手指,资源,Phoenix Finger,Phoenix,phoenixFinger,Scribe 原生,,,,,5df49d1f-097d-596e-84cc-d100b3394791
+phoenix-archive--phoenix-resources:22,Phoenix Resources,Tail Feathers,尾羽,资源,Tail Feathers,Phoenix,tailFeathers,Scribe 原生,,,,,34cf19c7-f963-5eb8-8bd9-f8b05169c654
+phoenix-archive--phoenix-resources:23,Phoenix Resources,Phoenix Finger,凤凰手指,资源,Phoenix Finger,Phoenix,phoenixFinger,Scribe 原生,,,,,5df49d1f-097d-596e-84cc-d100b3394791
+white-gigalion-archive--white-gigalion-strange-resources:0,White Gigalion Strange Resources,Hooked Claw,钩爪,资源,Hooked Claw,Strange,hookedClaw,Scribe 原生,,gigalion,,,156d2e19-5de9-52d3-98fd-4f7a647c3dab
+white-gigalion-archive--white-gigalion-strange-resources:1,White Gigalion Strange Resources,Hooked Claw,钩爪,资源,Hooked Claw,Strange,hookedClaw,Scribe 原生,,gigalion,,,156d2e19-5de9-52d3-98fd-4f7a647c3dab
+sunstalker-archive--sunstalker-resources:0,Sunstalker Resources,Shadow Tentacles,暗影触手,资源,Shadow Tentacles,Sunstalker,shadowTentacles,Scribe 原生,,sunstalker,,,00ec93a1-3547-5d67-a400-f3c26b6b5ba8
+sunstalker-archive--sunstalker-resources:1,Sunstalker Resources,Shadow Tentacles,暗影触手,资源,Shadow Tentacles,Sunstalker,shadowTentacles,Scribe 原生,,sunstalker,,,00ec93a1-3547-5d67-a400-f3c26b6b5ba8
+sunstalker-archive--sunstalker-resources:2,Sunstalker Resources,Shark Tongue,鲨鱼舌,资源,Shark Tongue,Sunstalker,sharkTongue,Scribe 原生,,sunstalker,,,a1756e72-c4f1-59d6-8592-2b19ab3bb04f
+sunstalker-archive--sunstalker-resources:3,Sunstalker Resources,Stink Lung,恶臭肺,资源,Stink Lung,Sunstalker,stinkLung,Scribe 原生,,sunstalker,,,f63315a0-5912-5f86-94e6-b21ae466c4d3
+sunstalker-archive--sunstalker-resources:4,Sunstalker Resources,Sunshark Blubber,日鲨脂肪,资源,Sunshark Blubber,Sunstalker,sunsharkBlubber,Scribe 原生,,sunstalker,,,4d2708ff-0604-5608-910d-3a98b80a5c7c
+sunstalker-archive--sunstalker-resources:5,Sunstalker Resources,Huge Sunteeth,巨型日牙,资源,Huge Sunteeth,Sunstalker,hugeSunteeth,Scribe 原生,,sunstalker,,,c5a3730a-0e2f-59ad-8cc6-7e9401314f71
+sunstalker-archive--sunstalker-resources:6,Sunstalker Resources,Inner Shadow Skin,内层暗影皮,资源,Inner Shadow Skin,Sunstalker,innerShadowScale,Scribe 原生,,sunstalker,,,8004e2b1-a342-5d77-87df-fb522a25512b
+sunstalker-archive--sunstalker-resources:7,Sunstalker Resources,Prismatic Gills,棱彩鳃,资源,Prismatic Gills,Sunstalker,prismaticGills,Scribe 原生,,sunstalker,,,fd3e225e-913e-5f31-af00-5d2f5996750f
+sunstalker-archive--sunstalker-resources:8,Sunstalker Resources,Shadow Ink Gland,暗影墨腺,资源,Shadow Ink Gland,Sunstalker,shadowInkGland,Scribe 原生,,sunstalker,,,cf2eaaa2-4237-573f-8a70-6e766bcba929
+sunstalker-archive--sunstalker-resources:9,Sunstalker Resources,Black Lens,黑色透镜,资源,Black Lens,Sunstalker,blackLens,Scribe 原生,,sunstalker,,,5b85f32c-0205-5403-a46c-5a92f9669259
+sunstalker-archive--sunstalker-resources:10,Sunstalker Resources,Brain Root,脑根,资源,Brain Root,Sunstalker,brainRoot,Scribe 原生,,sunstalker,,,363380b8-e4a9-5647-a939-1ad3d0b49101
+sunstalker-archive--sunstalker-resources:11,Sunstalker Resources,Fertility Tentacle,繁育触手,资源,Fertility Tentacle,Sunstalker,fertilityTentacle,Scribe 原生,,sunstalker,,,84100f9d-93db-5a54-adf2-5b71fb2d6481
+sunstalker-archive--sunstalker-resources:12,Sunstalker Resources,Sunshark Bone,日鲨骨,资源,Sunshark Bone,Sunstalker,sunsharkBone,Scribe 原生,,sunstalker,,,b2ab7c46-48be-5837-999c-cccceeccadfc
+sunstalker-archive--sunstalker-resources:13,Sunstalker Resources,Huge Sunteeth,巨型日牙,资源,Huge Sunteeth,Sunstalker,hugeSunteeth,Scribe 原生,,sunstalker,,,c5a3730a-0e2f-59ad-8cc6-7e9401314f71
+sunstalker-archive--sunstalker-resources:14,Sunstalker Resources,Huge Sunteeth,巨型日牙,资源,Huge Sunteeth,Sunstalker,hugeSunteeth,Scribe 原生,,sunstalker,,,c5a3730a-0e2f-59ad-8cc6-7e9401314f71
+sunstalker-archive--sunstalker-resources:15,Sunstalker Resources,Sunshark Fin,日鲨鳍,资源,Sunshark Fin,Sunstalker,sunsharkFin,Scribe 原生,,sunstalker,,,ca5e35ea-aab0-5e0a-9c9c-64c2b284b2c4
+sunstalker-archive--sunstalker-resources:16,Sunstalker Resources,Small Sunteeth,小型日牙,资源,Small Sunteeth,Sunstalker,smallSunteeth,Scribe 原生,,sunstalker,,,f183c58f-0445-5d13-afce-3ce793160a29
+sunstalker-archive--sunstalker-resources:17,Sunstalker Resources,Small Sunteeth,小型日牙,资源,Small Sunteeth,Sunstalker,smallSunteeth,Scribe 原生,,sunstalker,,,f183c58f-0445-5d13-afce-3ce793160a29
+sunstalker-archive--sunstalker-resources:18,Sunstalker Resources,Small Sunteeth,小型日牙,资源,Small Sunteeth,Sunstalker,smallSunteeth,Scribe 原生,,sunstalker,,,f183c58f-0445-5d13-afce-3ce793160a29
+sunstalker-archive--sunstalker-resources:19,Sunstalker Resources,Cycloid Scales,圆鳞,资源,Cycloid Scales,Sunstalker,cycloidScales,Scribe 原生,,sunstalker,,,9866ca5f-ec1d-58ed-a488-b67033dca2db
+sunstalker-archive--sunstalker-resources:20,Sunstalker Resources,Cycloid Scales,圆鳞,资源,Cycloid Scales,Sunstalker,cycloidScales,Scribe 原生,,sunstalker,,,9866ca5f-ec1d-58ed-a488-b67033dca2db
+sunstalker-archive--sunstalker-resources:21,Sunstalker Resources,Cycloid Scales,圆鳞,资源,Cycloid Scales,Sunstalker,cycloidScales,Scribe 原生,,sunstalker,,,9866ca5f-ec1d-58ed-a488-b67033dca2db
+sunstalker-archive--sunstalker-resources:22,Sunstalker Resources,Cycloid Scales,圆鳞,资源,Cycloid Scales,Sunstalker,cycloidScales,Scribe 原生,,sunstalker,,,9866ca5f-ec1d-58ed-a488-b67033dca2db
+sunstalker-archive--sunstalker-resources:23,Sunstalker Resources,Cycloid Scales,圆鳞,资源,Cycloid Scales,Sunstalker,cycloidScales,Scribe 原生,,sunstalker,,,9866ca5f-ec1d-58ed-a488-b67033dca2db
+sunstalker-archive--sunstalker-strange-resources:0,Sunstalker Strange Resources,Sunstones,太阳石,资源,Sunstones,Strange,sunstones,Scribe 原生,,sunstalker,,,4f58bf81-7101-5e10-aee7-0a732beb832d
+sunstalker-archive--sunstalker-strange-resources:1,Sunstalker Strange Resources,Bugfish,虫鱼,资源,Bugfish,Strange,bugfish,Scribe 原生,,sunstalker,,,157da90e-af6b-5640-b457-1712c0c0c9e6
+sunstalker-archive--sunstalker-strange-resources:2,Sunstalker Strange Resources,Hagfish,盲鳗,资源,Hagfish,Strange,hagfish,Scribe 原生,,sunstalker,,,c0927af3-03a4-5987-b9b5-f8828c196d29
+sunstalker-archive--sunstalker-strange-resources:3,Sunstalker Strange Resources,Jowls,颊肉,资源,Jowls,Strange,jowls,Scribe 原生,,sunstalker,,,5ad898c4-2d99-5e98-8d4b-c0399deee6a0
+sunstalker-archive--sunstalker-strange-resources:4,Sunstalker Strange Resources,"1,000 Year Old Sunspot",千年太阳黑子,资源,1000 Year Sunspot,Strange,1000YearSunspot,Scribe 原生,,sunstalker,,,bce8c5b7-9bd3-5616-aa8e-a039b8fbb7f0
+sunstalker-archive--sunstalker-strange-resources:5,Sunstalker Strange Resources,"3,000 Year Old Sunspot",三千年太阳黑子,资源,3000 Year Sunspot,Strange,3000YearSunspot,Scribe 原生,,sunstalker,,,3257feb4-009e-5c49-8d0c-3d43f6c24c9d
+sunstalker-archive--sunstalker-strange-resources:6,Sunstalker Strange Resources,Salt,盐,资源,Salt,Strange,salt,Scribe 原生,,sunstalker,,,6fa60b03-17c4-543f-8a65-43ab27a056bd
+sunstalker-archive--sunstalker-strange-resources:7,Sunstalker Strange Resources,Salt,盐,资源,Salt,Strange,salt,Scribe 原生,,sunstalker,,,6fa60b03-17c4-543f-8a65-43ab27a056bd
+sunstalker-archive--sunstalker-strange-resources:8,Sunstalker Strange Resources,Life String,生命之弦,资源,Life String,Strange,lifeString,Scribe 原生,,sunstalker,,,9d55cc27-cea0-58f0-965d-b6cb0609fb17
+sunstalker-archive--sunstalker-rare-gear:0,Sunstalker Rare Gear,God's String,神之弦,装备,God's String,Rare Gear,godsString,Scribe 原生,,sunstalker,,,562cd9d5-799f-5436-ad21-95dfa82fa4fa
+sunstalker-archive--sunstalker-rare-gear:1,Sunstalker Rare Gear,Eye Patch,眼罩,装备,Eye Patch,Rare Gear,eyePatch,Scribe 原生,,sunstalker,,,fc4d414b-6ef9-5e99-a91b-49d51b39163f
+dragon-king-archive--dragon-king-resources:0,Dragon King Resources,Veined Wing,脉络之翼,资源,Veined Wing,Dragon King,veinedWing,Scribe 原生,,dragon-king,,,5757923a-9506-5b00-8651-11c6634f6c6f
+dragon-king-archive--dragon-king-resources:1,Dragon King Resources,Veined Wing,脉络之翼,资源,Veined Wing,Dragon King,veinedWing,Scribe 原生,,dragon-king,,,5757923a-9506-5b00-8651-11c6634f6c6f
+dragon-king-archive--dragon-king-resources:2,Dragon King Resources,Veined Wing,脉络之翼,资源,Veined Wing,Dragon King,veinedWing,Scribe 原生,,dragon-king,,,5757923a-9506-5b00-8651-11c6634f6c6f
+dragon-king-archive--dragon-king-resources:3,Dragon King Resources,Hardened Ribs,硬化肋骨,资源,Hardened Ribs,Dragon King,hardenedRibs,Scribe 原生,,dragon-king,,,de8840af-c36b-565e-b8f4-d2b051bfc335
+dragon-king-archive--dragon-king-resources:4,Dragon King Resources,Dragon Iron,龙铁,资源,Dragon Iron,Dragon King,dragonIron,Scribe 原生,,dragon-king,,,f17c5d85-b10b-5391-a3fe-f7331eeb3ada
+dragon-king-archive--dragon-king-resources:5,Dragon King Resources,King's Tongue,王之舌,资源,King's Tongue,Dragon King,kingsTongue,Scribe 原生,,dragon-king,,,ada194a4-5f45-59ae-989e-a0cd5f82d4a7
+dragon-king-archive--dragon-king-resources:6,Dragon King Resources,Husk,躯壳,资源,Husk,Dragon King,husk,Scribe 原生,,dragon-king,,,8f455238-d14d-5b70-9033-f50611ccf823
+dragon-king-archive--dragon-king-resources:7,Dragon King Resources,Husk,躯壳,资源,Husk,Dragon King,husk,Scribe 原生,,dragon-king,,,8f455238-d14d-5b70-9033-f50611ccf823
+dragon-king-archive--dragon-king-resources:8,Dragon King Resources,Husk,躯壳,资源,Husk,Dragon King,husk,Scribe 原生,,dragon-king,,,8f455238-d14d-5b70-9033-f50611ccf823
+dragon-king-archive--dragon-king-resources:9,Dragon King Resources,King's Claws,王之爪,资源,King's Claws,Dragon King,kingsClaws,Scribe 原生,,dragon-king,,,8872fcf1-87cd-58df-868b-02f28076d2df
+dragon-king-archive--dragon-king-resources:10,Dragon King Resources,King's Claws,王之爪,资源,King's Claws,Dragon King,kingsClaws,Scribe 原生,,dragon-king,,,8872fcf1-87cd-58df-868b-02f28076d2df
+dragon-king-archive--dragon-king-resources:11,Dragon King Resources,King's Claws,王之爪,资源,King's Claws,Dragon King,kingsClaws,Scribe 原生,,dragon-king,,,8872fcf1-87cd-58df-868b-02f28076d2df
+dragon-king-archive--dragon-king-resources:12,Dragon King Resources,King's Claws,王之爪,资源,King's Claws,Dragon King,kingsClaws,Scribe 原生,,dragon-king,,,8872fcf1-87cd-58df-868b-02f28076d2df
+dragon-king-archive--dragon-king-resources:13,Dragon King Resources,Horn Fragment,角碎片,资源,Horn Fragment,Dragon King,hornFragment,Scribe 原生,,dragon-king,,,7d4bfecc-03cf-54ae-a782-dd8aaac36798
+dragon-king-archive--dragon-king-resources:14,Dragon King Resources,Horn Fragment,角碎片,资源,Horn Fragment,Dragon King,hornFragment,Scribe 原生,,dragon-king,,,7d4bfecc-03cf-54ae-a782-dd8aaac36798
+dragon-king-archive--dragon-king-resources:15,Dragon King Resources,Horn Fragment,角碎片,资源,Horn Fragment,Dragon King,hornFragment,Scribe 原生,,dragon-king,,,7d4bfecc-03cf-54ae-a782-dd8aaac36798
+dragon-king-archive--dragon-king-resources:16,Dragon King Resources,Horn Fragment,角碎片,资源,Horn Fragment,Dragon King,hornFragment,Scribe 原生,,dragon-king,,,7d4bfecc-03cf-54ae-a782-dd8aaac36798
+dragon-king-archive--dragon-king-resources:17,Dragon King Resources,Cabled Vein,缆状血管,资源,Cabled Vein,Dragon King,cabledVein,Scribe 原生,,dragon-king,,,5e1b24e0-454f-5a08-9d8c-be3629f73706
+dragon-king-archive--dragon-king-resources:18,Dragon King Resources,Cabled Vein,缆状血管,资源,Cabled Vein,Dragon King,cabledVein,Scribe 原生,,dragon-king,,,5e1b24e0-454f-5a08-9d8c-be3629f73706
+dragon-king-archive--dragon-king-resources:19,Dragon King Resources,Radioactive Dung,放射性粪便,资源,Radioactive Dung,Dragon King,radioactiveDung,Scribe 原生,,dragon-king,,,7c077333-68fb-51a8-80a7-739bc516db76
+dragon-king-archive--dragon-king-resources:20,Dragon King Resources,Radioactive Dung,放射性粪便,资源,Radioactive Dung,Dragon King,radioactiveDung,Scribe 原生,,dragon-king,,,7c077333-68fb-51a8-80a7-739bc516db76
+dragon-king-archive--dragon-king-rare-gear:0,Dragon King Rare Gear,Husk of Destiny,命运之壳,装备,Husk of Destiny,Rare Gear,huskOfDestiny,Scribe 原生,,dragon-king,,,6fbcf058-f2ec-519f-b6e1-fb67d64482b8
+dragon-king-archive--dragon-king-rare-gear:1,Dragon King Rare Gear,Hazmat Shield,防化盾,装备,Hazmat Shield,Rare Gear,hazmatShield,Scribe 原生,,dragon-king,,,1cfacf1e-cd26-5eca-9e5e-4b595ab3bb38
+dragon-king-archive--dragon-king-rare-gear:2,Dragon King Rare Gear,Dragon Vestments,龙之法衣,装备,Dragon Vestments,Rare Gear,dragonVestments,Scribe 原生,,dragon-king,,,b3f606ef-636d-5af2-831a-64a637f9c034
+dragon-king-archive--dragon-king-rare-gear:3,Dragon King Rare Gear,Celestial Spear,天界长矛,装备,Celestial Spear,Rare Gear,celestialSpear,Scribe 原生,,dragon-king,,,a3d6ba9c-4a76-5e8a-9c86-35d7a5336068
+dragon-king-archive--dragon-king-rare-gear:4,Dragon King Rare Gear,Regal Edge,王者之刃,装备,Regal Edge,Rare Gear,regalEdge,Scribe 原生,,dragon-king,,,2c3a363d-3b7a-570e-8ed2-6a8cfa6aba24
+dragon-king-archive--dragon-king-strange-resources:0,Dragon King Strange Resources,Radiant Heart,光辉之心,资源,Radiant Heart,Strange,radiantHeart,Scribe 原生,,dragon-king,,,32b2541b-e5ee-57e4-aa5d-38119114d1b7
+dragon-king-archive--dragon-king-strange-resources:1,Dragon King Strange Resources,Shining Liver,闪亮肝脏,资源,Shining Liver,Strange,shiningLiver,Scribe 原生,,dragon-king,,,52c3dfd7-4b42-5cc9-b056-baf10ee9d2ba
+dragon-king-archive--dragon-king-strange-resources:2,Dragon King Strange Resources,Pituitary Gland,脑垂体,资源,Pituitary Gland,Strange,pituitaryGland,Scribe 原生,,dragon-king,,,e14ff644-9a33-57ca-88ef-c2b8737fafa2
+flower-knight-archive--flower-knight-rare-gear:0,Flower Knight Rare Gear,Flower Knight Helm,花骑士头盔,装备,Flower Knight Helm,Rare Gear,flowerKnightHelm,Scribe 原生,,flower-knight,,,b6b85cab-86e6-5c8c-814a-2f83aed8d984
+flower-knight-archive--flower-knight-rare-gear:1,Flower Knight Rare Gear,Flower Knight Badge,花骑士徽章,装备,Flower Knight Badge,Rare Gear,flowerKnightBadge,Scribe 原生,,flower-knight,,,3e934671-96dc-53fc-ac17-f44f73646c19
+flower-knight-archive--flower-knight-rare-gear:2,Flower Knight Rare Gear,Vespertine Arrow,暮色箭,装备,Vespertine Arrow,Sense Memory,vespertineArrow,Scribe 原生,,flower-knight,,,0bc28263-097a-5dd0-bf3b-b492b8e83203
+flower-knight-archive--flower-knight-rare-gear:3,Flower Knight Rare Gear,Vespertine Cello,暮色大提琴,装备,Vespertine Cello,Sense Memory,vespertineCello,Scribe 原生,,flower-knight,,,e20c1fbc-ea3d-591b-8926-98183f834702
+flower-knight-archive--flower-knight-rare-gear:4,Flower Knight Rare Gear,Vespertine Foil,暮色花剑,装备,Vespertine Foil,Sense Memory,vespertineFoil,Scribe 原生,,flower-knight,,,f5bd1875-77a0-570e-87b1-ad4dc398dad8
+flower-knight-archive--flower-knight-rare-gear:5,Flower Knight Rare Gear,Satchel,挎包,装备,Satchel,Sense Memory,satchel,Scribe 原生,,flower-knight,,,08b420b1-f6d7-50a3-9ffb-0ca56f610c5b
+flower-knight-archive--flower-knight-rare-gear:6,Flower Knight Rare Gear,Sleeping Virus Flower,沉睡病毒花,装备,Sleeping Virus Flower,Rare Gear,sleepingVirusFlower,Scribe 原生,,flower-knight,,,88fedd87-331e-5d27-8e8a-c1799c602480
+flower-knight-archive--flower-knight-rare-gear:7,Flower Knight Rare Gear,Replica Flower Sword,仿制花剑,装备,Replica Flower Sword,Rare Gear,replicaFlowerSword,Scribe 原生,,flower-knight,,,58ee5980-aef6-5220-8cd8-2b5502542024
+flower-knight-archive--flower-knight-rare-gear:8,Flower Knight Rare Gear,Vespertine Bow,暮色弓,装备,Vespertine Bow,Sense Memory,vespertineBow,Scribe 原生,,flower-knight,,,bf80a1eb-51bb-5735-93af-35bf9142062e
+flower-knight-archive--flower-knight-rare-gear:9,Flower Knight Rare Gear,Flower Costume,鲜花装束,装备,Flower Costume,Rare Gear,ae3080f5-5cfb-552e-9ec9-18301e130962,KDM Hunt Loot 补充包,,,,,ae3080f5-5cfb-552e-9ec9-18301e130962
+flower-knight-archive--flower-knight-resources:0,Flower Knight Resources,Sighting Bloom,瞭望花,资源,Sighing Bloom,Flower Knight,sighingBloom,Scribe 原生,,flower-knight,,,d95f8d48-d697-588e-8032-348fd5d8896f
+flower-knight-archive--flower-knight-resources:1,Flower Knight Resources,Sighting Bloom,瞭望花,资源,Sighing Bloom,Flower Knight,sighingBloom,Scribe 原生,,flower-knight,,,d95f8d48-d697-588e-8032-348fd5d8896f
+flower-knight-archive--flower-knight-resources:2,Flower Knight Resources,Sighting Bloom,瞭望花,资源,Sighing Bloom,Flower Knight,sighingBloom,Scribe 原生,,flower-knight,,,d95f8d48-d697-588e-8032-348fd5d8896f
+flower-knight-archive--flower-knight-resources:3,Flower Knight Resources,Lantern Bud,提灯花蕾,资源,Lantern Bud,Flower Knight,lanternBud,Scribe 原生,,flower-knight,,,358f9d20-8930-506a-b741-61baa783476f
+flower-knight-archive--flower-knight-resources:4,Flower Knight Resources,Warbling Bloom,啼啭之花,资源,Warbling Bloom,Flower Knight,warblingBloom,Scribe 原生,,flower-knight,,,529e2170-63cf-5d8b-8132-03b42c3292b4
+flower-knight-archive--flower-knight-resources:5,Flower Knight Resources,Warbling Bloom,啼啭之花,资源,Warbling Bloom,Flower Knight,warblingBloom,Scribe 原生,,flower-knight,,,529e2170-63cf-5d8b-8132-03b42c3292b4
+flower-knight-archive--flower-knight-resources:6,Flower Knight Resources,Ossesous Bloom,骨质花,资源,Osseous Bloom,Flower Knight,osseousBloom,Scribe 原生,,flower-knight,,,377f457d-be97-575f-89f2-051373d41ebf
+flower-knight-archive--flower-knight-resources:7,Flower Knight Resources,Ossesous Bloom,骨质花,资源,Osseous Bloom,Flower Knight,osseousBloom,Scribe 原生,,flower-knight,,,377f457d-be97-575f-89f2-051373d41ebf
+flower-knight-archive--flower-knight-resources:8,Flower Knight Resources,Ossesous Bloom,骨质花,资源,Osseous Bloom,Flower Knight,osseousBloom,Scribe 原生,,flower-knight,,,377f457d-be97-575f-89f2-051373d41ebf
+flower-knight-archive--flower-knight-resources:9,Flower Knight Resources,Ossesous Bloom,骨质花,资源,Osseous Bloom,Flower Knight,osseousBloom,Scribe 原生,,flower-knight,,,377f457d-be97-575f-89f2-051373d41ebf
+flower-knight-archive--flower-knight-resources:10,Flower Knight Resources,Ossesous Bloom,骨质花,资源,Osseous Bloom,Flower Knight,osseousBloom,Scribe 原生,,flower-knight,,,377f457d-be97-575f-89f2-051373d41ebf
+flower-knight-archive--flower-knight-resources:11,Flower Knight Resources,Lantern Bloom,提灯花,资源,Lantern Bloom,Flower Knight,lanternBloom,Scribe 原生,,flower-knight,,,acb9bc75-eece-5cb8-b78f-b8e99517c2be
+flower-knight-archive--flower-knight-resources:12,Flower Knight Resources,Lantern Bloom,提灯花,资源,Lantern Bloom,Flower Knight,lanternBloom,Scribe 原生,,flower-knight,,,acb9bc75-eece-5cb8-b78f-b8e99517c2be
+flower-knight-archive--flower-knight-resources:13,Flower Knight Resources,Lantern Bloom,提灯花,资源,Lantern Bloom,Flower Knight,lanternBloom,Scribe 原生,,flower-knight,,,acb9bc75-eece-5cb8-b78f-b8e99517c2be
+manhunter-archive--manhunter-rare-gear:0,Manhunter Rare Gear,Tool Belt,工具腰带,装备,Tool Belt,Rare Gear,toolBelt,Scribe 原生,,manhunter,,,7e696b70-d292-5018-a7da-7e47134d3dc3
+manhunter-archive--manhunter-rare-gear:1,Manhunter Rare Gear,Deathpact,死亡契约,装备,Deathpact,Rare Gear,deathpact,Scribe 原生,,manhunter,,,9e798304-82c6-551a-a04d-fb8cf9f8df42
+manhunter-archive--manhunter-rare-gear:2,Manhunter Rare Gear,Hunter's Heart,猎人之心,装备,Hunter's Heart,Rare Gear,huntersHeart,Scribe 原生,,manhunter,,,3dedd8e0-303f-5206-90ab-65cb3b1ad3c3
+manhunter-archive--manhunter-rare-gear:3,Manhunter Rare Gear,Manhunter's Hat,猎人者之帽,装备,Manhunter's Hat,Rare Gear,manhuntersHat,Scribe 原生,,manhunter,,,c3925a64-1892-597b-80af-71597696d4ce
+manhunter-archive--manhunter-rare-gear:4,Manhunter Rare Gear,Revebrating Lantern,回响提灯,装备,Reverberating Lantern,Rare Gear,reverberatingLantern,Scribe 原生,,manhunter,,,31592f1c-3d3f-5999-89bf-176679042e77
+manhunter-archive--manhunter-strange-resources:0,Manhunter Strange Resources,Red Vial,红色小瓶,资源,Red Vial,Strange,redVial,Scribe 原生,,manhunter,,,308ab8df-e150-53c5-b642-d4fdc55e5ba2
+manhunter-archive--manhunter-strange-resources:1,Manhunter Strange Resources,Red Vial,红色小瓶,资源,Red Vial,Strange,redVial,Scribe 原生,,manhunter,,,308ab8df-e150-53c5-b642-d4fdc55e5ba2
+manhunter-archive--manhunter-strange-resources:2,Manhunter Strange Resources,Red Vial,红色小瓶,资源,Red Vial,Strange,redVial,Scribe 原生,,manhunter,,,308ab8df-e150-53c5-b642-d4fdc55e5ba2
+manhunter-archive--manhunter-strange-resources:3,Manhunter Strange Resources,Red Vial,红色小瓶,资源,Red Vial,Strange,redVial,Scribe 原生,,manhunter,,,308ab8df-e150-53c5-b642-d4fdc55e5ba2
+manhunter-archive--manhunter-strange-resources:4,Manhunter Strange Resources,Crimson Vial,猩红小瓶,资源,Crimson Vial,Strange,crimsonVial,Scribe 原生,,manhunter,,,158e216f-f1de-5654-8ce0-c2729266b179
+dung-beetle-knight-archive--dung-beetle-knight-strange-resources:0,Dung Beetle Knight Strange Resources,Scell,斯凯尔,资源,Scell,Strange,scell,Scribe 原生,,dung-beetle-knight,,,3f404fbf-c012-5a93-85a6-bacd18b13070
+dung-beetle-knight-archive--dung-beetle-knight-strange-resources:1,Dung Beetle Knight Strange Resources,Preserved Caustic Dung,保存的腐蚀粪便,资源,Preserved Caustic Dung,Strange,preservedCausticDung,Scribe 原生,,dung-beetle-knight,,,45aec3d6-3bcb-53de-83e3-96d8c9f1256b
+dung-beetle-knight-archive--dung-beetle-knight-strange-resources:2,Dung Beetle Knight Strange Resources,Preserved Caustic Dung,保存的腐蚀粪便,资源,Preserved Caustic Dung,Strange,preservedCausticDung,Scribe 原生,,dung-beetle-knight,,,45aec3d6-3bcb-53de-83e3-96d8c9f1256b
+dung-beetle-knight-archive--dung-beetle-knight-strange-resources:3,Dung Beetle Knight Strange Resources,Preserved Caustic Dung,保存的腐蚀粪便,资源,Preserved Caustic Dung,Strange,preservedCausticDung,Scribe 原生,,dung-beetle-knight,,,45aec3d6-3bcb-53de-83e3-96d8c9f1256b
+dung-beetle-knight-archive--dung-beetle-knight-strange-resources:4,Dung Beetle Knight Strange Resources,Preserved Caustic Dung,保存的腐蚀粪便,资源,Preserved Caustic Dung,Strange,preservedCausticDung,Scribe 原生,,dung-beetle-knight,,,45aec3d6-3bcb-53de-83e3-96d8c9f1256b
+dung-beetle-knight-archive--dung-beetle-knight-resources:0,Dung Beetle Knight Resources,Century Fingernails,百年指甲,资源,Century Fingernails,Dung Beetle Knight,centuryFingernails,Scribe 原生,,dung-beetle-knight,,,23adf098-a59d-5f51-900b-972aec6f1126
+dung-beetle-knight-archive--dung-beetle-knight-resources:1,Dung Beetle Knight Resources,Century Fingernails,百年指甲,资源,Century Fingernails,Dung Beetle Knight,centuryFingernails,Scribe 原生,,dung-beetle-knight,,,23adf098-a59d-5f51-900b-972aec6f1126
+dung-beetle-knight-archive--dung-beetle-knight-resources:2,Dung Beetle Knight Resources,Scarab Shell,圣甲虫壳,资源,Scarab Shell,Dung Beetle Knight,scarabShell,Scribe 原生,,dung-beetle-knight,,,70c1c517-1e72-5d9c-8765-0063aa743e13
+dung-beetle-knight-archive--dung-beetle-knight-resources:3,Dung Beetle Knight Resources,Scarab Shell,圣甲虫壳,资源,Scarab Shell,Dung Beetle Knight,scarabShell,Scribe 原生,,dung-beetle-knight,,,70c1c517-1e72-5d9c-8765-0063aa743e13
+dung-beetle-knight-archive--dung-beetle-knight-resources:4,Dung Beetle Knight Resources,Compound Eye,复眼,资源,Compound Eye,Dung Beetle Knight,compoundEye,Scribe 原生,,dung-beetle-knight,,,c52ac59b-ad99-51da-880a-111956a5020d
+dung-beetle-knight-archive--dung-beetle-knight-resources:5,Dung Beetle Knight Resources,Elytra,鞘翅,资源,Elytra,Dung Beetle Knight,elytra,Scribe 原生,,dung-beetle-knight,,,ebbcf717-97a5-56de-9549-453f026c429b
+dung-beetle-knight-archive--dung-beetle-knight-resources:6,Dung Beetle Knight Resources,Scarab Shell,圣甲虫壳,资源,Scarab Shell,Dung Beetle Knight,scarabShell,Scribe 原生,,dung-beetle-knight,,,70c1c517-1e72-5d9c-8765-0063aa743e13
+dung-beetle-knight-archive--dung-beetle-knight-resources:7,Dung Beetle Knight Resources,Scarab Wing,圣甲虫翅,资源,Scarab Wing,Dung Beetle Knight,scarabWing,Scribe 原生,,dung-beetle-knight,,,0ee89b1f-9115-50f3-9bd0-0e4cf53f076c
+dung-beetle-knight-archive--dung-beetle-knight-resources:8,Dung Beetle Knight Resources,Beetle Horn,甲虫角,资源,Beetle Horn,Dung Beetle Knight,beetleHorn,Scribe 原生,,dung-beetle-knight,,,e935bac0-4388-52ce-9433-b2ba89a37887
+dung-beetle-knight-archive--dung-beetle-knight-resources:9,Dung Beetle Knight Resources,Century Shell,百年甲壳,资源,Century Shell,Dung Beetle Knight,centuryShell,Scribe 原生,,dung-beetle-knight,,,3afaefd7-8275-5495-8360-a7ae49609466
+dung-beetle-knight-archive--dung-beetle-knight-resources:10,Dung Beetle Knight Resources,Underplate Fungus,甲下真菌,资源,Underplate Fungus,Dung Beetle Knight,underplateFungus,Scribe 原生,,dung-beetle-knight,,,8cb8caaf-1445-5764-84db-a8f714ba6418
+dung-beetle-knight-archive--dung-beetle-knight-rare-gear:0,Dung Beetle Knight Rare Gear,Hidden Crimson Jewel,隐秘猩红宝石,装备,Hidden Crimson Jewel,Rare Gear,hiddenCrimsonJewel,Scribe 原生,,dung-beetle-knight,,,6dbbb93c-8f37-5e00-8e03-a6c7fb7d6ef1
+dung-beetle-knight-archive--dung-beetle-knight-rare-gear:1,Dung Beetle Knight Rare Gear,Trash Crown,垃圾王冠,装备,Trash Crown,Rare Gear,trashCrown,Scribe 原生,,dung-beetle-knight,,,6278e4c9-76e1-588e-a46a-833cf6494c7b
+dung-beetle-knight-archive--dung-beetle-knight-rare-gear:2,Dung Beetle Knight Rare Gear,Regenerating Blade,再生之刃,装备,Regenerating Blade,Rare Gear,regeneratingBlade,Scribe 原生,,dung-beetle-knight,,,cbcdc1c4-9250-56d7-84e0-87493293200f
+dung-beetle-knight-archive--dung-beetle-knight-rare-gear:3,Dung Beetle Knight Rare Gear,Calcified Juggernaut Blade,钙化巨兽之刃,装备,Calcified Juggernaut Blade,Rare Gear,calcifiedJuggernautBlade,Scribe 原生,,dung-beetle-knight,,,e4dad726-e558-59c1-a47f-2516501e8158
+slenderman-archive--slenderman-rare-gear:0,Slenderman Rare Gear,Raptor-Worm Collar,猛禽蠕虫颈圈,装备,Raptor-Worm Collar,Rare Gear,raptorWormCollar,Scribe 原生,,slenderman,,,5f548ef9-cd02-5cfd-b136-a197876ab29b
+slenderman-archive--slenderman-rare-gear:1,Slenderman Rare Gear,Gloom-Coated Arrow,幽暗涂层箭,装备,Gloom-Coated Arrow,Rare Gear,gloomCoatedArrow,Scribe 原生,,slenderman,,,b0e0d6f5-1263-5cfc-9677-32483572d91a
+slenderman-archive--slenderman-rare-gear:2,Slenderman Rare Gear,Gloom Bracelets,幽暗手镯,装备,Gloom Bracelets,Rare Gear,gloomBracelets,Scribe 原生,,slenderman,,,526060c9-392d-5e28-b36e-771e4fb830c2
+slenderman-archive--slenderman-rare-gear:3,Slenderman Rare Gear,Gloom Cream,幽暗软膏,装备,Gloom Cream,Rare Gear,gloomCream,Scribe 原生,,slenderman,,,aa5cb08d-ea3c-5e2c-8cf4-54b06944f223
+slenderman-archive--slenderman-rare-gear:4,Slenderman Rare Gear,Gloom Hammer,幽暗战锤,装备,Gloom Hammer,Rare Gear,gloomHammer,Scribe 原生,,slenderman,,,0024d52f-6b06-5139-bafe-cb55d70f84e8
+slenderman-archive--slenderman-rare-gear:5,Slenderman Rare Gear,Gloom Katana,幽暗太刀,装备,Gloom Katana,Rare Gear,gloomKatana,Scribe 原生,,slenderman,,,32797c0e-e74c-50ca-a2f7-8911389b1056
+slenderman-archive--slenderman-rare-gear:6,Slenderman Rare Gear,Gloom Mehndi,幽暗指甲花纹身,装备,Gloom Mehndi,Rare Gear,gloomMehndi,Scribe 原生,,slenderman,,,1ab6abbb-d962-5452-9141-96e887f0b8ab
+slenderman-archive--slenderman-rare-gear:7,Slenderman Rare Gear,Gloom Sheath,幽暗刀鞘,装备,Gloom Sheath,Rare Gear,gloomSheath,Scribe 原生,,slenderman,,,b84f4767-4975-5451-a9d6-7310f81e3b21
+slenderman-archive--slenderman-rare-gear:8,Slenderman Rare Gear,Dark Water Vial,黑水小瓶,装备,Dark Water Vial,Rare Gear,darkWaterVial,Scribe 原生,,slenderman,,,25644aa6-ac73-5f2a-bc3e-1120e2299c1a
+slenderman-archive--slenderman-rare-gear:9,Slenderman Rare Gear,Slender Ovule,细长胚珠,装备,Slender Ovule,Rare Gear,slenderOvule,Scribe 原生,,slenderman,,,d04dd932-4771-52bf-81b9-34dfdf8cf7f4
+slenderman-archive--slenderman-strange-resources:0,Slenderman Strange Resources,Crystal Sword Mold,水晶剑模,资源,Crystal Sword Mold,Strange,crystalSwordMold,Scribe 原生,,slenderman,,,067af8f4-695f-5c81-83f9-c2b092dfe207
+slenderman-archive--slenderman-strange-resources:1,Slenderman Strange Resources,Dark Water,黑水,资源,Dark Water,Strange,darkWater,Scribe 原生,,slenderman,,,edccae9e-b85a-5339-9dfa-9915dfc8c268
+slenderman-archive--slenderman-strange-resources:2,Slenderman Strange Resources,Dark Water,黑水,资源,Dark Water,Strange,darkWater,Scribe 原生,,slenderman,,,edccae9e-b85a-5339-9dfa-9915dfc8c268
+slenderman-archive--slenderman-strange-resources:3,Slenderman Strange Resources,Dark Water,黑水,资源,Dark Water,Strange,darkWater,Scribe 原生,,slenderman,,,edccae9e-b85a-5339-9dfa-9915dfc8c268
+slenderman-archive--slenderman-strange-resources:4,Slenderman Strange Resources,Dark Water,黑水,资源,Dark Water,Strange,darkWater,Scribe 原生,,slenderman,,,edccae9e-b85a-5339-9dfa-9915dfc8c268
+slenderman-archive--slenderman-strange-resources:5,Slenderman Strange Resources,Dark Water,黑水,资源,Dark Water,Strange,darkWater,Scribe 原生,,slenderman,,,edccae9e-b85a-5339-9dfa-9915dfc8c268
+spidicules-archive--spidicules-resources:0,Spidicules Resources,Small Appendages,小型附肢,资源,Small Appendages,Spidicules,smallAppendages,Scribe 原生,,spidicules,,,02f31338-f286-59f9-813f-023567624c04
+spidicules-archive--spidicules-resources:1,Spidicules Resources,Small Appendages,小型附肢,资源,Small Appendages,Spidicules,smallAppendages,Scribe 原生,,spidicules,,,02f31338-f286-59f9-813f-023567624c04
+spidicules-archive--spidicules-resources:2,Spidicules Resources,Venom Sac,毒囊,资源,Venom Sack,Spidicules,venomSack,Scribe 原生,,spidicules,,,2632a645-f904-5835-b71d-b2070ac3d4d5
+spidicules-archive--spidicules-resources:3,Spidicules Resources,Serrated Fangs,锯齿獠牙,资源,Serrated Fangs,Spidicules,serratedFangs,Scribe 原生,,spidicules,,,85dd84b9-746a-5204-9c62-3dbaf6ed897b
+spidicules-archive--spidicules-resources:4,Spidicules Resources,Spinnerets,吐丝器,资源,Spinnerets,Spidicules,spinnerets,Scribe 原生,,spidicules,,,9ecf97b1-bcc5-50e7-90f4-c8bbf62629ad
+spidicules-archive--spidicules-resources:5,Spidicules Resources,Stomach,胃,资源,Stomach,Spidicules,stomach,Scribe 原生,,spidicules,,,5a2cd014-3c89-5a1b-b975-9826d6941220
+spidicules-archive--spidicules-resources:6,Spidicules Resources,Thick Web Silk,粗蛛丝,资源,Thick Web Silk,Spidicules,thickWebSilk,Scribe 原生,,spidicules,,,8233c27e-2834-577b-8097-4528f8e2d74b
+spidicules-archive--spidicules-resources:7,Spidicules Resources,Unlaid Eggs,未产之卵,资源,Unlaid Eggs,Spidicules,unlaidEggs,Scribe 原生,,spidicules,,,540dc838-8634-531b-9f01-e4edb62f34e6
+spidicules-archive--spidicules-resources:8,Spidicules Resources,Arachnid Heart,蛛形之心,资源,Arachnid Heart,Spidicules,arachnidHeart,Scribe 原生,,spidicules,,,260e5d49-cc76-5dfd-92ad-05db07926190
+spidicules-archive--spidicules-resources:9,Spidicules Resources,Chitin,甲壳质,资源,Chitin,Spidicules,chitin,Scribe 原生,,spidicules,,,2d36c0e6-179d-5001-a1ed-c04ea1ed4bfe
+spidicules-archive--spidicules-resources:10,Spidicules Resources,Exoskeleton,外骨骼,资源,Exoskeleton,Spidicules,exoskeleton,Scribe 原生,,spidicules,,,494d675b-8686-5d3b-9e58-72fa4275a462
+spidicules-archive--spidicules-resources:11,Spidicules Resources,Eyeballs,眼球,资源,Eyeballs,Spidicules,eyeballs,Scribe 原生,,spidicules,,,b82d440a-6bf3-54d7-86d8-311ec448ff0f
+spidicules-archive--spidicules-resources:12,Spidicules Resources,Large Appendage,大型附肢,资源,Large Appendage,Spidicules,largeAppendage,Scribe 原生,,spidicules,,,444fc0b0-af0b-5f96-9057-81df5292333d
+spidicules-archive--spidicules-resources:13,Spidicules Resources,Large Appendage,大型附肢,资源,Large Appendage,Spidicules,largeAppendage,Scribe 原生,,spidicules,,,444fc0b0-af0b-5f96-9057-81df5292333d
+spidicules-archive--spidicules-rare-gear:0,Spidicules Rare Gear,The Weaver,编织者,装备,The Weaver,Rare Gear,theWeaver,Scribe 原生,,spidicules,,,f800d2ec-6341-58ea-a14a-7f2c4afcff20
+spidicules-archive--spidicules-rare-gear:1,Spidicules Rare Gear,Grinning Visage,咧嘴笑脸,装备,Grinning Visage,Rare Gear,grinningVisage,Scribe 原生,,spidicules,,,910945ce-66df-54fc-b7ac-60255a885f7d
+spidicules-archive--spidicules-strange-resources:0,Spidicules Strange Resources,Web Silk,蛛丝,资源,Web Silk,Strange,webSilk,Scribe 原生,,spidicules,,,f6a94450-a9d3-58c5-a019-a6df8ae5dad9
+spidicules-archive--spidicules-strange-resources:1,Spidicules Strange Resources,Web Silk,蛛丝,资源,Web Silk,Strange,webSilk,Scribe 原生,,spidicules,,,f6a94450-a9d3-58c5-a019-a6df8ae5dad9
+spidicules-archive--spidicules-strange-resources:2,Spidicules Strange Resources,Web Silk,蛛丝,资源,Web Silk,Strange,webSilk,Scribe 原生,,spidicules,,,f6a94450-a9d3-58c5-a019-a6df8ae5dad9
+spidicules-archive--spidicules-strange-resources:3,Spidicules Strange Resources,Web Silk,蛛丝,资源,Web Silk,Strange,webSilk,Scribe 原生,,spidicules,,,f6a94450-a9d3-58c5-a019-a6df8ae5dad9
+spidicules-archive--spidicules-strange-resources:4,Spidicules Strange Resources,Web Silk,蛛丝,资源,Web Silk,Strange,webSilk,Scribe 原生,,spidicules,,,f6a94450-a9d3-58c5-a019-a6df8ae5dad9
+spidicules-archive--spidicules-strange-resources:5,Spidicules Strange Resources,Web Silk,蛛丝,资源,Web Silk,Strange,webSilk,Scribe 原生,,spidicules,,,f6a94450-a9d3-58c5-a019-a6df8ae5dad9
+spidicules-archive--spidicules-strange-resources:6,Spidicules Strange Resources,Silken Nervous System,丝状神经系统,资源,Silken Nervous System,Strange,silkenNervousSystem,Scribe 原生,,spidicules,,,6f91cd14-ccf6-52dc-9a61-8c7d25c56efb
+lonely-tree-archive--lonely-tree-strange-resources:0,Lonely Tree Strange Resources,Blistering Plasma Fruit,起疱血浆果,资源,Blistering Plasma Fruit,Strange,blisteringPlasmaFruit,Scribe 原生,,lonely-tree,,,692a1087-aaf7-5b0b-8c24-25bfef56fc1d
+lonely-tree-archive--lonely-tree-strange-resources:1,Lonely Tree Strange Resources,Lonely Fruit,孤独之果,资源,Lonely Fruit,Strange,lonelyFruit,Scribe 原生,,lonely-tree,,,533f02af-4451-59f4-9aba-71e159427b34
+lonely-tree-archive--lonely-tree-strange-resources:2,Lonely Tree Strange Resources,Jagged Marrow Fruit,锯齿骨髓果,资源,Jagged Marrow Fruit,Strange,jaggedMarrowFruit,Scribe 原生,,lonely-tree,,,ae210737-81bf-58ec-9eb2-b0d2e08ba929
+lonely-tree-archive--lonely-tree-strange-resources:3,Lonely Tree Strange Resources,Porous Flesh Fruit,多孔血肉果,资源,Porous Flesh Fruit,Strange,porousFleshFruit,Scribe 原生,,lonely-tree,,,572552bf-22be-5bb7-b2eb-8110c091072f
+lonely-tree-archive--lonely-tree-strange-resources:4,Lonely Tree Strange Resources,Drifting Dream Fruit,漂流梦果,资源,Drifting Dream Fruit,Strange,driftingDreamFruit,Scribe 原生,,lonely-tree,,,6a67b3a0-a5e7-57c7-9c46-da154b1d6deb
+lion-god-archive--lion-god-rare-gear:0,Lion God Rare Gear,Ancient Lion's Claws,远古狮爪,装备,Ancient Lion Claws,Rare Gear,ancientLionClaws,Scribe 原生,,lion-god,,,7cb516b0-d245-5a0b-a74f-2cfaba1f4846
+lion-god-archive--lion-god-rare-gear:1,Lion God Rare Gear,Bone Witch Mehndi,骨巫指甲花纹身,装备,Bone Witch Mehndi,Rare Gear,boneWitchMehndi,Scribe 原生,,lion-god,,,2b484c78-7251-5f72-b325-b1744d3b935c
+lion-god-archive--lion-god-rare-gear:2,Lion God Rare Gear,Golden Plate,金色甲片,装备,Golden Plate,Rare Gear,goldenPlate,Scribe 原生,,lion-god,,,65fc54d6-1b4b-566c-a0df-d6e9390f3a90
+lion-god-archive--lion-god-rare-gear:3,Lion God Rare Gear,Death Mehndi,死亡指甲花纹身,装备,Death Mehndi,Rare Gear,deathMehndi,Scribe 原生,,lion-god,,,a23d682a-6692-5050-868f-1ca5865f0850
+lion-god-archive--lion-god-rare-gear:4,Lion God Rare Gear,Butcher's Blood,屠夫之血,装备,Butcher's Blood,Rare Gear,butchersBlood,Scribe 原生,,lion-god,,,4854a00e-2a43-53c5-9ba5-e8256681911e
+lion-god-archive--lion-god-rare-gear:5,Lion God Rare Gear,Glyph of Solitude,孤独符文,装备,Glyph of Solitude,Rare Gear,glyphOfSolitude,Scribe 原生,,lion-god,,,9c76abc9-bf1c-557f-a159-ce057a3c0dce
+lion-god-archive--lion-god-rare-gear:6,Lion God Rare Gear,Lantern Mehndi,提灯指甲花纹身,装备,Lantern Mehndi,Rare Gear,lanternMehndi,Scribe 原生,,lion-god,,,9ffb05ff-a782-5591-bf36-748b213b7373
+lion-god-archive--lion-god-rare-gear:7,Lion God Rare Gear,Lion God Statue,狮之神雕像,装备,Lion God Statue,Rare Gear,lionGodStatue,Scribe 原生,,lion-god,,,2fd747d7-29fd-5d51-a64c-220ad1ad2f20
+lion-god-archive--lion-god-rare-gear:8,Lion God Rare Gear,Necromancer's Eye,死灵法师之眼,装备,Necromancer's Eye,Rare Gear,necromancersEye,Scribe 原生,,lion-god,,,2333f2b9-05fa-5dcb-8481-ac18943af169
+lion-god-archive--lion-god-strange-resources:0,Lion God Strange Resources,Old Blue Box,旧蓝盒,资源,Old Blue Box,Strange,oldBlueBox,Scribe 原生,,lion-god,,,71c6cd96-b231-5eb0-9009-3419ce8904bd
+lion-god-archive--lion-god-strange-resources:1,Lion God Strange Resources,Silver Urn,银瓮,资源,Silver Urn,Strange,silverUrn,Scribe 原生,,lion-god,,,7c9c7ae5-befa-571f-a612-8e3b018f046a
+lion-god-archive--lion-god-strange-resources:2,Lion God Strange Resources,Canopic Jar,脏器罐,资源,Canopic Jar,Strange,canopicJar,Scribe 原生,,lion-god,,,9c6c92ba-9d0e-5e1e-ab01-f32d8e192573
+lion-god-archive--lion-god-strange-resources:3,Lion God Strange Resources,Sarcophagus,石棺,资源,Sarcophagus,Strange,sarcophagus,Scribe 原生,,lion-god,,,2ffb9951-041b-5d2d-9e16-1eb5a97798b2
+lion-god-archive--lion-god-strange-resources:4,Lion God Strange Resources,Triptych,三联画,资源,Triptych,Strange,tryptch,Scribe 原生,,lion-god,,,cb344520-970c-58a2-ad66-023ff61326b3
+lion-knight-archive--lion-knight-rare-gear:0,Lion Knight Rare Gear,Lion Knight Badge,狮骑士徽章,装备,Lion Knight Badge,Rare Gear,lionKnightBadge,Scribe 原生,,lion-knight,,,05f0b14e-ab9d-52dc-afe3-99bb267fc9ce
+lion-knight-archive--lion-knight-rare-gear:1,Lion Knight Rare Gear,Hideous Disguise,骇人伪装,装备,Hideous Disguise,Rare Gear,hideousDisguise,Scribe 原生,,lion-knight,,,1b7c7988-6b0a-5b0e-8221-9747d5cf2f4e
+lion-knight-archive--lion-knight-rare-gear:2,Lion Knight Rare Gear,Lion Knight's Right Claw,狮骑士右爪,装备,Lion Knight's Right Claw,Rare Gear,lionKnightsRightClaw,Scribe 原生,,lion-knight,,,67fba0e6-bbf2-5beb-90b2-a050d3a79fdf
+lion-knight-archive--lion-knight-rare-gear:3,Lion Knight Rare Gear,Lion Knight's Left Claw,狮骑士左爪,装备,Lion Knight's Left Claw,Rare Gear,lionKnightsLeftClaw,Scribe 原生,,lion-knight,,,76b8dea8-5930-5302-b6f3-00d909f091fd
+atnas-archive--atnas-rare-gear:0,Atnas Rare Gear,Ornate Rapier,华丽刺剑,装备,Ornate Rapier,Seed Pattern,ornateRapier,Scribe 原生,,gamblersChest,,seedPattern,dc5c6960-85c8-5d91-8016-2b7d6c7c92f8
+atnas-archive--atnas-rare-gear:1,Atnas Rare Gear,Chaos Elf Hat,混沌精灵帽,装备,Chaos Elf Hat,Rare Gear,chaosElfHat,Scribe 原生,,atnas,,,dc228638-7c88-5c6b-a2b2-56c72a186586
+atnas-archive--atnas-rare-gear:2,Atnas Rare Gear,Ornate Bone Blade,华丽骨刃,装备,Ornate Bone Blade,Rare Gear,ornateBoneBlade,Scribe 原生,,atnas,,,fa083b6f-0575-5acc-af32-26d1c11beb1c
+arc-survivor-archive--arc-rare-gear:0,Arc Rare Gear,Visionary's Sword,先知之剑,装备,Visionary's Sword,Rare Gear,visionarysSword,Scribe 原生,,gamblersChest,,arc,e25b5d71-e147-5493-8b5f-1ff36a0cfb01
+arc-survivor-archive--arc-rare-gear:1,Arc Rare Gear,Visionary's Shield,先知之盾,装备,Visionary's Shield,Rare Gear,visionarysShield,Scribe 原生,,gamblersChest,,arc,0efee1e1-e1c4-519a-a885-6a8edeec0983
+arc-survivor-archive--arc-rare-gear:2,Arc Rare Gear,Visionary's Circlet,先知头环,装备,Visionary's Circlet,Rare Gear,visionarysCirclet,Scribe 原生,,gamblersChest,,arc,21f93534-1725-5337-8926-b3e263b96feb
+king-archive--king-resources:0,King Resources,Stone Infant,石婴,资源,Stone Infant,King,stoneInfant,Scribe 原生,,king,,,8f98d635-02af-53d6-b1ce-61fe3f8034da
+king-archive--king-resources:1,King Resources,Antique Bangle,古老手镯,资源,Antique Bangle,King,antiqueBangle,Scribe 原生,,king,,,a9b04689-868f-5442-a658-ebd1ac7af8c9
+king-archive--king-resources:2,King Resources,Antique Bangle,古老手镯,资源,Antique Bangle,King,antiqueBangle,Scribe 原生,,king,,,a9b04689-868f-5442-a658-ebd1ac7af8c9
+king-archive--king-resources:3,King Resources,Heavy Chain,沉重锁链,资源,Heavy Chain,King,heavyChain,Scribe 原生,,king,,,509628dd-63b0-5f7a-b964-bccc77685181
+king-archive--king-resources:4,King Resources,Hollow Crown,空心王冠,资源,Hollow Crown,King,hollowCrown,Scribe 原生,,king,,,f42d54ac-185c-5927-abb8-820635c5fa65
+king-archive--king-resources:5,King Resources,King's Cloth,王之布,资源,King's Cloth,King,kingsCloth,Scribe 原生,,king,,,a6800dc2-4cf4-5f16-8277-ea472c7188fb
+king-archive--king-resources:6,King Resources,King's Cloth,王之布,资源,King's Cloth,King,kingsCloth,Scribe 原生,,king,,,a6800dc2-4cf4-5f16-8277-ea472c7188fb
+king-archive--king-resources:7,King Resources,King's Cloth,王之布,资源,King's Cloth,King,kingsCloth,Scribe 原生,,king,,,a6800dc2-4cf4-5f16-8277-ea472c7188fb
+king-archive--king-resources:10,King Resources,King's Collar,王之颈圈,资源,King's Collar,King,kingsCollar,Scribe 原生,,king,,,765df7a1-c6f4-58a0-9345-6cc63ec7fa6b
+king-archive--king-resources:11,King Resources,Majestic Arm,威严之臂,资源,Majestic Arm,King,majesticArm,Scribe 原生,,king,,,353113dd-25b7-51f1-8058-969fc081fbd5
+king-archive--king-resources:12,King Resources,Pylorix,派洛里克斯,资源,Pylorix,King,pylorix,Scribe 原生,,king,,,791471d0-46b8-5780-9650-bea73baa0ede
+king-archive--king-resources:13,King Resources,Majestic Arm,威严之臂,资源,Majestic Arm,King,majesticArm,Scribe 原生,,king,,,353113dd-25b7-51f1-8058-969fc081fbd5
+king-archive--king-resources:14,King Resources,Pallium,披肩,资源,Pallium,King,pallium,Scribe 原生,,king,,,270e51ca-df59-5ea4-b425-e75be91ed641
+king-archive--king-resources:15,King Resources,Pylorix,派洛里克斯,资源,Pylorix,King,pylorix,Scribe 原生,,king,,,791471d0-46b8-5780-9650-bea73baa0ede
+king-archive--king-resources:16,King Resources,Pylorix,派洛里克斯,资源,Pylorix,King,pylorix,Scribe 原生,,king,,,791471d0-46b8-5780-9650-bea73baa0ede
+king-archive--king-resources:17,King Resources,Spiral Pauldron,螺旋肩甲,资源,Spiral Pauldron,King,spiralPauldron,Scribe 原生,,king,,,031bcf00-171a-5c8d-975c-b4c5be293cdf
+king-archive--king-resources:18,King Resources,Spiral Pauldron,螺旋肩甲,资源,Spiral Pauldron,King,spiralPauldron,Scribe 原生,,king,,,031bcf00-171a-5c8d-975c-b4c5be293cdf
+king-archive--king-resources:19,King Resources,Void Fabric,虚空织物,资源,Void Fabric,King,voidFabric,Scribe 原生,,king,,,0e207ae6-73f5-5dfd-b8a0-52a9f8c72d51
+king-archive--king-resources:20,King Resources,Ancient Blade,远古之刃,资源,Ancient Blade,King,ancientBlade,Scribe 原生,,king,,,133d2b02-d6b7-5a49-b6e9-c371b739ef27
+king-archive--king-strange-resources:0,King Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+king-archive--king-strange-resources:1,King Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+king-archive--king-strange-resources:2,King Strange Resources,Dark Tower's Ledger,黑暗之塔账簿,资源,Dark Tower's Ledger,Strange,darkTowersLedger,Scribe 原生,,atnas,,,1e8c0ec8-e20a-5b75-bbf6-3a0cd0889e10
+king-archive--king-strange-resources:3,King Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+king-archive--king-strange-resources:4,King Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+king-archive--king-strange-resources:5,King Strange Resources,Unclean Endroot,不洁终根,资源,Unclean Endroot,Strange,uncleanEndroot,Scribe 原生,,atnas,,,bd8ead93-399f-5fe0-b830-2fb42e07f854
+king-archive--king-strange-resources:6,King Strange Resources,Master Key,万能钥匙,资源,Master Key,Strange,masterKey,Scribe 原生,,atnas,,,c449e5df-f1da-5946-a4c3-563143bfb4ec
+king-archive--king-rare-gear:0,King Rare Gear,Death Crown,死亡王冠,装备,Death Crown,Rare Gear,deathCrown,Scribe 原生,,king,,,c2f76e47-ff39-5fea-8f7d-47b5aa305343
+king-archive--king-rare-gear:1,King Rare Gear,Regal Signet Ring,王者印戒,装备,Regal Signet Ring,Rare Gear,regalSignetRing,Scribe 原生,,king,,,5c348c2b-186f-565e-ac69-7c94dd910a37
+king-archive--king-rare-gear:2,King Rare Gear,Lantern Festival Midi,提灯节半身裙,装备,Lantern Festival Midi,Rare Gear,lanternFestivalMidi,Scribe 原生,,gamblersChest,,,42bf97c0-6c59-5128-abe5-6accba89eb3f
+king-archive--king-rare-gear:3,King Rare Gear,Lantern Festival Mask,提灯节面具,装备,Lantern Festival Mask,Rare Gear,lanternFestivalMask,Scribe 原生,,gamblersChest,,,12de8e45-193b-573c-96a3-87c501b3a6a3
+king-archive--king-rare-gear:4,King Rare Gear,Lantern Festival Top,提灯节上衣,装备,Lantern Festival Top,Rare Gear,lanternFestivalTop,Scribe 原生,,gamblersChest,,,86fee267-0b74-58e3-b52a-5825b50dd956
+king-archive--king-rare-gear:5,King Rare Gear,Lantern Festival Horn,提灯节号角,装备,Lantern Festival Horn,Rare Gear,lanternFestivalHorn,Scribe 原生,,gamblersChest,,,a2c1e80d-4f79-5e2e-ac6d-9bb978eaf726
+king-archive--king-rare-gear:6,King Rare Gear,Lordsruin,领主之殇,装备,Lordsruin,Rare Gear,ff09de5a-81a7-5a5b-b7e1-fd3ab743e3e6,KDM Hunt Loot 补充包,,,,,ff09de5a-81a7-5a5b-b7e1-fd3ab743e3e6
+crimson-crocodile-archive--crimson-strange-resources:0,Crimson Strange Resources,Lustrous Tooth,光泽牙齿,资源,Lustrous Tooth,Strange,lustrousTooth,Scribe 原生,,crimsonCrocodile,,,e0e0545e-78bb-5b25-9735-3adebba4414b
+crimson-crocodile-archive--crimson-strange-resources:1,Crimson Strange Resources,Irregular Optic Nerve,不规则视神经,资源,Irregular Optic Nerve,Strange,irregularOpticNerve,Scribe 原生,,crimsonCrocodile,,,0f8344ac-a4c6-5ad1-9fa2-f62bfa9bb226
+crimson-crocodile-archive--crimson-strange-resources:2,Crimson Strange Resources,Blood Diamond Tear,血钻之泪,资源,Blood Diamond Tear,Strange,bloodDiamondTear,Scribe 原生,,crimsonCrocodile,,,2c7a55ab-f47e-5c98-a80b-4ce7ff7da442
+crimson-crocodile-archive--crimson-crocodile-resources:0,Crimson Crocodile Resources,Veined Glass,脉纹玻璃,资源,Veined Glass,Crimson Crocodile,veinedGlass,Scribe 原生,,crimsonCrocodile,,,b0fd769e-ca4a-50ba-94d7-151fde2f59d1
+crimson-crocodile-archive--crimson-crocodile-resources:1,Crimson Crocodile Resources,Veined Glass,脉纹玻璃,资源,Veined Glass,Crimson Crocodile,veinedGlass,Scribe 原生,,crimsonCrocodile,,,b0fd769e-ca4a-50ba-94d7-151fde2f59d1
+crimson-crocodile-archive--crimson-crocodile-resources:2,Crimson Crocodile Resources,Veined Glass,脉纹玻璃,资源,Veined Glass,Crimson Crocodile,veinedGlass,Scribe 原生,,crimsonCrocodile,,,b0fd769e-ca4a-50ba-94d7-151fde2f59d1
+crimson-crocodile-archive--crimson-crocodile-resources:3,Crimson Crocodile Resources,Tiny Ear,小耳朵,资源,Tiny Ear,Crimson Crocodile,tinyEar,Scribe 原生,,crimsonCrocodile,,,d733a410-5283-5a91-a006-090dc42fe221
+crimson-crocodile-archive--crimson-crocodile-resources:4,Crimson Crocodile Resources,Pseudopenis,伪阴茎,资源,Pseudopenis,Crimson Crocodile,pseudopenis,Scribe 原生,,crimsonCrocodile,,,af31bbe8-ce4f-5d29-8f23-03e02c79a919
+crimson-crocodile-archive--crimson-crocodile-resources:5,Crimson Crocodile Resources,Pale Flesh,苍白血肉,资源,Pale Flesh,Crimson Crocodile,paleFlesh,Scribe 原生,,crimsonCrocodile,,,ddaf487f-d19a-5d69-9ace-677c2c876a63
+crimson-crocodile-archive--crimson-crocodile-resources:6,Crimson Crocodile Resources,Pale Flesh,苍白血肉,资源,Pale Flesh,Crimson Crocodile,paleFlesh,Scribe 原生,,crimsonCrocodile,,,ddaf487f-d19a-5d69-9ace-677c2c876a63
+crimson-crocodile-archive--crimson-crocodile-resources:7,Crimson Crocodile Resources,Pale Flesh,苍白血肉,资源,Pale Flesh,Crimson Crocodile,paleFlesh,Scribe 原生,,crimsonCrocodile,,,ddaf487f-d19a-5d69-9ace-677c2c876a63
+crimson-crocodile-archive--crimson-crocodile-resources:8,Crimson Crocodile Resources,Pale Flesh,苍白血肉,资源,Pale Flesh,Crimson Crocodile,paleFlesh,Scribe 原生,,crimsonCrocodile,,,ddaf487f-d19a-5d69-9ace-677c2c876a63
+crimson-crocodile-archive--crimson-crocodile-resources:9,Crimson Crocodile Resources,Pale Fingers,苍白手指,资源,Pale Fingers,Crimson Crocodile,paleFingers,Scribe 原生,,crimsonCrocodile,,,ba0e1f01-d939-5e43-88ab-f4c45c5c0eac
+crimson-crocodile-archive--crimson-crocodile-resources:10,Crimson Crocodile Resources,Pale Fingers,苍白手指,资源,Pale Fingers,Crimson Crocodile,paleFingers,Scribe 原生,,crimsonCrocodile,,,ba0e1f01-d939-5e43-88ab-f4c45c5c0eac
+crimson-crocodile-archive--crimson-crocodile-resources:11,Crimson Crocodile Resources,Flat Vein,扁平血管,资源,Flat Vein,Crimson Crocodile,flatVein,Scribe 原生,,crimsonCrocodile,,,71d71da5-2505-551e-b15e-246c9f12c155
+crimson-crocodile-archive--crimson-crocodile-resources:12,Crimson Crocodile Resources,Flat Vein,扁平血管,资源,Flat Vein,Crimson Crocodile,flatVein,Scribe 原生,,crimsonCrocodile,,,71d71da5-2505-551e-b15e-246c9f12c155
+crimson-crocodile-archive--crimson-crocodile-resources:13,Crimson Crocodile Resources,Flat Vein,扁平血管,资源,Flat Vein,Crimson Crocodile,flatVein,Scribe 原生,,crimsonCrocodile,,,71d71da5-2505-551e-b15e-246c9f12c155
+crimson-crocodile-archive--crimson-crocodile-resources:14,Crimson Crocodile Resources,Groomed Nails,修整指甲,资源,Groomed Nails,Crimson Crocodile,groomedNails,Scribe 原生,,crimsonCrocodile,,,3255fe75-f339-59e8-bc0c-304c5ca5a9ab
+crimson-crocodile-archive--crimson-crocodile-resources:15,Crimson Crocodile Resources,Immortal Tongue,不朽之舌,资源,Immortal Tongue,Crimson Crocodile,immortalTongue,Scribe 原生,,crimsonCrocodile,,,8b9f5491-f45e-587f-bb4d-65a580231868
+crimson-crocodile-archive--crimson-crocodile-resources:16,Crimson Crocodile Resources,Eye of Immortal,不朽者之眼,资源,Eye of Immortal,Crimson Crocodile,eyeOfImmortal,Scribe 原生,,crimsonCrocodile,,,45f7698e-848c-5add-bfaf-546469519da8
+crimson-crocodile-archive--crimson-crocodile-resources:17,Crimson Crocodile Resources,Crimson Fin,猩红鳍,资源,Crimson Fin,Crimson Crocodile,crimsonFin,Scribe 原生,,crimsonCrocodile,,,3dd818b4-be1c-533f-873b-471df02635cd
+crimson-crocodile-archive--crimson-crocodile-resources:18,Crimson Crocodile Resources,Crimson Bone,猩红骨,资源,Crimson Bone,Crimson Crocodile,crimsonBone,Scribe 原生,,crimsonCrocodile,,,19694550-85c3-572a-9e37-203aef6bf0c7
+crimson-crocodile-archive--crimson-crocodile-resources:19,Crimson Crocodile Resources,Crimson Bone,猩红骨,资源,Crimson Bone,Crimson Crocodile,crimsonBone,Scribe 原生,,crimsonCrocodile,,,19694550-85c3-572a-9e37-203aef6bf0c7
+crimson-crocodile-archive--crimson-crocodile-resources:20,Crimson Crocodile Resources,Crimson Bone,猩红骨,资源,Crimson Bone,Crimson Crocodile,crimsonBone,Scribe 原生,,crimsonCrocodile,,,19694550-85c3-572a-9e37-203aef6bf0c7
+crimson-crocodile-archive--crimson-crocodile-resources:21,Crimson Crocodile Resources,Blood Stool,血便,资源,Blood Stool,Crimson Crocodile,bloodStool,Scribe 原生,,crimsonCrocodile,,,3990d3f0-811c-5403-b054-d1e8b4242244
+gambler-archive--gambler-strange-resources:0,Gambler Strange Resources,Rage Pawn,狂怒之卒,资源,Rage Pawn,Strange,ragePawn,Scribe 原生,,gamblersChest,PotDreamKeeper,,3a3a5986-42a1-5737-b93a-018d55f8d2e5
+gambler-archive--gambler-strange-resources:1,Gambler Strange Resources,Joy of Gaming,游戏之乐,资源,Joy of Gaming,Strange,joyOfGaming,Scribe 原生,,,PotDreamKeeper,,8b7701ab-08fe-5bcb-ac86-4cfc6803237c
+gambler-archive--gambler-strange-resources:2,Gambler Strange Resources,White Charcoal,白炭,资源,White Charcoal,Strange,whiteCharcoal,Scribe 原生,,gamblersChest,,scout,a02526b1-2a26-598f-a72e-e50796dea7a7
+gambler-archive--gambler-strange-resources:3,Gambler Strange Resources,Blood Diamond Tear,血钻之泪,资源,Blood Diamond Tear,Strange,bloodDiamondTear,Scribe 原生,,crimsonCrocodile,,,2c7a55ab-f47e-5c98-a80b-4ce7ff7da442
+gambler-archive--gambler-strange-resources:4,Gambler Strange Resources,Lucky Dice,幸运骰子,资源,Lucky Dice,Strange,luckyDice,Scribe 原生,,gamblersChest,PotDreamKeeper,,bbf0237b-4b12-5bb0-99a0-23f4fd5e0113
+gambler-archive--gambler-strange-resources:5,Gambler Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+gambler-archive--gambler-strange-resources:6,Gambler Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+gambler-archive--gambler-strange-resources:7,Gambler Strange Resources,Crystal Ember,水晶余烬,资源,Crystal Ember,Strange,crystalEmber,Scribe 原生,,smogSingers,,,838f2e02-3086-5212-ae3c-dbc101b3eeaf
+gambler-archive--gambler-strange-resources:8,Gambler Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+gambler-archive--gambler-strange-resources:9,Gambler Strange Resources,Dark Tower's Ledger,黑暗之塔账簿,资源,Dark Tower's Ledger,Strange,darkTowersLedger,Scribe 原生,,atnas,,,1e8c0ec8-e20a-5b75-bbf6-3a0cd0889e10
+gambler-archive--gambler-strange-resources:10,Gambler Strange Resources,Hollow Stone,空心石,资源,Hollow Stone,Strange,hollowStone,Scribe 原生,,gamblersChest,,scout,478e4429-b355-56c0-a511-9e6d00dbcbf6
+gambler-archive--gambler-strange-resources:11,Gambler Strange Resources,Ghost Pepper,幽灵椒,资源,Ghost Pepper,Strange,ghostPepper,Scribe 原生,,gamblersChest,,scout,f44f06d6-c99b-5bd4-9380-2abacdf00fbe
+gambler-archive--gambler-strange-resources:12,Gambler Strange Resources,Irregular Optic Nerve,不规则视神经,资源,Irregular Optic Nerve,Strange,irregularOpticNerve,Scribe 原生,,crimsonCrocodile,,,0f8344ac-a4c6-5ad1-9fa2-f62bfa9bb226
+gambler-archive--gambler-strange-resources:13,Gambler Strange Resources,Lustrous Tooth,光泽牙齿,资源,Lustrous Tooth,Strange,lustrousTooth,Scribe 原生,,crimsonCrocodile,,,e0e0545e-78bb-5b25-9735-3adebba4414b
+gambler-archive--gambler-strange-resources:14,Gambler Strange Resources,Unclean Endroot,不洁终根,资源,Unclean Endroot,Strange,uncleanEndroot,Scribe 原生,,atnas,,,bd8ead93-399f-5fe0-b830-2fb42e07f854
+gambler-archive--gambler-strange-resources:15,Gambler Strange Resources,Master Key,万能钥匙,资源,Master Key,Strange,masterKey,Scribe 原生,,atnas,,,c449e5df-f1da-5946-a4c3-563143bfb4ec
+gambler-archive--gambler-strange-resources:16,Gambler Strange Resources,Deathmetal,死亡金属,资源,Deathmetal,Strange,deathmetal,Scribe 原生,,atnas,,,011d0a17-53f8-57fe-a691-f7c8a3e55a13
+bone-eaters-archive--bone-eaters-rare-gear:0,Bone Eaters Rare Gear,Bone Charm,骨制护符,装备,Bone Charm,Rare Gear,boneCharm,Scribe 原生,,gamblersChest,,encounter,100574b4-9931-58c7-b6dd-a03d5e2d4189
+bone-eaters-archive--bone-eaters-rare-gear:1,Bone Eaters Rare Gear,Shawl of Determination,决心披肩,装备,Shawl of Determination,Rare Gear,shawlOfDetermination,Scribe 原生,,gamblersChest,,encounter,ea0790cd-aec5-5415-b7ad-69e0d1547644
+bone-eaters-archive--bone-eaters-rare-gear:2,Bone Eaters Rare Gear,Royal Scalpel,皇家手术刀,装备,Royal Scalpel,Rare Gear,royalScalpel,Scribe 原生,,gamblersChest,,encounter,79d1a8e0-be15-562e-9a6c-37980c262c43
+bone-eaters-archive--bone-eaters-rare-gear:3,Bone Eaters Rare Gear,Royal Decorations,皇家饰品,装备,Royal Decorations,Rare Gear,royalDecorations,Scribe 原生,,gamblersChest,,encounter,84d0273e-3b6a-5c50-aaa1-23b0a5bf9d2e
+scout-of-death-archive--scout-strange-resources:0,Scout Strange Resources,White Charcoal,白炭,资源,White Charcoal,Strange,whiteCharcoal,Scribe 原生,,gamblersChest,,scout,a02526b1-2a26-598f-a72e-e50796dea7a7
+scout-of-death-archive--scout-strange-resources:1,Scout Strange Resources,Hollow Stone,空心石,资源,Hollow Stone,Strange,hollowStone,Scribe 原生,,gamblersChest,,scout,478e4429-b355-56c0-a511-9e6d00dbcbf6
+scout-of-death-archive--scout-strange-resources:2,Scout Strange Resources,Ghost Pepper,幽灵椒,资源,Ghost Pepper,Strange,ghostPepper,Scribe 原生,,gamblersChest,,scout,f44f06d6-c99b-5bd4-9380-2abacdf00fbe
+scout-of-death-archive--scout-rare-gear:0,Scout Rare Gear,Belching Bagpipe,嗳气风笛,装备,Belching Bagpipes,Rare Gear,belchingBagpipes,Scribe 原生,,smogSingers,,,dd8e737a-ce52-5303-a2dd-351d828c3e06
+scout-of-death-archive--scout-rare-gear:1,Scout Rare Gear,Hostox the Gloaming,暮色霍斯托克斯,装备,Hostrox the Gloaming,Rare Gear,hostroxTheGloaming,Scribe 原生,,crimsonCrocodile,,,ba039234-ae4c-5408-93e5-d4902155fb7c
+smog-singers-archive--smog-singers-resources:0,Smog Singers Resources,Singing Tongue,歌唱之舌,资源,Singing Tongue,Smog Singers,singingTongue,Scribe 原生,,smogSingers,,,f07f9859-5979-580f-a1df-45b4819ca463
+smog-singers-archive--smog-singers-resources:1,Smog Singers Resources,Pink Flesh,粉红血肉,资源,Pink Flesh,Smog Singers,pinkFlesh,Scribe 原生,,smogSingers,,,a575cf74-9c9c-51e6-bd58-c2e2c9a8181d
+smog-singers-archive--smog-singers-resources:2,Smog Singers Resources,Vocal Chords,声带,资源,Vocal Cords,Smog Singers,vocalCords,Scribe 原生,,smogSingers,,,19208644-e7b6-527f-8fac-5f4e14dfe988
+smog-singers-archive--smog-singers-resources:3,Smog Singers Resources,Whistle Tooth,哨牙,资源,Whistle Tooth,Smog Singers,whistleTooth,Scribe 原生,,smogSingers,,,e1bf3e8d-35aa-5f41-80dd-42fef5915b40
+smog-singers-archive--smog-singers-resources:4,Smog Singers Resources,Gasesous Belly,充气腹囊,资源,Gaseous Belly,Smog Singers,gaseousBelly,Scribe 原生,,smogSingers,,,09149458-2ebc-5a6d-8d96-988470a0d9f5
+smog-singers-archive--smog-singers-resources:5,Smog Singers Resources,Whistle Tooth,哨牙,资源,Whistle Tooth,Smog Singers,whistleTooth,Scribe 原生,,smogSingers,,,e1bf3e8d-35aa-5f41-80dd-42fef5915b40
+smog-singers-archive--smog-singers-resources:6,Smog Singers Resources,Gasesous Belly,充气腹囊,资源,Gaseous Belly,Smog Singers,gaseousBelly,Scribe 原生,,smogSingers,,,09149458-2ebc-5a6d-8d96-988470a0d9f5
+smog-singers-archive--smog-singers-resources:7,Smog Singers Resources,Fluted Bone,凹槽骨,资源,Fluted Bone,Smog Singers,flutedBone,Scribe 原生,,smogSingers,,,559f52cf-8e24-57c1-8d2c-b6e428c87bf9
+smog-singers-archive--smog-singers-resources:8,Smog Singers Resources,Delicate Hand,纤细的手,资源,Delicate Hand,Smog Singers,delicateHand,Scribe 原生,,smogSingers,,,1031cc1b-f35e-5905-8586-2ceb6b4bf573
+smog-singers-archive--smog-singers-resources:9,Smog Singers Resources,Pink Flesh,粉红血肉,资源,Pink Flesh,Smog Singers,pinkFlesh,Scribe 原生,,smogSingers,,,a575cf74-9c9c-51e6-bd58-c2e2c9a8181d
+smog-singers-archive--smog-singers-resources:10,Smog Singers Resources,Fluted Bone,凹槽骨,资源,Fluted Bone,Smog Singers,flutedBone,Scribe 原生,,smogSingers,,,559f52cf-8e24-57c1-8d2c-b6e428c87bf9
+smog-singers-archive--smog-singers-resources:11,Smog Singers Resources,Pink Flesh,粉红血肉,资源,Pink Flesh,Smog Singers,pinkFlesh,Scribe 原生,,smogSingers,,,a575cf74-9c9c-51e6-bd58-c2e2c9a8181d
+smog-singers-archive--smog-singers-resources:12,Smog Singers Resources,Whistle Tooth,哨牙,资源,Whistle Tooth,Smog Singers,whistleTooth,Scribe 原生,,smogSingers,,,e1bf3e8d-35aa-5f41-80dd-42fef5915b40
+smog-singers-archive--smog-singers-resources:13,Smog Singers Resources,Delicate Hand,纤细的手,资源,Delicate Hand,Smog Singers,delicateHand,Scribe 原生,,smogSingers,,,1031cc1b-f35e-5905-8586-2ceb6b4bf573
+smog-singers-archive--smog-singers-resources:14,Smog Singers Resources,Tail Fat,尾脂,资源,Tail Fat,Smog Singers,tailFat,Scribe 原生,,smogSingers,,,734f80a6-55a3-56eb-abd9-2a4f39194615
+smog-singers-archive--smog-singers-resources:15,Smog Singers Resources,Fluted Bone,凹槽骨,资源,Fluted Bone,Smog Singers,flutedBone,Scribe 原生,,smogSingers,,,559f52cf-8e24-57c1-8d2c-b6e428c87bf9
+smog-singers-archive--smog-singers-resources:16,Smog Singers Resources,Singing Tongue,歌唱之舌,资源,Singing Tongue,Smog Singers,singingTongue,Scribe 原生,,smogSingers,,,f07f9859-5979-580f-a1df-45b4819ca463
+smog-singers-archive--smog-singers-resources:17,Smog Singers Resources,Fluted Severed Head,沟纹断首,资源,Fluted Severed Head,Smog Singers,flutedSeveredHead,Scribe 原生,,smogSingers,,,5f62df16-b44e-556e-b4ea-fbddfc7e4abf
+smog-singers-archive--smog-singers-resources:18,Smog Singers Resources,Pink Flesh,粉红血肉,资源,Pink Flesh,Smog Singers,pinkFlesh,Scribe 原生,,smogSingers,,,a575cf74-9c9c-51e6-bd58-c2e2c9a8181d
+gorm-archive--gorm-strange-resources:0,Gorm Strange Resources,Active Thyroid,活性甲状腺,资源,Active Thyroid,Strange,activeThyroid,Scribe 原生,,gorm,,,bb0d9f86-5475-5e2d-85f3-0cab3115c12f
+gorm-archive--gorm-strange-resources:1,Gorm Strange Resources,Pure Bulb,纯净球茎,资源,Pure Bulb,Strange,pureBulb,Scribe 原生,,gorm,,,9770e553-cbc8-557c-b202-0d8be6c672f8
+gorm-archive--gorm-strange-resources:2,Gorm Strange Resources,Stomach Lining,胃内膜,资源,Stomach Lining,Strange,stomachLining,Scribe 原生,,gorm,,,704c3c74-a491-51ce-be48-ba3543a8b802
+gorm-archive--gorm-strange-resources:3,Gorm Strange Resources,Gormite,格姆石,资源,Gormite,Strange,gormite,Scribe 原生,,gorm,,,77892ef0-e143-5069-91e3-9433734a3330
+gorm-archive--gorm-resources:0,Gorm Resources,Jiggling Lard,颤动脂肪,资源,Jiggling Lard,Gorm,jigglingLard,Scribe 原生,,gorm,,,57720dea-bbe0-5a4a-bde6-29250de75583
+gorm-archive--gorm-resources:1,Gorm Resources,Jiggling Lard,颤动脂肪,资源,Jiggling Lard,Gorm,jigglingLard,Scribe 原生,,gorm,,,57720dea-bbe0-5a4a-bde6-29250de75583
+gorm-archive--gorm-resources:2,Gorm Resources,Dense Bone,致密骨,资源,Dense Bone,Gorm,denseBone,Scribe 原生,,gorm,,,6ee79c73-cb40-53ca-9a91-69cbb92608f6
+gorm-archive--gorm-resources:3,Gorm Resources,Stout Heart,强健心脏,资源,Stout Heart,Gorm,stoutHeart,Scribe 原生,,gorm,,,47a6b556-c751-56db-bd08-e3ca2e38e427
+gorm-archive--gorm-resources:4,Gorm Resources,Acid Gland,酸腺,资源,Acid Gland,Gorm,acidGland,Scribe 原生,,gorm,,,5ca680b9-9c41-5b63-872f-8c35fae0e703
+gorm-archive--gorm-resources:5,Gorm Resources,Dense Bone,致密骨,资源,Dense Bone,Gorm,denseBone,Scribe 原生,,gorm,,,6ee79c73-cb40-53ca-9a91-69cbb92608f6
+gorm-archive--gorm-resources:6,Gorm Resources,Gorm Brain,格姆脑,资源,Gorm Brain,Gorm,gormBrain,Scribe 原生,,gorm,,,6eeefcef-cd19-5d70-9500-56df97710178
+gorm-archive--gorm-resources:7,Gorm Resources,Meaty Rib,带肉肋骨,资源,Meaty Rib,Gorm,meatyRib,Scribe 原生,,gorm,,,d1b952d7-2292-513c-9277-b3e116fa2cbf
+gorm-archive--gorm-resources:8,Gorm Resources,Handed Skull,长手头骨,资源,Handed Skull,Gorm,handedSkull,Scribe 原生,,gorm,,,17878db9-26df-5df8-ac8c-3a702b364b9d
+gorm-archive--gorm-resources:9,Gorm Resources,Meaty Rib,带肉肋骨,资源,Meaty Rib,Gorm,meatyRib,Scribe 原生,,gorm,,,d1b952d7-2292-513c-9277-b3e116fa2cbf
+gorm-archive--gorm-resources:10,Gorm Resources,Milky Eye,乳白眼球,资源,Milky Eye,Gorm,milkyEye,Scribe 原生,,gorm,,,5f9b122a-db3e-52ff-bd2d-a849d5fa77f7
+gorm-archive--gorm-resources:11,Gorm Resources,Stout Heart,强健心脏,资源,Stout Heart,Gorm,stoutHeart,Scribe 原生,,gorm,,,47a6b556-c751-56db-bd08-e3ca2e38e427
+gorm-archive--gorm-resources:12,Gorm Resources,Stout Vertebrae,粗壮脊椎,资源,Stout Vertebrae,Gorm,stoutVertebrae,Scribe 原生,,gorm,,,8425a063-6d9a-586a-9088-e20d68735f0c
+gorm-archive--gorm-resources:13,Gorm Resources,Mammoth Hand,猛犸之手,资源,Mammoth Hand,Gorm,mammothHand,Scribe 原生,,gorm,,,66acd414-c62a-5624-aa1e-15d1e8ef9853
+gorm-archive--gorm-resources:14,Gorm Resources,Mammoth Hand,猛犸之手,资源,Mammoth Hand,Gorm,mammothHand,Scribe 原生,,gorm,,,66acd414-c62a-5624-aa1e-15d1e8ef9853
+gorm-archive--gorm-resources:15,Gorm Resources,Stout Hide,厚实皮革,资源,Stout Hide,Gorm,stoutHide,Scribe 原生,,gorm,,,d0e8902d-915e-5597-a68f-037aa2874e7f
+gorm-archive--gorm-resources:16,Gorm Resources,Stout Hide,厚实皮革,资源,Stout Hide,Gorm,stoutHide,Scribe 原生,,gorm,,,d0e8902d-915e-5597-a68f-037aa2874e7f
+gorm-archive--gorm-resources:17,Gorm Resources,Stout Hide,厚实皮革,资源,Stout Hide,Gorm,stoutHide,Scribe 原生,,gorm,,,d0e8902d-915e-5597-a68f-037aa2874e7f
+gorm-archive--gorm-resources:18,Gorm Resources,Stout Hide,厚实皮革,资源,Stout Hide,Gorm,stoutHide,Scribe 原生,,gorm,,,d0e8902d-915e-5597-a68f-037aa2874e7f
+gorm-archive--gorm-resources:19,Gorm Resources,Stout Kidney,强健肾脏,资源,Stout Kidney,Gorm,stoutKidney,Scribe 原生,,gorm,,,230c1708-af6b-599d-8404-935e81ddd487
+gorm-archive--gorm-resources:20,Gorm Resources,Stout Kidney,强健肾脏,资源,Stout Kidney,Gorm,stoutKidney,Scribe 原生,,gorm,,,230c1708-af6b-599d-8404-935e81ddd487
+strange-resources-archive--strange-resources:0,Strange Resources,Hooked Claw,钩爪,资源,Hooked Claw,Strange,hookedClaw,Scribe 原生,,gigalion,,,156d2e19-5de9-52d3-98fd-4f7a647c3dab
+strange-resources-archive--strange-resources:1,Strange Resources,Hooked Claw,钩爪,资源,Hooked Claw,Strange,hookedClaw,Scribe 原生,,gigalion,,,156d2e19-5de9-52d3-98fd-4f7a647c3dab
+strange-resources-archive--strange-resources:2,Strange Resources,Phoenix Crest,凤凰冠,资源,Phoenix Crest,Strange,phoenixCrest,Scribe 原生,,,,,dc56dda8-fd0f-5e1c-87ba-ef995d780fc6
+strange-resources-archive--strange-resources:3,Strange Resources,Undying Heart,不死之心,资源,Undying Heart,Strange,5fd181e8-57f6-523e-a207-653f81a47c60,KDM Hunt Loot 补充包,,,,,5fd181e8-57f6-523e-a207-653f81a47c60
+strange-resources-archive--strange-resources:4,Strange Resources,Legendary Horns,传奇之角,资源,Legendary Horns,Strange,legendaryHorns,Scribe 原生,,,,,f5dc7c42-f0be-59ca-88c9-41226c0e4895
+strange-resources-archive--strange-resources:5,Strange Resources,Second Heart,第二颗心脏,资源,Second Heart,Strange,secondHeart,Scribe 原生,,,,,0a0613f6-7236-5386-9681-db790b273a15
+strange-resources-archive--strange-resources:6,Strange Resources,Bleeding Corpse Lily,泣血尸百合,资源,Bleeding Corpse Lily,Strange,16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c,KDM Hunt Loot 补充包,,,,,16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c
+strange-resources-archive--strange-resources:7,Strange Resources,Elder Cat Teeth,古老猫牙,资源,Elder Cat Teeth,Strange,elderCatTeeth,Scribe 原生,,,,,8c61bbcc-5b6e-576f-9f85-bcb45b315363
+strange-resources-archive--strange-resources:11,Strange Resources,Coffin Bone,棺骨,资源,Coffin Bone,Strange,813873e7-c865-50c3-a053-27120060b8ca,KDM Hunt Loot 补充包,,,,,813873e7-c865-50c3-a053-27120060b8ca
+strange-resources-archive--strange-resources:24,Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+strange-resources-archive--strange-resources:25,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:26,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:27,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:28,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:29,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:30,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:31,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:32,Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+strange-resources-archive--strange-resources:33,Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+strange-resources-archive--strange-resources:34,Strange Resources,Fresh Acanthus,新鲜莨苕,资源,Fresh Acanthus,Strange,freshAcanthus,Scribe 原生,,,,,13f24c3c-64a5-5e07-8aed-f4d0618966d4
+strange-resources-archive--strange-resources:35,Strange Resources,Iron,铁,资源,Iron,Strange,iron,Scribe 原生,,,,,550a9b15-b99d-5e7c-8e43-457a008a6511
+strange-resources-archive--strange-resources:36,Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+strange-resources-archive--strange-resources:37,Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+strange-resources-archive--strange-resources:38,Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+strange-resources-archive--strange-resources:39,Strange Resources,Leather,皮革,资源,Leather,Strange,leather,Scribe 原生,,,,,75ea6eb7-2e50-501a-8116-877f9613bfaa
+strange-resources-archive--strange-resources:40,Strange Resources,Black Lichen,黑色地衣,资源,Black Lichen,Strange,blackLichen,Scribe 原生,,,,,86ce7c30-79e9-57ad-b2f6-6a067555177f
+strange-resources-archive--strange-resources:41,Strange Resources,Perfect Crucible,完美坩埚,资源,Perfect Crucible,Strange,perfectCrucible,Scribe 原生,,,,,bd344ac9-1a66-5d9a-9374-6ad349080d05
+strange-resources-archive--strange-resources:42,Strange Resources,Cocoon Membrane,茧膜,资源,Cocoon Membrane,Strange,cocoonMembrane,Scribe 原生,,,,,8c574d5f-f1ec-51bd-ab01-8b070e8696f4
+strange-resources-archive--strange-resources:43,Strange Resources,Lantern Tube,提灯管,资源,Lantern Tube,Strange,lanternTube,Scribe 原生,,,,,92663a44-7ba5-55ef-ab84-fd97ef56e943
+black-knight-archive--black-knight-rare-gear:0,Black Knight Rare Gear,Black Gauntlet,黑色护手,装备,Black Gauntlet,Rare Gear,blackGauntlet,Scribe 原生,,blackKnight,squire,,d2824375-2ce8-5ebd-bad5-597b6226f801
+black-knight-archive--black-knight-rare-gear:1,Black Knight Rare Gear,Camping Bag,露营袋,装备,Camping Bag,Rare Gear,campingBag,Scribe 原生,,blackKnight,squire,,7a19cb1b-b950-5e3a-9cbe-34780b38ce84
+black-knight-archive--black-knight-rare-gear:2,Black Knight Rare Gear,Hand,铁手（右）,装备,Iron Hand (Right),Rare Gear,ironHandRight,Scribe 原生,,blackKnight,,,71b8448d-5d9b-51ac-915e-e3fd24645f58
+black-knight-archive--black-knight-rare-gear:3,Black Knight Rare Gear,Iron,铁手（左）,装备,Iron Hand (Left),Rare Gear,ironHandLeft,Scribe 原生,,blackKnight,,,8ec37e9a-0c34-59a0-852f-5ceac68d377a
+black-knight-archive--black-knight-rare-gear:4,Black Knight Rare Gear,Portable Waterphone,便携水琴,装备,Portable Waterphone,Rare Gear,portableWaterphone,Scribe 原生,,blackKnight,squire,,0d23267c-b9c6-56a3-a094-13bc485487ef
+black-knight-archive--black-knight-rare-gear:5,Black Knight Rare Gear,Everburn,永燃,装备,Everburn,Rare Gear,everburn,Scribe 原生,,blackKnight,squire,,adfde17b-7082-5e71-99b1-410d909a4222
+black-knight-archive--black-knight-rare-gear:6,Black Knight Rare Gear,Fellbrandt,费尔布兰特,装备,Fellbrandt,Rare Gear,fellbrandt,Scribe 原生,,blackKnight,squire,,b8ee5f71-9e99-5216-8bb6-f81f2fb0fd75
+black-knight-archive--black-knight-rare-gear:7,Black Knight Rare Gear,Magnum Knives,巨型双刀,装备,Magnum Knives,Rare Gear,magnumKnives,Scribe 原生,,blackKnight,squire,,86c84aee-6d12-5b07-8e2c-d5d9d81ff794
+black-knight-archive--black-knight-rare-gear:8,Black Knight Rare Gear,Wrath,愤怒,装备,Wrath,Rare Gear,wrath,Scribe 原生,,blackKnight,,,c2f255da-90c4-53e0-8de2-7f39b66cd4d5
+black-knight-archive--black-knight-rare-gear:9,Black Knight Rare Gear,Shrieking Bow,尖啸弓,装备,Shrieking Bow,Rare Gear,shriekingBow,Scribe 原生,,blackKnight,squire,,a3ba6608-9f36-5fc1-8a61-2534b3a44b92
+black-knight-archive--black-knight-rare-gear:10,Black Knight Rare Gear,Black Knight Badge,黑骑士徽章,装备,Black Knight Badge,Rare Gear,blackKnightBadge,Scribe 原生,,blackKnight,,,1b3020ac-8100-589f-9507-a90dcb6a7c52
+black-knight-archive--black-knight-rare-gear:11,Black Knight Rare Gear,Piercing Claws,穿刺利爪,装备,Piercing Claws,Seed Pattern,piercingClaws,Scribe 原生,,blackKnight,,seedPattern,73269621-c0bb-57df-ae47-6790e4b0a650
+black-knight-archive--black-knight-rare-gear:12,Black Knight Rare Gear,Piercing Claws,穿刺利爪,装备,Piercing Claws,Seed Pattern,piercingClaws,Scribe 原生,,blackKnight,,seedPattern,73269621-c0bb-57df-ae47-6790e4b0a650
+black-knight-archive--black-knight-rare-gear:13,Black Knight Rare Gear,Clasping Shield,紧握之盾,装备,Clasping Shield,Seed Pattern,claspingShield,Scribe 原生,,blackKnight,,seedPattern,04c553dd-aea7-5a23-9097-6143a0cec6f9
+black-knight-archive--black-knight-rare-gear:14,Black Knight Rare Gear,Clasping Shield,紧握之盾,装备,Clasping Shield,Seed Pattern,claspingShield,Scribe 原生,,blackKnight,,seedPattern,04c553dd-aea7-5a23-9097-6143a0cec6f9
+black-knight-archive--black-knight-rare-gear:15,Black Knight Rare Gear,Clasping Shield,紧握之盾,装备,Clasping Shield,Seed Pattern,claspingShield,Scribe 原生,,blackKnight,,seedPattern,04c553dd-aea7-5a23-9097-6143a0cec6f9
+killenium-butcher-archive--kb-rare-gear:0,KB Rare Gear,Forgot's Light,遗忘者之光,装备,Forgot's Light,Rare Gear,forgotsLight,Scribe 原生,,killenium,,,bda49268-d1fb-5251-a73f-cd1eb32df900
+killenium-butcher-archive--kb-rare-gear:1,KB Rare Gear,Hollow's Light,空洞者之光,装备,Hollow's Light,Rare Gear,hollowsLight,Scribe 原生,,killenium,,,b57bee99-3ad1-517b-8136-fa939f755d1a
+killenium-butcher-archive--kb-rare-gear:2,KB Rare Gear,Red's Light,红衣者之光,装备,Red's Light,Rare Gear,redsLight,Scribe 原生,,killenium,,,e0ef1754-9f63-5757-b7ee-2d9a65c58328
+killenium-butcher-archive--kb-rare-gear:3,KB Rare Gear,Brave's Light,勇者之光,装备,Brave's Light,Rare Gear,bravesLight,Scribe 原生,,killenium,,,71916d41-a448-553b-b4d4-85548e5168f6
+killenium-butcher-archive--kb-rare-gear:4,KB Rare Gear,Killenium Cleaver,千宰砍刀,装备,Killenium Cleaver,Rare Gear,killeniumCleaver,Scribe 原生,,killenium,,,dde9eacc-a104-57de-9e7d-15482f92ffb3
+killenium-butcher-archive--kb-rare-gear:5,KB Rare Gear,Killenium Cleaver,千宰砍刀,装备,Killenium Cleaver,Rare Gear,killeniumCleaver,Scribe 原生,,killenium,,,dde9eacc-a104-57de-9e7d-15482f92ffb3
+butcher-archive--lantern-mantle:0,Lantern Mantle,Lantern Mantle,提灯披风,装备,Lantern Mantle,Rare Gear,36d4fd48-5c77-57fe-b8eb-d3bda450e4bf,KDM Hunt Loot 补充包,,,,,36d4fd48-5c77-57fe-b8eb-d3bda450e4bf
+killenium-butcher-archive--cold-living-flesh:0,Cold Living Flesh,Cold Living Flesh,冰冷活肉,资源,Cold Living Flesh,Strange,coldLivingFlesh,Scribe 原生,,killenium,,,55cd5d48-75d0-5b32-adff-8d586213c7b6
+lonely-tree-archive--afterdeath-brew:0,Afterdeath Brew,Afterdeath Brew,死后佳酿,装备,Afterdeath Brew,Rare Gear,a268b4e4-c01c-5647-ad64-02e152bc149a,KDM Hunt Loot 补充包,,,,,a268b4e4-c01c-5647-ad64-02e152bc149a
+screaming-antelope-archive--screaming-rare-gear:0,Screaming rare gear,Screaming Oni Mask,尖叫鬼面,装备,Screaming Oni Mask,Rare Gear,8a785c7b-0152-5843-90a1-00422ced9b57,KDM Hunt Loot 补充包,,,,,8a785c7b-0152-5843-90a1-00422ced9b57
+screaming-antelope-archive--screaming-rare-gear:1,Screaming rare gear,Screaming Tanto,尖叫短刀,装备,Screaming Tanto,Rare Gear,4d2ba6ff-0875-5ca2-a5ca-6559720d8ee1,KDM Hunt Loot 补充包,,,,,4d2ba6ff-0875-5ca2-a5ca-6559720d8ee1
+screaming-antelope-archive--screaming-rare-gear:2,Screaming rare gear,Sprinter Helm,疾跑者头盔,装备,Sprinter Helm,Seed Pattern,sprinterHelm,Scribe 原生,,gamblersChest,,seedPattern,5c2b0300-c5c7-5b86-9af6-235c15c7f66e
+screaming-antelope-archive--screaming-rare-gear:3,Screaming rare gear,Stampede Glaive,奔踏长刀,装备,Stampede Glaive,Rare Gear,42222b19-1193-55f0-9ccd-d2f496a70e06,KDM Hunt Loot 补充包,,,,,42222b19-1193-55f0-9ccd-d2f496a70e06
+smog-singers-archive--crystal-ember:0,Crystal Ember,Crystal Ember,水晶余烬,资源,Crystal Ember,Strange,crystalEmber,Scribe 原生,,smogSingers,,,838f2e02-3086-5212-ae3c-dbc101b3eeaf
+kingdom-death-monster-archive--core-basic-resources--reward-reserve:broken-lantern:2,Core Basic Resources · 指定奖励备牌,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+kingdom-death-monster-archive--core-basic-resources--reward-reserve:broken-lantern:3,Core Basic Resources · 指定奖励备牌,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+kingdom-death-monster-archive--core-basic-resources--reward-reserve:broken-lantern:4,Core Basic Resources · 指定奖励备牌,Broken Lantern,破损提灯,资源,Broken Lantern,Basic,brokenLantern,Scribe 原生,,,,,9bcfe2ee-ebae-5ecd-b464-8c97faa1c69f
+kingdom-death-monster-archive--core-rare-gear--reward-reserve:dragon-vestments:1,Core Rare Gear · 指定奖励备牌,Dragon Vestments,龙之法衣,装备,Dragon Vestments,Rare Gear,dragonVestments,Scribe 原生,,dragon-king,,,b3f606ef-636d-5af2-831a-64a637f9c034
+vermin-archive--vermin:13,Vermin,Gibbering Haremite,,资源,Gibbering Haremite,Vermin,49389590-fbd9-5a83-95bf-8af7bfaa76b8,KDM Hunt Loot 补充包,,,,,49389590-fbd9-5a83-95bf-8af7bfaa76b8
+kingdom-death-monster-archive--core-vermin:1,Core Vermin,Gibbering Haremite,,资源,Gibbering Haremite,Vermin,49389590-fbd9-5a83-95bf-8af7bfaa76b8,KDM Hunt Loot 补充包,,,,,49389590-fbd9-5a83-95bf-8af7bfaa76b8
+king-archive--king-resources:8,King Resources,King's Coin,王之币,资源,King's Coin,King,kingsCoin,Scribe 原生,,king,,,1fddd9da-e808-5dc5-8216-457a840b9e05
+king-archive--king-resources:9,King Resources,King's Coin,王之币,资源,King's Coin,King,kingsCoin,Scribe 原生,,king,,,1fddd9da-e808-5dc5-8216-457a840b9e05
+screaming-nukealope--strange-resources:0,尖啸核变羚羊奇特资源,网状抓手,网状抓手,资源,Reticulated Grabber,Strange,reticulatedGrabber,Scribe 原生,,nukealope,,,0174700f-d74a-584e-8a40-82478202fff1
+screaming-nukealope--strange-resources:1,尖啸核变羚羊奇特资源,裂变胰脏,裂变胰脏,资源,Fissile Pancreas,Strange,fissilePancreas,Scribe 原生,,nukealope,,,35c127de-3e78-59d7-950b-850509c98b44

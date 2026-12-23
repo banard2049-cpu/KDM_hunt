@@ -11,6 +11,9 @@
   const card=cid=>E.card(data,current(),cid);
   const editorId=id=>'loot:'+id;
   const cardLabel=name=>window.LootCardNames?.label(name)||name;
+  const renderStock=window.KDMLootStock?.mount(window.KDMScribeStock,current,
+    ()=>window.KDMLootStock.describe(data,current(),E),cardLabel);
+  if (renderStock) $('lootStock').hidden=false;
   const cardMatches=(name,query)=>cardLabel(name).toLowerCase().includes(query);
   function notice(text,error=false){$('lootNotice').textContent=text??'';$('lootNotice').classList.toggle('error',error);}
   function save(){
@@ -290,6 +293,7 @@
     renderDeck();
   }
   function renderResources(s){
+    renderStock?.();
     $('lootHeldCount').textContent=s.held.length;$('lootDiscardedCount').textContent=s.discarded.length;
     const isMonster=cid=>['monster','strange'].includes(data.decks[card(cid).deck].kind);
     const monsterCards=s.held.filter(isMonster),basicCards=s.held.filter(cid=>!isMonster(cid));
@@ -313,7 +317,11 @@
   function startManual(){
     if(!selectedBoss)return;
     selectedDeck='';
-    run(()=>E.create(data,selectedBoss,selectedLevel,uid(),'manual',battleOptions()),'');
+    try {
+      const battle=E.create(data,selectedBoss,selectedLevel,uid(),'manual',battleOptions());
+      update(battle,'');
+      window.KDMScribePhase?.('arrive',battle);
+    } catch(e) {render();notice(e.message,true);}
   }
   function claim(){
     const s=current();if(!s)return;
@@ -447,6 +455,16 @@
   $('lootQuality').onchange=e=>{const control=$('rulebookVersion');control.value=e.target.value;control.onchange({target:control});};
   window.KDMLoot={setStarvation,encounter,show,refresh:render,async currentBattle(){await ready;return current();},snapshot(hunt){const s=store.sessions[hunt?.battleId];return s?JSON.parse(JSON.stringify(s)):null;},restore(hunt){if(hunt?.encountered){const page=localStorage.getItem('kdm-page')||'hunt';encounter(hunt).then(()=>show(page));}}};
   ready=init();
+  ready.then(()=>window.KDMScribePhases?.follow(monster=>{
+    if(!data)return;
+    const target=window.KDMScribePhases.selection(monster,data.bosses);
+    if(!target)return;
+    selectedGroup=$('lootGroup').value='全部';
+    $('lootSearch').value='';
+    selectedBoss=target.boss.id;
+    selectedLevel=target.level.id;
+    render();
+  }));
 })();
 
 

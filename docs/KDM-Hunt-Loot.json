@@ -1,0 +1,319 @@
+{
+  "version": "2.59.0",
+  "expansion": {
+    "id": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+    "name": "KDM Hunt Loot",
+    "description": "Additional storage entries for KDM Hunt",
+    "version": "1.0.0",
+    "releaseNote": "",
+    "innovations": [],
+    "innovationConfig": {},
+    "disorders": [],
+    "disorderConfig": {},
+    "fightingArts": [],
+    "fightingArtConfig": {},
+    "abilities": [],
+    "abilityConfig": {},
+    "severeInjuries": [],
+    "severeInjuryConfig": {},
+    "locations": [],
+    "locationConfig": {},
+    "resourceConfig": {
+      "Strange": {
+        "16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c": {
+          "id": "16d5a746-8552-5d6a-ba5c-dfd67dc9fc5c",
+          "title": "Bleeding Corpse Lily",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        },
+        "813873e7-c865-50c3-a053-27120060b8ca": {
+          "id": "813873e7-c865-50c3-a053-27120060b8ca",
+          "title": "Coffin Bone",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        },
+        "69562d20-db96-527c-9224-8dff6cdb27b4": {
+          "id": "69562d20-db96-527c-9224-8dff6cdb27b4",
+          "title": "Fresh Kill",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        },
+        "00909796-0b49-55e4-baaf-d24d16f442e2": {
+          "id": "00909796-0b49-55e4-baaf-d24d16f442e2",
+          "title": "Gore Silk",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        },
+        "5fd181e8-57f6-523e-a207-653f81a47c60": {
+          "id": "5fd181e8-57f6-523e-a207-653f81a47c60",
+          "title": "Undying Heart",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        }
+      },
+      "Vermin": {
+        "964926c2-f19e-504b-abe5-195f24618c12": {
+          "id": "964926c2-f19e-504b-abe5-195f24618c12",
+          "title": "Carmine Cochineal",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        },
+        "49389590-fbd9-5a83-95bf-8af7bfaa76b8": {
+          "id": "49389590-fbd9-5a83-95bf-8af7bfaa76b8",
+          "title": "Gibbering Haremite",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        },
+        "a532fc67-4108-5db2-8a64-cde924c006aa": {
+          "id": "a532fc67-4108-5db2-8a64-cde924c006aa",
+          "title": "Splitting Salamander",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        }
+      },
+      "Basic": {
+        "8bf0989d-3c2a-5d89-aad2-baebb6edbbee": {
+          "id": "8bf0989d-3c2a-5d89-aad2-baebb6edbbee",
+          "title": "Lump of Atnas",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930",
+          "keywords": []
+        }
+      }
+    },
+    "gearConfig": {
+      "Rare Gear": {
+        "a268b4e4-c01c-5647-ad64-02e152bc149a": {
+          "id": "a268b4e4-c01c-5647-ad64-02e152bc149a",
+          "title": "Afterdeath Brew",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "2e191d8b-5fc4-54b4-a98c-5f70594b13f7": {
+          "id": "2e191d8b-5fc4-54b4-a98c-5f70594b13f7",
+          "title": "Big Bite Costume",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "a39b6b18-81de-5088-85a3-fd194975aea1": {
+          "id": "a39b6b18-81de-5088-85a3-fd194975aea1",
+          "title": "Black Ghost Dagger",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "a3e6bf70-1682-5d28-9c6e-65d4f012ff6d": {
+          "id": "a3e6bf70-1682-5d28-9c6e-65d4f012ff6d",
+          "title": "Brave Dirndl",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "9b906a00-2b4f-567e-b7d0-1d7c3f4fb711": {
+          "id": "9b906a00-2b4f-567e-b7d0-1d7c3f4fb711",
+          "title": "Brazen Bat",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "b7fa37f5-53ac-57ef-a079-df2f8628a9bc": {
+          "id": "b7fa37f5-53ac-57ef-a079-df2f8628a9bc",
+          "title": "Centipede Claw",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "800b5647-20f4-5358-8cc9-85caf5d566e9": {
+          "id": "800b5647-20f4-5358-8cc9-85caf5d566e9",
+          "title": "Durendal",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "f2051fd3-053c-500d-8ce3-e0d5cdcf1cbd": {
+          "id": "f2051fd3-053c-500d-8ce3-e0d5cdcf1cbd",
+          "title": "Excalibur",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "ae3080f5-5cfb-552e-9ec9-18301e130962": {
+          "id": "ae3080f5-5cfb-552e-9ec9-18301e130962",
+          "title": "Flower Costume",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "47c4cb32-13a2-5cf6-9c67-f26f40e631b1": {
+          "id": "47c4cb32-13a2-5cf6-9c67-f26f40e631b1",
+          "title": "Gold Cat Costume",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "1b05fc92-1c6f-5152-aced-92b6b98592eb": {
+          "id": "1b05fc92-1c6f-5152-aced-92b6b98592eb",
+          "title": "Hope Stealer",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "0c58bc19-b54a-5b03-bc9b-ac451a01f746": {
+          "id": "0c58bc19-b54a-5b03-bc9b-ac451a01f746",
+          "title": "Lagomorph Kanobo",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "c66995be-e198-5d22-b8ad-f6874cff73c0": {
+          "id": "c66995be-e198-5d22-b8ad-f6874cff73c0",
+          "title": "Lantern Brassiere",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "36d4fd48-5c77-57fe-b8eb-d3bda450e4bf": {
+          "id": "36d4fd48-5c77-57fe-b8eb-d3bda450e4bf",
+          "title": "Lantern Mantle",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "27ec5d79-4b4b-53ea-818d-5916658950c8": {
+          "id": "27ec5d79-4b4b-53ea-818d-5916658950c8",
+          "title": "Leather Bodysuit",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "ff09de5a-81a7-5a5b-b7e1-fd3ab743e3e6": {
+          "id": "ff09de5a-81a7-5a5b-b7e1-fd3ab743e3e6",
+          "title": "Lordsruin",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "fc1a267b-684a-595e-ac21-3e2f0259cf5f": {
+          "id": "fc1a267b-684a-595e-ac21-3e2f0259cf5f",
+          "title": "Mechanical Heart",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "620afaef-a11c-5fb0-9710-b26b659dc6a8": {
+          "id": "620afaef-a11c-5fb0-9710-b26b659dc6a8",
+          "title": "Needle Sword",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "0397bb6f-4648-5399-8ea5-b7090b02fb16": {
+          "id": "0397bb6f-4648-5399-8ea5-b7090b02fb16",
+          "title": "Newborn",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "28116ecd-298a-5777-9177-cfbf4f4bd1c9": {
+          "id": "28116ecd-298a-5777-9177-cfbf4f4bd1c9",
+          "title": "Plated Shield",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "cbbf55fa-dab6-5ca7-a737-3584d05f91ea": {
+          "id": "cbbf55fa-dab6-5ca7-a737-3584d05f91ea",
+          "title": "Rawhide Corset",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "c4c3b5ee-e0c6-5a54-8c2b-a039b65e4c03": {
+          "id": "c4c3b5ee-e0c6-5a54-8c2b-a039b65e4c03",
+          "title": "Robes of Dedheim",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "c5b4361e-4ccd-5618-a8df-5a3fd6f1e76f": {
+          "id": "c5b4361e-4ccd-5618-a8df-5a3fd6f1e76f",
+          "title": "Scoopy Club",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "8a785c7b-0152-5843-90a1-00422ced9b57": {
+          "id": "8a785c7b-0152-5843-90a1-00422ced9b57",
+          "title": "Screaming Oni Mask",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "4d2ba6ff-0875-5ca2-a5ca-6559720d8ee1": {
+          "id": "4d2ba6ff-0875-5ca2-a5ca-6559720d8ee1",
+          "title": "Screaming Tanto",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "42222b19-1193-55f0-9ccd-d2f496a70e06": {
+          "id": "42222b19-1193-55f0-9ccd-d2f496a70e06",
+          "title": "Stampede Glaive",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "4142f99a-aecb-5281-a180-5e4c704e3faf": {
+          "id": "4142f99a-aecb-5281-a180-5e4c704e3faf",
+          "title": "Sword of Silence",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "9f9134da-44a9-5373-a683-042bfcb5bb4d": {
+          "id": "9f9134da-44a9-5373-a683-042bfcb5bb4d",
+          "title": "Teeth Bikini",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "e3747fd9-662b-5087-b107-91c20887a400": {
+          "id": "e3747fd9-662b-5087-b107-91c20887a400",
+          "title": "Teltric Eye Tac",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "2f290c08-f4dc-5425-9d9b-763b34060ec3": {
+          "id": "2f290c08-f4dc-5425-9d9b-763b34060ec3",
+          "title": "Tempered Axe",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "bf60c610-b201-5d35-8e8b-c6c83b0e5d44": {
+          "id": "bf60c610-b201-5d35-8e8b-c6c83b0e5d44",
+          "title": "Tempered Dagger",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "f63c0ec9-e029-5f62-83cc-ac72e0c7a7fb": {
+          "id": "f63c0ec9-e029-5f62-83cc-ac72e0c7a7fb",
+          "title": "Tempered Spear",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "ae17d4d3-14ac-53c7-b8d9-5ea724945f15": {
+          "id": "ae17d4d3-14ac-53c7-b8d9-5ea724945f15",
+          "title": "Vault Key Earrings",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "7dd41441-6174-5b08-9bd6-fe0cabcc8a2e": {
+          "id": "7dd41441-6174-5b08-9bd6-fe0cabcc8a2e",
+          "title": "Vivid Bian Pao",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        },
+        "c9dcdfcb-5bfe-588f-8306-09ad49b269e2": {
+          "id": "c9dcdfcb-5bfe-588f-8306-09ad49b269e2",
+          "title": "Vixen Tail",
+          "description": "",
+          "expansion": "7de0d8c7-bb98-47e6-88ab-991776c56930"
+        }
+      }
+    },
+    "weaponProfs": [],
+    "weaponProfConfig": {},
+    "armorSets": [],
+    "armorSetConfig": {},
+    "settlementEvents": [],
+    "settlementEventConfig": {},
+    "showdowns": {},
+    "nemesisEncounters": {},
+    "storyEvents": {},
+    "timeline": {},
+    "milestones": {},
+    "patterns": {}
+  }
+}

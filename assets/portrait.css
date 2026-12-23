@@ -1,6 +1,6 @@
 /* Main window only. Keep the printed board and its coordinates on desktop. */
 .track-board .empty-start{display:none}
-@media(max-width:760px), (orientation:portrait){
+@container play-stack (min-width:0px){
   .app aside .sidebar-toggle,.app.sidebar-collapsed aside .sidebar-toggle{font-size:14px;grid-column:1/-1;margin:0}
   body.loot-mode #lootSidebar>.panel{margin-top:12px}
   body:not(.loot-mode) .app:not(.sidebar-collapsed)>aside:first-child{
@@ -88,6 +88,8 @@
   .cards .face{margin-bottom:6px}
   .deckgrid{grid-template-columns:repeat(auto-fill,minmax(min(100px,calc((100% - 16px)/3)),1fr))}
   .ordinary-deck summary{padding:10px 0}
+}
+@media(max-width:760px), (orientation:portrait){
   .custom-deck-header,.custom-deck-footer,.custom-deck-body,.deck-card-camera{padding:12px}
   .custom-deck-footer [role=status]{order:-1;flex-basis:100%}
   .custom-deck-footer [role=status]:empty{display:none}
@@ -96,20 +98,20 @@
   .loot-modal-bar h3{min-width:0;overflow-wrap:anywhere}
   #lootModalClose{flex:none}
 }
-@media(max-width:540px){
+@container play-stack (max-width:540px){
   .track-slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .track-slots .step{height:auto}
   #huntPage .drawcard{flex-direction:column}
-  .custom-deck-selectors{grid-template-columns:minmax(0,1fr);gap:8px}
 }
-@media(max-width:375px){
+@media(max-width:540px){.custom-deck-selectors{grid-template-columns:minmax(0,1fr);gap:8px}}
+@container play-stack (max-width:375px){
   .panel-gather-row .gather-card{background-image:none;padding:4px}
   .posrow .poscontrol{grid-template-columns:36px minmax(0,1fr) 36px}
 }
 
 /* The printed board already labels its right end. */
 .starvation-label{display:none}
-@media(max-width:760px), (orientation:portrait){
+@container play-stack (min-width:0px){
   .track-slots .starvation{
     grid-column:1/-1;height:auto;min-height:48px;padding:8px 32px;
     border:1px solid #926545;background:#392921;color:#ffd8ac;text-align:center
