@@ -157,4 +157,48 @@ assert.deepEqual(catalog.faces('knowledge','chosen').map(x=>x.caption),['I 级',
 assert.equal(catalog.faces('knowledge','fortune&Misfortune').length,3);
 assert.equal(catalog.faces('knowledge','sword&ShieldStyle').length,1);
 assert.deepEqual(catalog.faces('knowledge','invasive'),[]);
+// Regression checks from full 636-card visual review.
+const arc=require('../assets/survivor-arc.js');
+assert.match(catalog.describe('fightingArts','actualize'),/使用剑掷完攻击骰后/);
+assert.match(catalog.describe('fightingArts','piercer'),/精确 1：完美一击时/);
+assert.match(catalog.describe('fightingArts','acanthusDoctor'),/并在所有命中部位各增加 1 点护甲/);
+assert.match(catalog.describe('fightingArts','timelessEye'),/失明头部严重损伤/);
+assert.match(catalog.describe('disorders','ergophobia'),/不能获得奋斗点。你不能奋斗。/);
+assert.equal(catalog.title('disorders','delerium'),'Delirium');
+assert.equal(catalog.title('disorders','geraschophobia'),'Gerascophobia');
+assert.equal(catalog.title('fightingArts','freeclimber'),'Freeclimber');
+assert.equal(catalog.title('abilities','theDying'),'The Dying');
+assert.equal(catalog.title('knowledge','callsToArms'),'Call to Arms');
+assert.match(catalog.describe('abilities','leylineWalker'),/没有护甲或配饰时/);
+assert.match(catalog.describe('abilities','constellationStorm'),/额外获得 3 点武器熟练度。你咳出一块凝血/);
+assert.match(catalog.describe('abilities','murderer'),/结算凶杀主义的每个等级前/);
+assert.match(catalog.describe('abilities','privileged'),/信条知识.*雄心主义/);
+assert.match(catalog.describe('abilities','fixated'),/面向范围内/);
+assert.match(catalog.describe('abilities','mastery-axe'),/^斧术大师/);
+assert.match(catalog.describe('abilities','mastery-sword'),/^剑术大师/);
+assert.match(catalog.describe('abilities','mastery-bow'),/^弓术大师/);
+assert.match(catalog.describe('abilities','mastery-grand'),/^大型武器大师/);
+assert.match(catalog.describe('abilities','mastery-whip'),/^鞭术大师/);
+assert.match(catalog.describe('abilities','mastery-katar'),/^拳刃大师/);
+assert.equal(arc.knowledges['fortune&Misfortune'].levels['2'].lumiCost,6);
+assert.equal(arc.knowledges.deconstructiveMind.levels['1'].numRanks,6);
+assert.match(arc.knowledges.legion.levels['1'].condition,/获得「军团战法」/);
+assert.match(arc.knowledges.digestion.levels['1'].description,/花费一次激活机会/);
+assert.match(arc.knowledges.digestion.levels['2'].description,/花费一次激活机会.*永久 \+1 该属性/);
+assert.match(arc.knowledges.herbGrinder.levels['2'].condition,/获得「新鲜的草药」/);
+assert.match(arc.knowledges.meatShield.description,/「移动 & 攻击」行动前.*闪躲/);
+assert.doesNotMatch(arc.knowledges.deathPoet.levels['3'].description,/未失聪/);
+assert.match(arc.knowledges.fingernailDoor.levels['3'].description,/第一次由其他幸存者掷出提灯 10 时/);
+for (const id of arc.knowledgeOrder) {
+  const k=arc.knowledges[id];
+  if (k.levels && k.levels['1'] && Number.isInteger(k.lumiCost) && k.lumiCost>0) {
+    assert.equal(k.levels['1'].lumiCost,k.lumiCost,id);
+  }
+}
+for (const [id,lv] of [['darkness','1'],['hunger','1'],['darkEye','2'],['accuracyTraining','2'],['demagogue','3'],['evasionTraining','2'],['strengthTraining','2'],['highRoller','1'],['highRoller','2'],['potentiaEst','2']]) {
+  assert.doesNotMatch(arc.knowledges[id].levels[lv].description,/永久/,id+'.'+lv);
+}
+for (const id of ['queenOfHands','deathsEdge','rollingDive','stoneArchitect','gamblersGrace','relativity','void','guardingrush']) {
+  assert.doesNotMatch(arc.knowledges[id].description,/永久/,id);
+}
 console.log('Survivor effects OK. 651 rules, 15 weapon tracks, 636 card '+(checkFiles?'files':'references')+'.');
