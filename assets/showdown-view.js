@@ -41,6 +41,13 @@
   let hd=false;try{hd=localStorage.getItem('kdm-rulebook-version')==='hd';}catch(_){}
   return [...((hd&&r.hdFiles)||r.files||[r.file].filter(Boolean))];
  }
+ function rulePagesFor(s){
+  if(typeof s?.display?.rulebookHd==='boolean'){
+   const r=s?.level?.rule||{};
+   return [...((s.display.rulebookHd&&r.hdFiles)||r.files||[r.file].filter(Boolean))];
+  }
+  return rulePages(s?.level);
+ }
  function face(c){
   if(c?.photo)return `<span class="sd-face sd-photo"><img src="${esc(c.photo)}" alt="${esc(c.name)}"></span>`;
   if(c?.localPhoto)return `<span class="sd-face sd-photo sd-local-photo"><img src="${esc(c.file)}" alt="${esc(c.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sd-missing" hidden>${esc(c.name)}<br>本机缺少卡图</span></span>`;
@@ -103,7 +110,7 @@
  // and starting cards — stays exactly where it is, so the table can be played with the
  // rules on screen. It is the map that is traded, never the display.
  function ruleStage(s){
-  const l=s.level||{},pages=rulePages(l),title=l.rule?.title||`${s.boss?.name||''} · ${l.name||''}`;
+  const l=s.level||{},pages=rulePagesFor(s),title=l.rule?.title||`${s.boss?.name||''} · ${l.name||''}`;
   if(!pages.length)return '<div class="sd-rulebook"><p class="sd-rule-note">该等级没有提供规则书原图，请按实体规则书结算。</p></div>';
   return `<div class="sd-rulebook"><div class="sd-rule-pages">${pages.map((file,i)=>`<button class="sd-rule-page" data-sd-rule="${i}" aria-label="放大 ${esc(title)} 规则页 ${i+1}"><img src="${esc(file)}" alt="${esc(title)} 规则页 ${i+1}"></button>`).join('')}</div></div>`;
  }
@@ -191,11 +198,11 @@
  // Warnings are the only thing left under the board, and only when there are any:
  // the map panel stays a clean map, the legend lives with the cards.
  const notes=warning?`<div class="sd-board-notes"><div class="sd-warning">${esc(warning)}</div></div>`:'';
- const legend=`<div class="sd-legend">${showZones(s)?'<span style="--color:#459cff">全部合法狩猎者起始格</span>':''}<span style="--color:#e46563">怪物起始占地</span><span style="--color:#dea94b">固定地形高亮</span></div>`;
+ const inRules=showRulebook(s),pages=inRules?rulePagesFor(s):[];
+ const legend=`<div class="sd-legend">${showZones(s)&&!inRules?'<span style="--color:#459cff">全部合法狩猎者起始格</span><span style="--color:#e46563">怪物起始占地</span><span style="--color:#dea94b">固定地形高亮</span>':''}</div>`;
  // 「显示Boss规则书」 only trades the map for the rule pages: the panel keeps its place,
  // its size and its warnings, and the card column beside it is drawn exactly as it is
  // while the board is up.
- const inRules=showRulebook(s),pages=inRules?rulePages(l):[];
  target.innerHTML=`<div class="sd-layout"><div class="sd-board-wrap"><div class="sd-board-stage">${inRules?ruleStage(s):board(s)}</div>${notes}</div><aside class="sd-card-sidebar" aria-label="决战卡牌"><div class="sd-sidebar-content"><div class="sd-heading"><h2>${esc(s.boss.name)} · ${esc(l.name)}</h2><span>${inRules?'Boss 规则书':'决战布场'}</span></div>${legend}<div class="sd-stats">${Object.entries(l.stats||{}).map(([k,v])=>`<div class="sd-stat">${labels[k]||esc(k)}<b>${esc(v)}</b></div>`).join('')}</div>${gallery}</div></aside></div>`;
  const boardArt=target.querySelector?.('.sd-board image');
  if(boardArt?.addEventListener)boardArt.addEventListener('error',()=>{
@@ -204,8 +211,9 @@
  },{once:true});
  bindCards(target,everyCard,selected,onCardFlip);
  target.querySelectorAll('[data-sd-rule]').forEach(el=>el.onclick=()=>{const file=pages[+el.dataset.sdRule];if(file)modal(`<img src="${esc(file)}" alt="${esc(l.rule?.title||'Boss 规则书')}">`,l.rule?.title||'Boss 规则书');});
- // A rule page the bundle does not carry is dropped instead of left as a broken frame.
- target.querySelectorAll('.sd-rule-page').forEach(frame=>{const img=frame.querySelector('img');if(img)img.onerror=()=>frame.replaceWith(ruleMissing());});
+ // A rule page the bundle does not carry is dropped instead of left as a broken frame,
+ // and once a loaded image reveals its natural aspect ratio, re-run layout().
+ target.querySelectorAll('.sd-rule-page').forEach(frame=>{const img=frame.querySelector('img');if(img){img.onerror=()=>frame.replaceWith(ruleMissing());img.addEventListener?.('load',()=>layout(target),{once:true});}});
  }
  function modal(html,title,actions=''){
   let d=document.getElementById('sdModal');

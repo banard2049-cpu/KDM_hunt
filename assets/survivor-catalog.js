@@ -173,8 +173,16 @@
     let error='';
     if (owned.includes(id)) error='已经拥有这张牌，本次不重复添加。';
     else if (arts) {
-      const arc=settlement?.pillars?.arc===true;
-      if (arc && owned.some(x=>!secret(x))) error='弧光幸存者已拥有普通战斗技艺。';
+      const arc=settlement?.pillars?.arc===true || (!settlement && !!root.KDMSurvivorArc?.hasData?.(person));
+      const isSecret=x=>{
+        const xid=entryId(x);
+        if (secret(xid) || x?.type==='secret') return true;
+        const poolEntry=Array.isArray(settlement?.allFightingArts)
+          ? settlement.allFightingArts.find(e=>entryId(e)===xid)
+          : null;
+        return poolEntry?.type==='secret';
+      };
+      if (arc && list.some(x=>!isSecret(x))) error='弧光幸存者已拥有普通战斗技艺。';
       else if (owned.length>=3) error='已达到随机获得战斗技艺的上限。';
     } else {
       const max=person.abilities.reduce((n,x)=>n+Number(entryId(x)==='disorderly')-Number(entryId(x)==='theAdventurer'),3);

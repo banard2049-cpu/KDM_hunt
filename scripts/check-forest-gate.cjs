@@ -18,7 +18,9 @@ for(const version of ['standard','hd']){
   const markup=ctx.cardMarkup(card,true);
   assert.ok(markup.includes('森林想要它想要的'));
   assert.ok(markup.includes('测试大门'));
-  for(const [,asset] of markup.matchAll(/src="\/([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,asset)));
+  const assets=[...markup.matchAll(/src="\/?([^"]+)"/g)];
+  assert.ok(assets.length>0);
+  for(const [,asset] of assets)assert.ok(fs.existsSync(path.join(root,asset)));
   assert.ok(!ctx.cardMarkup(card).includes('forest-gate-resolve'),'History keeps its card thumbnail');
   assert.ok(!ctx.cardMarkup(ctx.drawCardFor('L'),true).includes('forest-gate-resolve'),'Labyrinth is unchanged');
 }

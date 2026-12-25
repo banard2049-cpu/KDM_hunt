@@ -306,7 +306,7 @@
       "sourDeath":["TTS","assets/survivors/abilities-sourDeath.webp"],
       "spec-axe":["TTS","assets/survivors/abilities-spec-axe.webp"],
       "spec-bow":["TTS","assets/survivors/abilities-spec-bow.webp"],
-      "spec-cleaver":["TTS","assets/survivors/abilities-spec-cleaver.webp"],
+      "spec-cleaver":["KDS","assets/survivors/abilities-spec-cleaver.webp"],
       "spec-club":["TTS","assets/survivors/abilities-spec-club.webp"],
       "spec-dagger":["TTS","assets/survivors/abilities-spec-dagger.webp"],
       "spec-fistandtooth":["TTS","assets/survivors/abilities-spec-fistandtooth.webp"],

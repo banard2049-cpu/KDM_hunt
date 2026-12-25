@@ -355,6 +355,10 @@
         listener=await plugin.addListener('packet',p=>{if(p.token===token)deliver(p);});
         if (stopped) return listener.remove();
         await plugin.start({host,token});
+        if (stopped) {
+          plugin.stop({token}).catch(()=>{});
+          listener.remove();
+        }
         return;
       }
       const res=await post('stream',{host},abort.signal);

@@ -91,7 +91,7 @@
   const inlineActions=new Set([...Object.keys(core.fields),'setArmor','setStat','setTempStat','setAffinity',
     'increaseAllArmor','decreaseAllArmor','resetArmor','toggleWound','toggleBrainInjury','toggleReroll',
     'toggleCanSpendSurvival','setCanGainSurvival','setCanGainInsanity','setSurvivalAction',
-    'setWeaponProficiencyEarned','toggleSkipNextHunt','editNote',
+    'setWeaponProficiencyEarned','editNote',
     'setPhilosophyRank','setPhilosophyDivergent','setKnowledgeRank']);
   function isTenetKnowledge(id,knowledgeId) {
     const person=party?.people.get(String(id));
@@ -208,7 +208,7 @@
     clearTimeout(reloadTimer);
     reloadTimer=null;
     checking=false;
-    if (pending || queued.size || waiting.length) {
+    if (pending || queue.length) {
       if (pending) clearTimeout(pending.timeout);
       cancelWrites();
       pending?.reject?.(Error(pending.phase?'回执中断，请在主机核对加成。':'入库回执中断，请先核对 Scribe 库存。'));
@@ -275,19 +275,25 @@
         const quiet=live&&same;
         if (!same) {
           detail.close();
-          queued.clear();
-          waiting.length=0;
+          queue.length=0;
           filter=[...next.people.values()].some(p=>p.departing && !p.dead)?'out':'alive';
           $('scFind').value='';
           rows.scrollLeft=rows.scrollTop=0;
         }
         const snapshot=quiet?core.mergeSnapshot(party,next):null;
         if (!quiet) party=next;
-        for (const edit of queued.values()) {
+        // Prune queued edits targeting survivors that died or were deleted on host.
+        for (let i=queue.length-1; i>=0; i--) {
+          const target=party.people.get(String(queue[i].payload.id));
+          if (!target || target.dead) queue.splice(i,1);
+        }
+        for (const edit of queue) {
+          if (!edit.key) break;
           const target=party.people.get(String(edit.payload.id));
           if (target) {
             const {action,args}=edit.change;
             edit.undo={...edit.change,args:[...args.slice(0,-1),num(previousValue(target,action,edit.payload.values[0]))]};
+            edit.applied=true;
             core.apply(party,edit.change);
           }
         }
@@ -297,6 +303,7 @@
         retries=0;
         staleBridge=!window.Capacitor?.isNativePlatform?.() && packet.bridge!==core.BRIDGE
           ? '检测到旧版后台仍在运行：弧光等新修改会被拒绝并跳回。请关闭所有旧的 KDM Hunt 黑色命令行窗口，再重新运行 start.bat。' : '';
+        const hadAsyncReader=!!(readingStock || readingPhase);
         readingStock?.resolve(party.settlement);
         readingStock=null;
         clearTimeout(readingPhase?.timeout);
@@ -307,7 +314,8 @@
         window.KDMScribePhases.sync(host,party.settlement);
         updated(snapshot);
         showIssue();
-        flushQueue();
+        if (hadAsyncReader) queueMicrotask(flushQueue);
+        else flushQueue();
         return;
       }
       case 'ack': {
@@ -316,11 +324,11 @@
         if (pending.inventory || pending.phase) {
           pending.resolve();
           pending=null;
-          flushQueue();
+          queueMicrotask(flushQueue);
           return busyState();
         }
-        const {change,conflict,key}=pending;
-        if (conflict || !key && core.apply(party,change)==='reload') {
+        const {change,conflict,applied}=pending;
+        if (conflict || !applied && core.apply(party,change)==='reload') {
           start();
           notice.textContent='角色同时被修改，正在核对主机数据…';
           return;
@@ -333,7 +341,7 @@
         }
         if (needsSnapshot(change.action)) reloadSoon();
         flushQueue();
-        return updated(key?{confirmed:true}:changes(change));
+        return updated(applied?{confirmed:true}:changes(change));
       }
       case 'action': {
         if (!live) return;
@@ -344,7 +352,7 @@
         if (result==='ignore') return;
         if (result==='reload') return reloadSoon();
         if (needsSnapshot(packet.action)) reloadSoon();
-        if (pending?.change && (key ? (key===pending.key || queued.has(key)) :
+        if (pending?.change && (key ? (key===pending.key || queue.some(e=>e.key===key)) :
             packet.reducer===pending.change.reducer && packet.action===pending.change.action
             && (packet.reducer==='settlementReducer'||String(packet.args[1])===pending.change.args[1]))) pending.conflict=true;
         updated(changes(packet));
@@ -386,6 +394,8 @@
       });
     },
     write(action,values) {
+      if (local || !live || !connection || checking || pending)
+        return Promise.reject(Error('请核对 Scribe 连接状态。'));
       return new Promise((resolve,reject)=>{
         const number=++seq;
         const failed=()=>{if(pending?.number===number) start();};
@@ -428,19 +438,20 @@
   const needsSnapshot=action=>/^(add|remove|changeWeapon|increaseWeapon|decreaseWeapon|toggleRetired|toggleDeparting|setXp|setCourage|setUnderstanding|setLoadout|resetArmor|setHasReroll|setSurvivorSurvivalLimit|setBleedingLimit)/.test(action)
     || action==='setPhilosophy' || action==='clearPhilosophy' || action==='setTenet'
     || action==='setKnowledgeLevel';
-  // Only absolute numeric writes can supersede one another. The queue belongs
-  // to this socket and is discarded on disconnect, timeout or a competing edit.
-  const queued=new Map(), waiting=[];
-  function flushQueue() {
-    if (pending || checking || !live) return;
-    const next=queued.values().next().value;
-    if (next) {
-      queued.delete(next.key);
-      transmit(next);
-      return;
+  // Single FIFO queue preserves strict ordering across numeric and non-numeric
+  // edits while still coalescing consecutive numeric edits on the same slot.
+  const queue=[];
+  function findCoalescable(key) {
+    for (let i=queue.length-1; i>=0; i--) {
+      if (!queue[i].key) return -1;
+      if (queue[i].key===key) return i;
     }
-    if (waiting.length) {
-      transmit(waiting.shift());
+    return -1;
+  }
+  function flushQueue() {
+    if (pending || checking || !live || readingStock || readingPhase) return;
+    if (queue.length) {
+      transmit(queue.shift());
       return;
     }
     if (notice.textContent.startsWith('等待主机确认'))
@@ -467,20 +478,25 @@
     return p[core.fields[action]];
   }
   function cancelWrites() {
-    for(const edit of [...queued.values(),pending]) {
+    for(const edit of [...queue.slice().reverse(),pending]) {
       if(edit?.undo) core.apply(party,edit.undo);
     }
-    queued.clear();
-    waiting.length=0;
+    queue.length=0;
   }
   function writeNumber(p,change,values,key) {
     const {action,args}=change;
+    const prevIdx=findCoalescable(key);
     const undo={...change,args:[...args.slice(0,-1),num(previousValue(p,action,values[0]))]};
-    const edit={change,key,undo:queued.get(key)?.undo||undo,payload:{id:p.id,action,values}};
-    if(core.apply(party,change)!=='changed') return false;
-    render(changes(change));
-    if(pending||checking) queued.set(key,edit);
-    else transmit(edit);
+    const behindBarrier=queue.some(e=>!e.key);
+    const edit={change,key,applied:!behindBarrier,undo:(prevIdx>=0?queue[prevIdx].undo:null)||(!behindBarrier?undo:null),payload:{id:p.id,action,values}};
+    if(!behindBarrier) {
+      if(core.apply(party,change)!=='changed') return false;
+      render(changes(change));
+    }
+    if(pending||checking||queue.length) {
+      if(prevIdx>=0) queue[prevIdx]=edit;
+      else queue.push(edit);
+    } else transmit(edit);
     return true;
   }
   function send(target,action,values=[]) {
@@ -512,8 +528,8 @@
     const key=slot(change);
     if(key) return writeNumber(p,change,values,key);
     const edit={change,payload:{id:p.id,action,values}};
-    if(pending || checking || queued.size) {
-      waiting.push(edit);
+    if(pending || checking || queue.length) {
+      queue.push(edit);
       notice.textContent='等待主机确认上一项修改，已排队发送…';
       return true;
     }
@@ -636,14 +652,17 @@
     quick.append(growth,view('状态','state'),view('装备','gear'),view('档案','notes'));
     const more=node('div','sc-more');
     if (arc && arc.visible(p,party?.settlement,local)) {
-      const kEntries=arc.knowledgeEntries(p,local?null:party?.settlement)
-        .map(e=>e.levelLabel+(e.numRanks?' ('+e.rank+'/'+e.numRanks+')':''));
-      const kb=view('知识','traits');
-      const kSummary=kEntries.join('、')||(p.dead?'—':'＋');
-      kb.title='知识 · '+kSummary;
-      const kHead=node('b','','知识');
-      if (kEntries.length>1) kHead.dataset.count=kEntries.length;
-      kb.replaceChildren(kHead,node('span','',kSummary));
+      const kb=view('知识','traits'), kHead=node('b','','知识'), kSpan=node('span','');
+      kb.replaceChildren(kHead,kSpan);
+      bind(kb,()=>{
+        const kEntries=arc.knowledgeEntries(p,local?null:party?.settlement)
+          .map(e=>e.levelLabel+(e.numRanks?' ('+e.rank+'/'+e.numRanks+')':''));
+        const kSummary=kEntries.join('、')||(p.dead?'—':'＋');
+        kb.title='知识 · '+kSummary;
+        if (kEntries.length>1) kHead.dataset.count=kEntries.length;
+        else delete kHead.dataset.count;
+        if (kSpan.textContent!==kSummary) kSpan.textContent=kSummary;
+      });
       kb.onclick=()=>detail.open(p,'traits','knowledge');
       more.append(kb);
     }

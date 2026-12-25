@@ -148,7 +148,17 @@
   return s;
  }
  function snapshot(data,s){validate(data,s);const {boss,level}=context(data,s),catalog=cardIndex(data,s),random=s.random.map(c=>copy(catalog.get(c.id))),terrainCards=[...level.fixed,...level.unfixed,...level.special.filter(t=>t.card),...random.filter(c=>!c.photoId).map(c=>({name:c.name,card:c.card}))];
-  const terrainStart=terrainCards.flatMap(c=>Object.values(data.terrain[c.name]?.starting||{})).map(name=>Object.values(data.cards).find(c=>c.name===name)||{name,missing:true});
+  const seenStart=new Set((level.starting||[]).map(c=>c?.id||c?.name).filter(Boolean));
+  const terrainStart=[];
+  for(const c of terrainCards){
+   for(const name of Object.values(data.terrain[c.name]?.starting||{})){
+    const card=Object.values(data.cards).find(x=>x.name===name)||{name,missing:true};
+    const key=card.id||card.name;
+    if(seenStart.has(key))continue;
+    seenStart.add(key);
+    terrainStart.push(card);
+   }
+  }
   // The initial-position highlight (start squares, monster footprint and pinned
   // terrain) is on unless the host presses 隐藏初始位置, so the snapshot carries
   // `showStart` — defaulting to true, which is also what older battles get.

@@ -1,5 +1,7 @@
 """Read-only LAN display on a fixed short path; controller writes are loopback-only."""
 import json
+import mimetypes
+import re
 import socket
 import threading
 from pathlib import Path
@@ -10,6 +12,47 @@ from urllib.parse import urlsplit, unquote
 # stays loopback-only (server.py rejects non-loopback writes).
 DISPLAY_PATH = '/d/'
 DISPLAY_ROOTS = ('d', 'display')
+_ASSET_KEYS = frozenset(('file', 'activeFile', 'image', 'mapImage'))
+_ASSET_LIST_KEYS = frozenset(('files', 'hdFiles'))
+_BAD_PATH = re.compile(r"""[\x00-\x1f"'()\\]""")
+_MIME_TYPES = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.svg': 'image/svg+xml',
+}
+
+
+def _valid_asset_path(v):
+    return (isinstance(v, str) and v.startswith('assets/')
+            and '..' not in v.split('/') and not _BAD_PATH.search(v))
+
+
+def _lan_ips():
+    ips = set()
+    try:
+        for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = item[4][0]
+            if not ip.startswith('127.') and not ip.startswith('169.254.'):
+                ips.add(ip)
+    except OSError:
+        pass
+    # Fallback probe that does not send packets: reliably finds the primary LAN IP on macOS/Linux.
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(('10.255.255.255', 1))
+            ip = s.getsockname()[0]
+            if ip and not ip.startswith('127.') and not ip.startswith('169.254.'):
+                ips.add(ip)
+    except OSError:
+        pass
+    return sorted(ips)
+
 
 class ShowdownHost:
     def __init__(self, root, port):
@@ -20,16 +63,12 @@ class ShowdownHost:
     def control(self, action, payload):
         with self.lock:
             if action in ('start', 'status'):
+                if action == 'status' and not self.active:
+                    return {'active': False, 'urls': []}
+                ips = _lan_ips()
                 if action == 'start':
                     self.active, self.snapshot = True, None
-                elif not self.active:
-                    return {'active': False, 'urls': []}
-                ips = set()
-                for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
-                    ip = item[4][0]
-                    if not ip.startswith('127.'):
-                        ips.add(ip)
-                return {'active': True, 'urls': [f'http://{ip}:{self.port}{DISPLAY_PATH}' for ip in sorted(ips)]}
+                return {'active': True, 'urls': [f'http://{ip}:{self.port}{DISPLAY_PATH}' for ip in ips]}
             if action == 'stop':
                 self.active, self.snapshot = False, None
                 return {'ok': True}
@@ -37,17 +76,23 @@ class ShowdownHost:
                 if not self.active:
                     raise ValueError('Sharing is not active')
                 s = payload.get('snapshot')
-                if not isinstance(s, dict) or s.get('schemaVersion') != 1 or not isinstance(s.get('revision'), int) or not isinstance(s.get('battleId'), str):
+                rev = s.get('revision') if isinstance(s, dict) else None
+                if (not isinstance(s, dict) or s.get('schemaVersion') != 1
+                        or type(rev) is not int or not isinstance(s.get('battleId'), str)):
                     raise ValueError('Invalid snapshot')
                 # Images must be local assets: disallow URLs/HTML injected as paths.
                 def check(value):
                     if isinstance(value, dict):
                         for k, v in value.items():
-                            if k == 'file' and isinstance(v, str) and v.startswith('assets/') and ('..' in v or '\\' in v):
+                            if k in _ASSET_KEYS and v is not None and not _valid_asset_path(v):
                                 raise ValueError('Invalid asset path')
+                            if k in _ASSET_LIST_KEYS and v is not None:
+                                if not isinstance(v, list) or any(not _valid_asset_path(x) for x in v):
+                                    raise ValueError('Invalid asset path')
                             check(v)
                     elif isinstance(value, list):
-                        for v in value: check(v)
+                        for v in value:
+                            check(v)
                 check(s)
                 self.snapshot = s
                 return {'ok': True}
@@ -63,18 +108,18 @@ class ShowdownHost:
         segments = parts[2:]
         if parts[1] == 'display' and segments:
             segments = segments[1:]
+        rest = '/'.join(segments)
         with self.lock:
             if not self.active:
                 return None
-            rest = '/'.join(segments)
             if rest == 'state':
-                return ('application/json', json.dumps(self.snapshot, ensure_ascii=False).encode('utf-8'))
-            if not rest:
-                rest = 'assets/showdown-viewer.html'
-            if not rest.startswith('assets/') or '\\' in rest or '..' in rest.split('/'):
-                return None
-            file = (self.root / rest).resolve()
-            if not file.is_relative_to(self.root / 'assets') or not file.is_file():
-                return None
-            import mimetypes
-            return (mimetypes.guess_type(file.name)[0] or 'application/octet-stream', file.read_bytes())
+                return ('application/json; charset=utf-8', json.dumps(self.snapshot, ensure_ascii=False).encode('utf-8'))
+        if not rest:
+            rest = 'assets/showdown-viewer.html'
+        if not rest.startswith('assets/') or '\\' in rest or '..' in rest.split('/'):
+            return None
+        file = (self.root / rest).resolve()
+        if not file.is_relative_to(self.root / 'assets') or not file.is_file():
+            return None
+        mime = _MIME_TYPES.get(file.suffix.lower()) or mimetypes.guess_type(file.name)[0] or 'application/octet-stream'
+        return (mime, file.read_bytes())

@@ -24,7 +24,7 @@
       const keys=new Set([...Object.keys(p.survivalActions||{}),...Object.keys(flags)]);
       const survivalActions=Object.fromEntries([...keys].filter(validKey).map(k=>[k,!!flags[k]]));
       const down=previous?.knockedDown;
-      rows.push([p.id,{activated:!!previous?.activated,knockedDown:Number.isInteger(down)&&down>0?down:false,survivalActions}]);
+      rows.push([p.id,{activated:!!previous?.activated,knockedDown:Number.isInteger(down)&&down>=1&&down<=data.round?down:false,survivalActions}]);
     }
     data.survivors=Object.fromEntries(rows);
     return data;

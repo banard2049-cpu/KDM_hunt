@@ -64,7 +64,9 @@ class Handler(SimpleHTTPRequestHandler):
         # `/d/` is the short second-screen link; `/display/` still serves links
         # handed out before the shortening.
         route = self.path.split('?', 1)[0]
-        if route in ('/d', '/d/') or self.path.startswith('/d/') or self.path.startswith('/display/'):
+        if route == '/d' or (route.startswith('/display/') and route.count('/') == 2):
+            self.send_response(302); self.send_header('Location', route + '/'); self.send_header('Content-Length', '0'); self.end_headers(); return
+        if route == '/d/' or self.path.startswith('/d/') or self.path.startswith('/display/'):
             result = self.server.showdown.get(self.path)
             if not result: self.send_error(404); return
             content_type, raw = result
@@ -88,8 +90,8 @@ class Handler(SimpleHTTPRequestHandler):
         origin = self.headers.get('Origin')
         if origin and origin != 'http://' + self.headers.get('Host', ''):
             self.send_error(403); return
-        host = self.headers.get('Host','').split(':')[0]
-        if host not in ('127.0.0.1','localhost','[::1]'):
+        host = urllib.parse.urlsplit('http://' + self.headers.get('Host', '')).hostname or ''
+        if host not in ('127.0.0.1','localhost','::1'):
             self.send_error(403); return
         if self.path == '/api/scribe/stream':
             return bridge().stream(self)
@@ -106,8 +108,19 @@ class Handler(SimpleHTTPRequestHandler):
             except (ValueError,TypeError): self.send_error(400)
             return
         if self.path != "/api/save": self.send_error(404); return
-        n = int(self.headers.get("Content-Length", "0")); body = self.rfile.read(n)
-        obj = json.loads(body); sid = obj.get("id", "current"); safe = "".join(c for c in sid if c.isalnum() or c in "-_ ").strip() or "current"
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+            if n <= 0 or n > 2_000_000: self.send_error(413 if n > 2_000_000 else 400); return
+            body = self.rfile.read(n)
+            obj = json.loads(body)
+            if not isinstance(obj, dict): raise ValueError("expected object")
+            sid = obj.get("id", "current")
+            if not isinstance(sid, str): raise ValueError("invalid id")
+            safe = ("".join(c for c in sid if c.isalnum() or c in "-_ ").strip() or "current")[:80]
+            if safe.upper() in ("CON","PRN","AUX","NUL","COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9","LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"):
+                safe = "_" + safe
+        except (ValueError, TypeError):
+            self.send_error(400); return
         (DIST / "saves").mkdir(exist_ok=True); (DIST / "saves" / f"{safe}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
         self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
 if __name__ == "__main__":

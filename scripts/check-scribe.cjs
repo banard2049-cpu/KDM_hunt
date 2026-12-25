@@ -349,6 +349,60 @@ async function checkPhases() {
   assert.equal(actions.length,5);
   for(const action of ['setCurrentShowdown','setSettlementDeparting','setSettlementArrived'])
     assert.equal(s.apply(group,{reducer:'settlementReducer',action,args:['village',true]}),'reload');
-  console.log('Scribe phase queue, readback, duplicate guards and host changes passed.');
+  // Regression: customArc.knowledge (singular), multi-level formatLevelLine, round knockedDown clamp,
+  // local Arc fighting art draw cap, and loot undo/chosen persistence.
+  const arc=require('../assets/survivor-arc.js');
+  const customSt={
+    pillars:{arc:true},
+    customArc:{knowledge:{customRune:{
+      zh:'自定义符文',title:'Custom Rune',
+      levels:{'1':{description:'一级效果',lumiCost:1,numRanks:2,condition:'命中一次'},'2':{description:'二级效果',lumiCost:2}}
+    }}}
+  };
+  assert.equal(arc.knowledgeMeta('customRune',customSt).zh,'自定义符文');
+  assert.ok(arc.knowledgeOptions({},customSt,false).includes('customRune'));
+  const descAll=arc.knowledgeDescribe('customRune',null,customSt);
+  assert.match(descAll,/I 级/);
+  assert.match(descAll,/满奉行晋升：自定义符文 II/);
+
+  const roundMod=require('../assets/scribe-round.js');
+  const roundParty={
+    settlement:{showdownRoundTracking:{round:2,monster:{activated:false,knockedDown:false},survivors:{
+      '1':{activated:false,knockedDown:9,survivalActions:{}},
+      '2':{activated:false,knockedDown:0,survivalActions:{}},
+      '3':{activated:false,knockedDown:2,survivalActions:{}}
+    }}},
+    people:new Map([
+      ['1',{id:'1',departing:true,dead:false,survivalActions:{}}],
+      ['2',{id:'2',departing:true,dead:false,survivalActions:{}}],
+      ['3',{id:'3',departing:true,dead:false,survivalActions:{}}]
+    ])
+  };
+  const rs=roundMod.state(roundParty);
+  assert.equal(rs.survivors['1'].knockedDown,false,'knockedDown > round must be cleared');
+  assert.equal(rs.survivors['2'].knockedDown,false,'knockedDown < 1 must be cleared');
+  assert.equal(rs.survivors['3'].knockedDown,2);
+
+  globalThis.KDMSurvivorArc=arc;
+  const catalog=require('../assets/survivor-catalog.js');
+  const localArcSurvivor={fightingArts:['clutchFighter'],abilities:[],philosophy:{name:'lanternism',rank:1}};
+  const faDraw=catalog.draw('fightingArts',localArcSurvivor,null,x=>typeof x==='string'?x:x.id,()=>0);
+  assert.match(faDraw.error,/弧光幸存者已拥有普通战斗技艺/);
+
+  const lootData=require('../data/loot.json');
+  const lootEngine=require('../assets/loot-engine.js');
+  const rollBoss=lootData.bosses.find(b=>b.levels.some(l=>l.reward?.steps?.some(st=>st.op==='roll')));
+  const rollLevel=rollBoss.levels.find(l=>l.reward?.steps?.some(st=>st.op==='roll'));
+  let lb=lootEngine.create(lootData,rollBoss.id,rollLevel.id,'test-undo-roll','manual');
+  lb=lootEngine.draw(lootData,lb,rollBoss.basicDeck,1,()=>0);
+  const reqInputs={};
+  for(const inp of rollLevel.reward.inputs||[]) reqInputs[inp.key]=inp.type==='boolean'?true:inp.type==='deck'?rollBoss.resourceDeck:inp.type==='card'?lootEngine.available(lootData,lb,inp.deck)[0]:1;
+  lb=lootEngine.prepare(lootData,lb,reqInputs,()=>0.5);
+  assert.ok(lb.pending?.rolls?.length>0);
+  const rolledBefore=JSON.stringify(lb.pending.rolls);
+  lb=lootEngine.undo(lb);
+  assert.equal(JSON.stringify(lb.pending?.rolls),rolledBefore,'undo must never wipe persisted pending dice rolls');
+
+  console.log('Scribe phase queue, readback, duplicate guards, arc/round/loot regressions and host changes passed.');
 }
 checkPhases().catch(error=>{console.error(error);process.exitCode=1;});

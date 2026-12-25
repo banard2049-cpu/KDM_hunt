@@ -14,7 +14,7 @@ aside .sidebar-toggle{width:100%;margin-bottom:12px;text-align:left}
    cells are non-uniform (a decorative medallion splits the middle), so
    each cell is placed absolutely from a measured [left%,width%] table rather
    than an even grid. Interior of the cells spans most of the board height. */
-.track-board{position:relative;width:100%;aspect-ratio:3380/606;background:url('/assets/board/hunt-board.png') center/100% 100% no-repeat;margin:12px 0 18px;min-height:180px}
+.track-board{position:relative;width:100%;aspect-ratio:3380/606;background:url('assets/board/hunt-board.png') center/100% 100% no-repeat;margin:12px 0 18px;min-height:180px}
 .track-slots{position:absolute;left:0;right:0;top:0;bottom:0}
 .step{position:absolute;top:41%;height:42%;display:grid;place-items:center;border:2px solid transparent;border-radius:6px;color:#f9ecd2;font-size:15px;font-weight:600;text-shadow:0 2px 3px #2d1b0d;box-sizing:border-box}
 .step .track-card-back,.step .track-card-face{position:absolute;top:20%;left:0;width:100%;height:auto;aspect-ratio:.645/1;transform:translateY(-50%);border:1px solid rgba(241,220,171,.85);border-radius:4px;background-color:#75664f;background-repeat:no-repeat;background-position:center;background-size:cover;box-sizing:border-box;box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 0 0 2px rgba(49,35,22,.5);z-index:0}
@@ -23,7 +23,7 @@ aside .sidebar-toggle{width:100%;margin-bottom:12px;text-align:left}
 .step .track-symbol{position:relative;z-index:1;font-size:0;width:0;height:0;overflow:hidden}
 .step .overlay-card{position:absolute;top:20%;left:0;width:100%;height:auto;aspect-ratio:512/791;transform:translateY(-50%);z-index:1;pointer-events:none;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.1;padding:0;box-sizing:border-box;border-radius:4px;color:#1b1310;text-shadow:none;border:1px solid #f5d49a;background:#e7c27d;box-shadow:0 2px 5px #000;overflow:hidden}
 .step .overlay-card.herb{background:#9dcc8b}.step .overlay-card.ore{background:#aeb8c7}.step .overlay-card.sky{background:#8fc4e8}
-.gather-card{background-size:36px 52px;background-repeat:no-repeat;background-position:6px center;padding-left:48px;font-weight:600}.gather-card.herb{background-image:url('/assets/cards/herb-gathering-face.png')}.gather-card.ore{background-image:url('/assets/cards/mineral-gathering-face.png')}.gather-card.sky{background-image:url('/assets/cards/sky-fishing-face.png')}
+.gather-card{background-size:36px 52px;background-repeat:no-repeat;background-position:6px center;padding-left:48px;font-weight:600}.gather-card.herb{background-image:url('assets/cards/herb-gathering-face.png')}.gather-card.ore{background-image:url('assets/cards/mineral-gathering-face.png')}.gather-card.sky{background-image:url('assets/cards/sky-fishing-face.png')}
 .step small{position:absolute;top:2px;left:5px;font-size:10px;font-weight:400;color:#e6d5b8;opacity:.85;z-index:3}
 .step.done{background:rgba(30,22,18,.34)}
 .step.event-m{color:#ffb083}.step.event-h{color:#f7e0a5}.step.event-o{color:#d7d2c3}
@@ -440,7 +440,7 @@ const EVENT_CLASS={M:'event-m',H:'event-h',O:'event-o',F:'event-f',L:'event-l',A
 const SPECIAL_RULEBOOK={A:'哲学规则书：Arc Hunt Events 1–5、6–10',S:'哲学规则书：Scout Hunt Events 1–4、5–10'};
 const SPECIAL_RULE_TEXT={A:'将此卡视为弧光幸存者狩猎事件。掷 1d10，并根据结果查阅《赌博者宝箱》规则书中的 Arc Hunt Events 1–5 或 Arc Hunt Events 6–10 事件表。',S:'将此卡视为侦察者狩猎事件。掷 1d10，并根据结果查阅《赌博者宝箱》规则书中的 Scout Hunt Events 1–4 或 Scout Hunt Events 5–10 事件表。'};
 const SPECIAL_RULE_PAGES={A:['assets/cards/philosophy-rulebook-arc-108.png','assets/cards/philosophy-rulebook-arc-109.png'],S:['assets/cards/philosophy-rulebook-scout-106.png','assets/cards/philosophy-rulebook-scout-107.png']};
-let rulebookVersion=localStorage.getItem('kdm-rulebook-version')||'standard';
+let rulebookVersion=(()=>{try{return localStorage.getItem('kdm-rulebook-version')||'standard'}catch(_){return 'standard'}})();
 let randomEventState=null,huntEvents={};
 // Cell layout follows the cropped board's printed dividers. Start and
 // Starvation occupy the wider side panels; the 11 hunt spaces between them are
@@ -516,7 +516,7 @@ function backStyle(sym){
   else if(sym==='L')ref=HD.shared.labyrinthBack||HD.shared.huntBack;
   else ref=HD.shared.huntBack;
   if(ref){let sh=HD.backs?.[ref.sheet];if(sh){let w=sh.w||1,h=sh.h||1;let bx=w>1?(ref.col*100/(w-1)):0,by=h>1?(ref.row*100/(h-1)):0;return `background-image:url('${sh.file}');background-size:${w*100}% ${h*100}%;background-position:${bx}% ${by}%`}}
-  return "background-image:url('/assets/cards/hunt-events.png');filter:brightness(.38) saturate(.7)";
+  return "background-image:url('assets/cards/hunt-events.png');filter:brightness(.38) saturate(.7)";
 }
 // Resolve the card reference to draw for a given track symbol.
 function huntEventsDeckName(monster){
@@ -657,7 +657,7 @@ function renderRandomEvent(){
 }
 function rollRandomEvent(){
   randomEventState=generateRandomEvent();
-  localStorage.setItem('kdm-random-event',JSON.stringify(randomEventState));
+  try{localStorage.setItem('kdm-random-event',JSON.stringify(randomEventState));}catch(_){}
   renderRandomEvent();
   const roll=randomEventState.roll;
   log(`随机事件：掷出 ${roll}（${huntEvents[roll]?.title||'未匹配'}）`);
@@ -770,7 +770,7 @@ function advance(){
   let c=currentExtra.length?currentExtra.pop():null;
   // Gather cards cover the original hunt card. Once the gather stack is
   // exhausted, resolve that underlying card in place before advancing.
-  let basePending=S.partyPos>0&&!S.drawn.some(e=>e.step===S.partyPos&&!e.gather&&!e.encounter);
+  let basePending=S.partyPos>0&&S.partyPos<S.monsterPos&&S.partyPos!==(S.partyStart??0)&&!S.drawn.some(e=>e.step===S.partyPos&&!e.gather&&!e.encounter);
   if(!c&&basePending){
     resolveHuntSpace(nextPos);
     render();autosave();return;
@@ -827,7 +827,7 @@ function drawCardFor(sym){
   return HD.shared.hunt?Object.assign({source:'H'},HD.shared.hunt):null; // H and others
 }
 function forestGateMarkup(){
-  const page='/assets/cards/flower-knight-forest-gate-rulebook.jpg';
+  const page='assets/cards/flower-knight-forest-gate-rulebook.jpg';
   return `<div class="special-rule-resolve forest-gate-resolve" style="width:100%;min-width:0">
     <div style="margin-bottom:8px"><b>森林之门 · 森林想要它想要的</b></div>
     <p class="muted">在此停下并结算本事件，替代黑暗来袭。按下方规则书“测试大门”掷骰并处理结果。</p>
@@ -841,14 +841,14 @@ function cardMarkup(c,big=false){
   if(c.source==='F' && big)return forestGateMarkup();
   if(c.source==='O' && big && rulebookVersion==='hd')return `<div class="special-rule-resolve"><div class="muted" style="margin-bottom:6px">无尽黑暗（高清）</div><img src="assets/cards/rulebook-hd/darkness.jpg" alt="无尽黑暗规则" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px"></div>`;
   if(c.source==='G' && big){let rule=(rulebookVersion==='hd'&&((c.cls&&GATHER_CARDS[c.cls]||{}).hdRulebook||c.hdRulebook))||c.rulebook||(c.cls&&GATHER_CARDS[c.cls]||{}).rulebook;return `<div class="gather-resolve"><div class="gather-face"><img src="${c.image}" alt="${c.name}"></div>${rule?`<div class="gather-rules"><img src="${rule}" alt="${c.name}规则书说明"></div>`:''}</div>`}
-  if(c.source==='G') return `<div class="overlay-card ${c.cls||''}" style="position:relative;inset:auto;width:100%;height:auto;min-height:0" title="${c.name}"><img src="/${c.image||''}" alt="${c.name}" style="display:block;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.72);color:#fff;padding:2px 4px;border-radius:3px">${c.name}</span></div>`;
+  if(c.source==='G') return `<div class="overlay-card ${c.cls||''}" style="position:relative;inset:auto;width:100%;height:auto;min-height:0" title="${c.name}"><img src="${c.image||''}" alt="${c.name}" style="display:block;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:3px;right:3px;bottom:3px;background:rgba(0,0,0,.72);color:#fff;padding:2px 4px;border-radius:3px">${c.name}</span></div>`;
   const face=c.photoId
     ?`<button type="button" class="${faceClass(c,big)}" style="${faceStyle(c)}" data-hunt-photo="${escapeHuntText(c.photoId)}" data-card-name="${escapeHuntText(c.name)}" aria-label="查看${escapeHuntText(c.name)}的卡牌照片"></button>`
     :`<div class="${faceClass(c,big)}" style="${faceStyle(c)}"></div>`;
   // Arc Survivor and Scout hunt cards carry their complete settlement/rulebook
   // instructions on the card face; expose that explicitly in the resolution
   // area so the player knows the displayed card is the rules reference.
-  if(big&&(c.source==='A'||c.source==='S'))return `<div class="special-rule-resolve"><div class="muted" style="margin-bottom:6px">${SPECIAL_RULEBOOK[c.source]}</div><div class="rule-text" style="margin-bottom:8px">${SPECIAL_RULE_TEXT[c.source]}</div>${face}<div class="rulebook-pages">${SPECIAL_RULE_PAGES[c.source].map((p,i)=>`<img src="/${p}" alt="${c.name}规则书第${i+1}页" style="display:block;width:100%;height:auto;margin-top:8px;border:1px solid var(--line);border-radius:6px">`).join('')}</div></div>`;
+  if(big&&(c.source==='A'||c.source==='S'))return `<div class="special-rule-resolve"><div class="muted" style="margin-bottom:6px">${SPECIAL_RULEBOOK[c.source]}</div><div class="rule-text" style="margin-bottom:8px">${SPECIAL_RULE_TEXT[c.source]}</div>${face}<div class="rulebook-pages">${SPECIAL_RULE_PAGES[c.source].map((p,i)=>`<img src="${p}" alt="${c.name}规则书第${i+1}页" style="display:block;width:100%;height:auto;margin-top:8px;border:1px solid var(--line);border-radius:6px">`).join('')}</div></div>`;
   return face;
 }
 
@@ -856,6 +856,7 @@ function render(){
   if(!S){return}
   if($('#addArcSurvivor'))$('#addArcSurvivor').checked=!!S.addArcSurvivor;
   if($('#addScout'))$('#addScout').checked=!!S.addScout;
+  const noteEl=$('#note');if(noteEl&&document.activeElement!==noteEl)noteEl.value=S.note||'';
   const n=STARVE_POS;
   const monsterName=D.monsters.find(m=>m.id===S.monster.id)?.name||S.monster.name;
   $('#title').textContent=`${monsterName} · ${S.levelName||('Level '+S.level)}`;
@@ -891,7 +892,7 @@ function render(){
       let label=EVENT_NAME[x]||'狩猎事件';
       let overlays=(S.overlays&&S.overlays[idx])||[];
       let topOverlay=overlays[overlays.length-1];
-      let overlayMarkup=topOverlay?`<span class="overlay-card ${topOverlay.cls}" title="${overlays.map(c=>c.name).join(' → ')}"><img src="/${topOverlay.image}" alt="${topOverlay.name}" style="width:100%;height:100%;object-fit:cover"></span>`:'';
+      let overlayMarkup=topOverlay?`<span class="overlay-card ${topOverlay.cls}" title="${overlays.map(c=>c.name).join(' → ')}"><img src="${topOverlay.image}" alt="${topOverlay.name}" style="width:100%;height:100%;object-fit:cover"></span>`:'';
       // Once a track card has been resolved, show its actual face on the board.
       // Unresolved cards remain face-down; gather overlays still sit on top.
       let settled=S.drawn.slice().reverse().find(e=>e.step===idx&&e.card&&!e.gather&&e.sym!=='O');
@@ -956,14 +957,19 @@ function setPos(which,val){
   else{let v=Math.min(n,Math.max(1,+val||1));S.monsterPos=Math.max(v,S.partyPos)}
   const wasEncountered=S.encountered;
   if(!wasEncountered&&S.partyPos===S.monsterPos)recordEncounter();
-  else S.encountered=S.partyPos===S.monsterPos;
+  else{
+    S.encountered=S.partyPos===S.monsterPos;
+    if(wasEncountered&&!S.encountered){
+      while(S.drawn.length&&S.drawn[S.drawn.length-1].encounter)S.drawn.pop();
+    }
+  }
   render();log(`手动调整：幸存者@${S.partyPos}，怪物@${S.monsterPos}`);autosave();
   if(!wasEncountered&&S.encountered&&typeof window!=='undefined')window.KDMLoot?.encounter(S);
 }
 
 function autosave(){
   if(S&&typeof window!=='undefined'){const loot=window.KDMLoot?.snapshot(S);if(loot)S.lootBattle=loot;const showdown=window.KDMShowdown?.snapshot(S);if(showdown)S.showdownBattle=showdown;}
-  if(S)localStorage.setItem('kdm-current-official-v1',JSON.stringify(S));
+  if(S){try{localStorage.setItem('kdm-current-official-v1',JSON.stringify(S));}catch(_){}}
   fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)}).catch(()=>{});
 }
 
@@ -1002,7 +1008,7 @@ function focusPlayArea(){
 $('#lootNew').addEventListener('click',()=>{if(!$('#lootBattle').hidden)focusPlayArea()});
 $('#lootSessions').addEventListener('change',()=>{if($('#lootSessions').value)focusPlayArea()});
 $('#rulebookVersion').value=rulebookVersion;
-$('#rulebookVersion').onchange=e=>{rulebookVersion=e.target.value==='hd'?'hd':'standard';localStorage.setItem('kdm-rulebook-version',rulebookVersion);window.KDMLoot?.refresh()};
+$('#rulebookVersion').onchange=e=>{rulebookVersion=e.target.value==='hd'?'hd':'standard';try{localStorage.setItem('kdm-rulebook-version',rulebookVersion);}catch(_){}if(S)render();window.KDMLoot?.refresh?.();window.KDMShowdown?.syncQuality?.()};
 document.querySelectorAll('.gather-card').forEach(b=>b.onclick=()=>{if(!S){$('#gatherHint').textContent='请先开始狩猎';return}gatherMode=b.dataset.gather;document.querySelectorAll('.gather-card').forEach(x=>x.classList.toggle('primary',x===b));$('#gatherHint').textContent='请选择轨道格';});
 $('#level').onchange=renderStartPositionHint;
 $('#start').onclick=()=>{begin();if(S)focusPlayArea()};$('#advance').onclick=advance;
@@ -1024,11 +1030,11 @@ $('#partyPos').onchange=e=>setPos('party',e.target.value);
 $('#monsterPos').onchange=e=>setPos('monster',e.target.value);
 document.querySelectorAll('.pos-step').forEach(b=>b.onclick=()=>{if(S)setPos(b.dataset.pos,S[b.dataset.pos+'Pos']+Number(b.dataset.delta))});
 $('#undo').onclick=()=>{if(history.length){S=JSON.parse(history.pop());render();log('已撤销上一步');autosave()}};
-$('#clear').onclick=()=>{window.KDMLoot?.setStarvation(null,null);S=null;history=[];gatherMode=null;if($('#ordinaryDeckPanel'))$('#ordinaryDeckPanel').open=false;$('#gatherHint').textContent='';document.querySelectorAll('.gather-card').forEach(b=>b.classList.remove('primary'));$('#addArcSurvivor').checked=false;$('#addScout').checked=false;randomEventState=null;localStorage.removeItem('kdm-current-official-v1');localStorage.removeItem('kdm-random-event');$('#title').textContent='狩猎轨道';$('#status').classList.remove('position-summary');$('#status').textContent='选择怪物和等级后开始';$('#track').className='track';$('#track').innerHTML='';$('#current').innerHTML='';$('#partyPos').value=$('#monsterPos').value='';$('#drawn').innerHTML='<span class="muted">暂无事件</span>';$('#advance').disabled=true;$('#undo').disabled=true;renderDeckView();renderRandomEvent()};
+$('#clear').onclick=()=>{window.KDMLoot?.setStarvation(null,null);S=null;history=[];gatherMode=null;if($('#ordinaryDeckPanel'))$('#ordinaryDeckPanel').open=false;$('#gatherHint').textContent='';document.querySelectorAll('.gather-card').forEach(b=>b.classList.remove('primary'));$('#addArcSurvivor').checked=false;$('#addScout').checked=false;randomEventState=null;try{localStorage.removeItem('kdm-current-official-v1');localStorage.removeItem('kdm-random-event');}catch(_){}$('#note').value='';$('#title').textContent='狩猎轨道';$('#status').classList.remove('position-summary');$('#status').textContent='选择怪物和等级后开始';$('#track').className='track';$('#track').innerHTML='';$('#current').innerHTML='';$('#partyPos').value=$('#monsterPos').value='';$('#drawn').innerHTML='<span class="muted">暂无事件</span>';$('#advance').disabled=true;$('#undo').disabled=true;renderDeckView();renderRandomEvent()};
 $('#note').oninput=e=>{if(S){S.note=e.target.value;autosave()}};
 $('#save').onclick=()=>{if(S){S.id=prompt('存档名称',S.id)||S.id;autosave();alert('已保存')}};
 $('#export').onclick=()=>{if(S){autosave();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=(S.id||'kdm-hunt')+'.json';a.click()}};
-const huntLoaded=load().then(()=>{let x=localStorage.getItem('kdm-current-official-v1');if(x){try{let saved=JSON.parse(x);if(saved&&saved.schemaVersion===6&&D.monsters.some(m=>m.id===saved.monster?.id)&&(saved.mode==='hunt'||saved.mode==null)){S=saved;render();log('已恢复上次狩猎进度');window.KDMLoot?.restore(S)}else{S=null}}catch(_){S=null}}let r=localStorage.getItem('kdm-random-event');if(r){try{randomEventState=JSON.parse(r)}catch(_){randomEventState=null}}renderRandomEvent()});
+const huntLoaded=load().then(()=>{let x=null,r=null;try{x=localStorage.getItem('kdm-current-official-v1');r=localStorage.getItem('kdm-random-event');}catch(_){}if(x){try{let saved=JSON.parse(x);if(saved&&saved.schemaVersion===6&&D.monsters.some(m=>m.id===saved.monster?.id)&&(saved.mode==='hunt'||saved.mode==null)){S=saved;render();log('已恢复上次狩猎进度');window.KDMLoot?.restore(S)}else{S=null}}catch(_){S=null}}if(r){try{randomEventState=JSON.parse(r)}catch(_){randomEventState=null}}renderRandomEvent()}).catch(err=>{console.error('狩猎数据加载失败',err);if($('#status'))$('#status').textContent='狩猎数据加载失败，请刷新页面重试';});
 huntLoaded.then(()=>window.KDMScribePhases?.follow(monster=>{
   const phases=window.KDMScribePhases;
   const target=phases.selection(monster,D.monsters);

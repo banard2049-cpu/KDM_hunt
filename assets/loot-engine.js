@@ -171,11 +171,32 @@
     if(!s.history.length)throw new Error('没有可撤销的操作。');
     const next=copy(s.history[s.history.length-1].state);next.history=s.history.slice(0,-1);
     if(s.deckOverrides)next.deckOverrides=copy(s.deckOverrides);
+    if(s.pending?.rolls?.length)next.pending=copy(s.pending);
     return next;
   }
   function prepare(data,s,inputs={},random=Math.random) {
     if(s.claimed)throw new Error('本场战后奖励已经领取。');
-    if(s.pending)return s;
+    if(s.pending){
+      const {level}=context(data,s),cardInputs=(level.reward?.inputs||[]).filter(i=>i.type==='card');
+      let changed=false;
+      const next=copy(s);
+      for(const op of next.pending.ops||[]){
+        if(op.op!=='chosen')continue;
+        const cur=card(data,next,op.cid);
+        if(cur&&available(data,next,cur.deck).includes(cur.id))continue;
+        const key=op.key||cardInputs[0]?.key;
+        const replacement=key?inputs[key]:null;
+        const entry=replacement?card(data,next,replacement):null;
+        const inputDef=cardInputs.find(i=>i.key===key);
+        const allowed=inputDef?.deck==='strange'?Object.values(data.decks).filter(d=>d.kind==='strange').map(d=>d.id):inputDef?[deckId(data,next,inputDef.deck)]:[];
+        if(entry&&allowed.includes(entry.deck)&&available(data,next,entry.deck).includes(entry.id)){
+          op.cid=entry.id;
+          if(key)next.pending.inputs[key]=entry.id;
+          changed=true;
+        }
+      }
+      return changed?next:s;
+    }
     const {level}=context(data,s),r=level.reward;
     if(!r || r.type==='manual')throw new Error(r?.note || '请按规则手动结算。');
     for(const input of r.inputs || []) {
@@ -202,7 +223,7 @@
           if(row.label)pending.notes.push(row.label);
           steps(row.steps);
         } else if(step.op==='chosen') {
-          pending.ops.push({op:'chosen',cid:inputs[step.key]});
+          pending.ops.push({op:'chosen',key:step.key,cid:inputs[step.key]});
         } else if(step.op==='draw'||step.op==='take') {
           const n=copy(step);n.count=count(n.count);
           if(typeof n.deck==='object')n.deck=inputs[n.deck.input];

@@ -38,6 +38,17 @@ try:
     assert request('/other/')[0] in (403,404)
     assert request('/api/showdown/stop',{}, {'Origin':'https://untrusted.example'})[0]==403
     assert request('/api/showdown/publish',{'snapshot':{}})[0]==400
+    # Regression: publish must reject non-assets image paths and boolean revisions
+    assert request('/api/showdown/publish',{'snapshot':{'schemaVersion':1,'dataVersion':'test','battleId':'one','revision':True}})[0]==400
+    assert request('/api/showdown/publish',{'snapshot':{'schemaVersion':1,'dataVersion':'test','battleId':'one','revision':2,'mapImage':'server.py'}})[0]==400
+    assert request('/api/showdown/publish',{'snapshot':{'schemaVersion':1,'dataVersion':'test','battleId':'one','revision':2,'rule':{'hdFiles':['../secret.png']}}})[0]==400
+    # Regression: /api/save must reject non-dict JSON and non-string IDs, and safely sanitize Windows reserved names
+    assert request('/api/save',{'id':123})[0]==400
+    assert request('/api/save',['not-a-dict'])[0]==400
+    assert request('/api/save',{'id':'CON'})[0]==200
+    con_save=DIST/'saves'/'_CON.json'
+    assert con_save.is_file()
+    con_save.unlink()
     assert request('/api/showdown/stop',{})[0]==200
     assert request('/d/')[0]==404
     assert request('/d')[0]==404

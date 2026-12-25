@@ -2569,7 +2569,7 @@
     if (id == null || id === '') return null;
     const key = String(id);
     if (Object.hasOwn(knowledges, key)) return {name: key, ...knowledges[key]};
-    const custom = settlement?.customArc?.knowledges?.[key];
+    const custom = settlement?.customArc?.knowledge?.[key] || settlement?.customArc?.knowledges?.[key];
     if (record(custom)) {
       let levels = null;
       if (record(custom.levels) && Object.keys(custom.levels).length) {
@@ -2640,8 +2640,8 @@
     if (!meta) return '';
     return [meta.aliases, ...(meta.keywords || [])].filter(Boolean).join(' ');
   }
-  function formatLevelLine(id, meta, lk, lv, includeHeader) {
-    const maxLv = maxKnowledgeLevel(id);
+  function formatLevelLine(id, meta, lk, lv, includeHeader, settlement) {
+    const maxLv = maxKnowledgeLevel(id, settlement);
     const cost = lv.lumiCost ?? meta.lumiCost;
     const head = [];
     if (includeHeader && maxLv > 1) head.push(roman(Number(lk)) + ' 级');
@@ -2667,11 +2667,11 @@
     if (level != null) {
       const key = String(Math.min(Math.max(1, Number(level) || 1), maxKnowledgeLevel(id, settlement)));
       const lv = meta.levels[key] || meta.levels['1'];
-      return lv ? formatLevelLine(id, meta, key, lv, false) : '';
+      return lv ? formatLevelLine(id, meta, key, lv, false, settlement) : '';
     }
     return Object.keys(meta.levels)
       .sort((a, b) => Number(a) - Number(b))
-      .map(lk => formatLevelLine(id, meta, lk, meta.levels[lk], true))
+      .map(lk => formatLevelLine(id, meta, lk, meta.levels[lk], true, settlement))
       .join('\n\n');
   }
 
@@ -2891,9 +2891,12 @@
     const deckKeys = record(settlement?.knowledgeDeck)
       ? Object.keys(settlement.knowledgeDeck).filter(Boolean)
       : [];
-    const customKeys = record(settlement?.customArc?.knowledges)
-      ? Object.keys(settlement.customArc.knowledges).filter(Boolean)
-      : [];
+    const customMap = record(settlement?.customArc?.knowledge)
+      ? settlement.customArc.knowledge
+      : record(settlement?.customArc?.knowledges)
+        ? settlement.customArc.knowledges
+        : null;
+    const customKeys = customMap ? Object.keys(customMap).filter(Boolean) : [];
     const combined = [...new Set([...hostList, ...deckKeys, ...customKeys])];
     return combined.length ? combined : knowledgeOrder.slice();
   }

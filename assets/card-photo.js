@@ -59,22 +59,46 @@
     container.append(input);
 
     return new Promise((resolve, reject) => {
-      const cancel = () => {
+      let settled = false;
+      let fallbackTimer = null;
+      const cleanup = () => {
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+        window.removeEventListener('focus', scheduleCancel);
+        document.removeEventListener('visibilitychange', onVisibility);
         input.remove();
-        resolve(null);
+      };
+      const finish = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        fn(value);
+      };
+      const cancel = () => finish(resolve, null);
+      const scheduleCancel = () => {
+        if (settled || fallbackTimer) return;
+        fallbackTimer = setTimeout(() => {
+          fallbackTimer = null;
+          if (settled) return;
+          const file = input.files?.[0];
+          if (file) finish(f => fromFile(f).then(resolve, reject), file);
+          else finish(resolve, null);
+        }, 600);
+      };
+      const onVisibility = () => {
+        if (document.visibilityState === 'visible') scheduleCancel();
       };
       input.addEventListener('change', () => {
         const file = input.files?.[0];
-        input.remove();
-        if (file) fromFile(file).then(resolve, reject);
-        else resolve(null);
+        if (file) finish(f => fromFile(f).then(resolve, reject), file);
+        else finish(resolve, null);
       }, { once: true });
       input.addEventListener('cancel', cancel, { once: true });
+      window.addEventListener('focus', scheduleCancel);
+      document.addEventListener('visibilitychange', onVisibility);
       try {
         input.click();
       } catch {
-        input.remove();
-        reject(new Error('无法打开相机，请选择已有照片。'));
+        finish(reject, new Error('无法打开相机，请选择已有照片。'));
       }
     });
   }

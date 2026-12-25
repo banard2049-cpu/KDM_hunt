@@ -77,6 +77,7 @@ const clickCard = (value, checked) => {
   await settle(); await settle();
   await window.KDMShowdown.battle({ id: 'b1', bossId: 'white-lion', levelId: 'level-2' });
   assert.equal(el('sdPoolCount').textContent, String(core.length), 'the editor opens on the 基础 deck');
+  assert.match(expNode._html, /<input type="checkbox" data-pool-card="[^"]+" checked value="[^"]+">/, 'pool checkboxes must carry a real value attribute for live browsers');
   assert.equal(el('sdExpSummary').textContent,'');
   assert.equal((expNode._html.match(/data-pool-group=/g)||[]).length,data.expansions.length);
   const card=E.cardsOf(data,'WhiteLion')[0].id;

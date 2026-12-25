@@ -240,6 +240,11 @@ public class ScribeClientPlugin extends Plugin {
         return true;
     }
 
+    private static String optStr(JSONObject obj, String key, String fallback) {
+        Object v = obj.opt(key);
+        return v instanceof String ? (String) v : fallback;
+    }
+
     private static void collectCustomArc(JSONObject exp, JSONObject philosophies, JSONObject knowledge) throws JSONException {
         if (exp == null) return;
         JSONObject rawP = exp.optJSONObject("philosophies");
@@ -249,9 +254,9 @@ public class ScribeClientPlugin extends Plugin {
             if (row == null) continue;
             int maxRank = number(row.opt("maxRank"), 1, 99) ? row.optInt("maxRank") : 4;
             philosophies.put(k, new JSONObject().put("name", k)
-                .put("title", row.optString("title", k))
-                .put("neurosis", row.optString("neurosis", ""))
-                .put("tenet", row.optString("tenet", ""))
+                .put("title", optStr(row, "title", k))
+                .put("neurosis", optStr(row, "neurosis", ""))
+                .put("tenet", optStr(row, "tenet", ""))
                 .put("maxRank", maxRank));
         }
         JSONObject rawK = exp.optJSONObject("knowledge");
@@ -260,8 +265,8 @@ public class ScribeClientPlugin extends Plugin {
             JSONObject row = rawK.optJSONObject(k);
             if (row == null) continue;
             JSONObject entry = new JSONObject().put("name", k)
-                .put("title", row.optString("title", k))
-                .put("description", row.optString("description", ""))
+                .put("title", optStr(row, "title", k))
+                .put("description", optStr(row, "description", ""))
                 .put("lumiCost", number(row.opt("lumiCost"), 0, 999) ? row.optInt("lumiCost") : 0);
             JSONObject rawLevels = row.optJSONObject("levels");
             if (rawLevels != null) {
@@ -271,8 +276,8 @@ public class ScribeClientPlugin extends Plugin {
                     JSONObject spec = rawLevels.optJSONObject(lv);
                     if (lv.matches("\\d+") && spec != null) {
                         levels.put(lv, new JSONObject()
-                            .put("description", spec.optString("description", ""))
-                            .put("levelCondition", spec.optString("levelCondition", ""))
+                            .put("description", optStr(spec, "description", ""))
+                            .put("levelCondition", optStr(spec, "levelCondition", ""))
                             .put("numRanks", number(spec.opt("numRanks"), 0, 99) ? spec.optInt("numRanks") : 0)
                             .put("lumiCost", number(spec.opt("lumiCost"), 0, 999) ? spec.optInt("lumiCost") : 0));
                     }

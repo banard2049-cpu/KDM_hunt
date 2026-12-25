@@ -198,7 +198,14 @@
   }
   function renderInputs(rule,s){
     $('lootConditions').innerHTML=(rule.inputs||[]).map(i=>i.type==='boolean'?`<label class="loot-input">${esc(i.label)}<select data-loot-input="${esc(i.key)}"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>`:i.type==='card'?`<label class="loot-input">${esc(i.label)}<select data-loot-input="${esc(i.key)}"><option value="">请选择</option>${choiceOptions(i,s)}</select></label>`:i.type==='deck'?`<label class="loot-input">${esc(i.label)}<select data-loot-input="${esc(i.key)}"><option value="">请选择</option>${Object.values(data.decks).filter(d=>d.kind==='monster').map(d=>`<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.source.path)}</option>`).join('')}</select></label>`:`<label class="loot-input">${esc(i.label)}<input data-loot-input="${esc(i.key)}" type="number" min="${i.min??0}" max="${i.max??99}" step="1" placeholder="请输入"></label>`).join('');
-    $('lootConditions').querySelectorAll('input,select').forEach(n=>{n.disabled=!!(s.pending||s.claimed);const value=(s.pending?.inputs||s.rewardInputs||s.draftInputs||{})[n.dataset.lootInput];if(value!==undefined)n.value=typeof value==='boolean'?(value?'yes':'no'):value;});
+    $('lootConditions').querySelectorAll('input,select').forEach(n=>{
+      const key=n.dataset.lootInput;
+      const def=(rule.inputs||[]).find(i=>i.key===key);
+      const value=(s.pending?.inputs||s.rewardInputs||s.draftInputs||{})[key];
+      if(value!==undefined)n.value=typeof value==='boolean'?(value?'yes':'no'):value;
+      const staleCard=!!(s.pending&&!s.claimed&&def?.type==='card'&&(!value||!Array.from(n.options).some(o=>o.value===String(value))));
+      n.disabled=!!s.claimed||(!!s.pending&&!staleCard);
+    });
   }
   function renderDeckGallery(){
     const panel=$('lootDeckGallery'),grid=$('lootDeckCards'),s=current();
@@ -261,8 +268,7 @@
       const hd=localStorage.getItem('kdm-rulebook-version')==='hd';
       const allRules=(hd&&l?.rule?.hdFiles)||l?.rule?.files||[l?.rule?.file].filter(Boolean);
       const isCrocPrologue=b?.id==='crimson-crocodile'&&l?.id==='prologue-crimson-crocodile';
-      const sideFile=isCrocPrologue&&allRules.length>1?allRules[1]:allRules[0];
-      const files=[sideFile].filter(Boolean);
+      const files=(isCrocPrologue&&allRules.length>1?[allRules[1]]:allRules).filter(Boolean);
       const d=$('lootRules')?.closest('details'); if(d)d.open=true;
       if($('lootRules'))$('lootRules').innerHTML=files.map(f=>`<button class="loot-rule-preview" data-loot-rule="${esc(f)}">${ruleImageMarkup(f,'奖励规则')}</button>`).join('');
       const preview=$('lootPreStartRules');
@@ -286,7 +292,7 @@
     const hd=localStorage.getItem('kdm-rulebook-version')==='hd';$('lootQuality').value=hd?'hd':'standard';
     const rules=(hd&&level.rule?.hdFiles)||level.rule?.files||[level.rule?.file].filter(Boolean);
     const isCrocPrologue=boss.id==='crimson-crocodile'&&level.id==='prologue-crimson-crocodile';
-    const sideRule=isCrocPrologue&&rules.length>1?[rules[1]]:rules.length?[rules[0]]:[level.rule?.file].filter(Boolean);
+    const sideRule=(isCrocPrologue&&rules.length>1?[rules[1]]:rules.length?rules:[level.rule?.file]).filter(Boolean);
     const rulesDetails=$('lootRules')?.closest('details');if(rulesDetails)rulesDetails.open=true;
     $('lootRules').innerHTML=sideRule.map((file,i)=>`<button class="loot-rule-preview" data-loot-rule="${esc(file)}">${ruleImageMarkup(file,level.rule?.title||'奖励规则',true)}</button>`).join('')||'<p class="muted">模组未提供此条目的可用规则页，请按实体规则结算。</p>';
     renderResources(s);
@@ -304,13 +310,17 @@
     syncStacks('lootDiscarded',s.discarded,'<p class="muted">本场还没有弃牌。</p>',true);
   }
   function changeDiscard(cid){
+    if(current()?.pending){
+      run(()=>cid===undefined?E.undo(current()):E.discard(data,current(),cid),cid===undefined?'已撤销上次操作。':'已弃置。本场不会再抽到这张卡，可撤销误操作。');
+      return;
+    }
     try{
       const s=cid===undefined?E.undo(current()):E.discard(data,current(),cid);
       store.sessions[s.id]=s;
       renderResources(s);
       renderUndo(s);
       const option=$('lootSessions').selectedOptions[0];
-      option.textContent=option.textContent.replace(/持有 \d+ 张$/,'持有 '+s.held.length+' 张');
+      if(option)option.textContent=option.textContent.replace(/持有 \d+ 张$/,'持有 '+s.held.length+' 张');
       if(save())notice(cid===undefined?'已撤销上次操作。':'已弃置。本场不会再抽到这张卡，可撤销误操作。');
     }catch(e){render();notice(e.message,true);}
   }
@@ -355,13 +365,29 @@
     if(!hunt.battleId)hunt.battleId=uid();
     const id=hunt.battleId;
     if(!store.sessions[id]){
-      if(hunt.lootBattle?.id===id){try{E.validate(data,hunt.lootBattle);store.sessions[id]=hunt.lootBattle;}catch(_){notice('关联战利品存档损坏，已保留原存档，请导出检查。',true);return;}}
-      else store.sessions[id]=E.create(data,boss.id,level.id,id,'hunt',battleOptions());
+      if(hunt.lootBattle?.id===id){try{E.validate(data,hunt.lootBattle);store.sessions[id]=hunt.lootBattle;}catch(_){show('loot');notice('关联战利品存档损坏，已保留原存档，请导出检查。',true);return;}}
+      else{try{store.sessions[id]=E.create(data,boss.id,level.id,id,'hunt',battleOptions());}catch(e){show('loot');notice('无法创建战利品记录：'+e.message,true);return;}}
     }
     window.KDMShowdown?.encounter(hunt);
     store.active=id;selectedBoss=boss.id;selectedLevel=level.id;selectedGroup='全部';$('lootGroup').value='全部';$('lootSearch').value='';selectedDeck='';
-    try{localStorage.setItem('kdm-current',JSON.stringify(hunt));}catch(_){}
     show('loot');if(save())notice('已从狩猎载入，获胜后领取奖励。');
+  }
+  async function restore(hunt){
+    await ready;
+    if(!data||!hunt?.encountered||!hunt?.battleId)return;
+    const id=hunt.battleId;
+    if(!store.sessions[id]){
+      if(hunt.lootBattle?.id===id){
+        try{E.validate(data,hunt.lootBattle);store.sessions[id]=hunt.lootBattle;}catch(_){return;}
+      }else{
+        const {boss,level}=E.huntSelection(data,hunt)||{};
+        if(!boss||!level)return;
+        try{store.sessions[id]=E.create(data,boss.id,level.id,id,'hunt',battleOptions());}catch(_){return;}
+      }
+      if(!store.active){store.active=id;selectedBoss=store.sessions[id].bossId;selectedLevel=store.sessions[id].levelId;}
+      render();
+      save();
+    }
   }
   async function init(){
     try{
@@ -425,7 +451,7 @@
   $('lootGroup').onchange=e=>{selectedGroup=e.target.value;render();};$('lootSearch').oninput=render;
   $('lootBoss').onchange=e=>{selectedBoss=e.target.value;selectedLevel='';render();};$('lootLevel').onchange=e=>{selectedLevel=e.target.value;render();};
   $('lootSessions').onchange=e=>{if(!e.target.value)return;store.active=e.target.value;const s=current();selectedBoss=s.bossId;selectedLevel=s.levelId;selectedGroup='全部';$('lootGroup').value='全部';$('lootSearch').value='';selectedDeck='';render();save();window.KDMShowdown?.battle(s);notice('已恢复这场战斗。');};
-  $('lootClaim').onclick=claim;$('lootUndo').onclick=()=>current().history.at(-1)?.label==='弃置'?changeDiscard():run(()=>E.undo(current()),'已撤销上次操作。');
+  $('lootClaim').onclick=claim;$('lootUndo').onclick=()=>!current().pending&&current().history.at(-1)?.label==='弃置'?changeDiscard():run(()=>E.undo(current()),'已撤销上次操作。');
   $('lootDeck').onchange=e=>{selectedDeck=e.target.value;renderDeck();};$('lootCardSearch').oninput=renderDeck;
   $('lootDeckGallery').ontoggle=renderDeckGallery;
   for(const button of quickButtons)button.onclick=()=>run(()=>{
@@ -453,7 +479,7 @@
   });
   $('lootModalClose').onclick=()=>$('lootModal').close();$('lootModal').addEventListener('click',e=>{if(e.target===$('lootModal'))$('lootModal').close();});
   $('lootQuality').onchange=e=>{const control=$('rulebookVersion');control.value=e.target.value;control.onchange({target:control});};
-  window.KDMLoot={setStarvation,encounter,show,refresh:render,async currentBattle(){await ready;return current();},snapshot(hunt){const s=store.sessions[hunt?.battleId];return s?JSON.parse(JSON.stringify(s)):null;},restore(hunt){if(hunt?.encountered){const page=localStorage.getItem('kdm-page')||'hunt';encounter(hunt).then(()=>show(page));}}};
+  window.KDMLoot={setStarvation,encounter,show,refresh:render,async currentBattle(){await ready;return current();},snapshot(hunt){const s=store.sessions[hunt?.battleId];return s?JSON.parse(JSON.stringify(s)):null;},restore};
   ready=init();
   ready.then(()=>window.KDMScribePhases?.follow(monster=>{
     if(!data)return;

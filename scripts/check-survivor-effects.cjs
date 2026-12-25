@@ -145,7 +145,7 @@ for (const k of Object.keys(catalog.labels)) for (const id of catalog.options(k)
   for (const face of faces) used.add(face.path);
 }
 assert.deepEqual(used,paths);
-assert.deepEqual(sources,{TTS:302,KDS:334});
+assert.deepEqual(sources,{TTS:301,KDS:335});
 assert.equal(catalog.faces('fightingArts','ambidextrous')[0].source,'TTS');
 assert.equal(catalog.faces('disorders','ptophobia')[0].source,'KDS');
 assert.deepEqual(catalog.faces('abilities','fusedFeet'),[]);

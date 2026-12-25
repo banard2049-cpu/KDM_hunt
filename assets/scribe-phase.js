@@ -26,11 +26,15 @@
   // campaign rules. No survivor stat is incremented by this client.
   function mount({session,read,write,notify}) {
     let queue=Promise.resolve(),latest=0;
-    const storageKey='kdm-scribe-phases';
-    let sent=[];
+    const storageKey='kdm-scribe-phases', baselineKey='kdm-scribe-phase-baselines';
+    let sent=[], baselines={};
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey));
       if(Array.isArray(saved)) sent=saved.slice(-64);
+    } catch {}
+    try {
+      const savedBase=JSON.parse(localStorage.getItem(baselineKey));
+      if(savedBase && typeof savedBase==='object' && !Array.isArray(savedBase)) baselines=savedBase;
     } catch {}
     return function trigger(phase,battle) {
       const initial=session();
@@ -73,8 +77,9 @@
       async function apply() {
         if(ticket===latest) notify('正在核对 Scribe '+label+'状态…');
         let s=await snapshot();
-        if(done(s,phase)) return report('Scribe 已'+label+'，已同步主机数值。');
-        if(sent.includes(key)) throw Error('这次操作已发送，请在 Scribe 核对结果。');
+        if(done(s,phase) || (phase==='arrive' && Number.isInteger(baselines[key]) && encounters(s)>baselines[key]))
+          return report('Scribe 已'+label+'，已同步主机数值。');
+        if(sent.includes(key)) throw Object.assign(Error('这次操作已发送，请在 Scribe 核对结果。'),{noRetry:true});
         if(!ready(s)) {
           const target=!s.currentShowdown?.monster && match(s,battle);
           if(!target) throw Error('请先在 Scribe 选择本次决战的怪物和等级。');
@@ -87,9 +92,13 @@
         }
         // Record before sending. A dropped ACK must not cause a second bonus
         // on reconnect, undo or replay, especially for multi-encounter years.
-        sent=[...sent.slice(-63),key];
-        try { localStorage.setItem(storageKey,JSON.stringify(sent)); } catch {}
         const before=encounters(s);
+        sent=[...sent.slice(-63),key];
+        if(phase==='arrive') baselines[key]=before;
+        try {
+          localStorage.setItem(storageKey,JSON.stringify(sent));
+          if(phase==='arrive') localStorage.setItem(baselineKey,JSON.stringify(baselines));
+        } catch {}
         if(phase==='depart') await write('setSettlementDeparting',[true,true]);
         else await write('setSettlementArrived',[true]);
         const confirmed=data=>done(data,phase) || phase==='arrive' && encounters(data)>before;
@@ -99,7 +108,7 @@
         report('Scribe 已结算'+label+'加成，出征队员已同步。');
       }
       queue=queue.then(apply).catch(e=>{
-        report('Scribe '+label+'未确认。'+e.message,sameParty());
+        report('Scribe '+label+'未确认。'+e.message,sameParty() && !e?.noRetry);
       });
       return queue;
     };

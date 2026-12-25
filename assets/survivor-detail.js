@@ -75,11 +75,14 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
           arcEntries.push(['phil-div',philLabel+' · Δ 分歧',0,'Δ 分歧',f.path]);
         }
       }
+      arcEntries.push(['philosophy','采纳哲学',69,'弧光']);
+      arcEntries.push(['retirement','退休',44,'16']);
       arcEntries.push(['age','年龄（基础）',107,'基础 · 年龄']);
       entries=arcEntries;
       let targetId=focusPage;
       if (!targetId) {
-        if (curId && bookFaces.length) {
+        if (late) targetId='retirement';
+        else if (curId && bookFaces.length) {
           if (cur.divergent && arcEntries.some(e=>e[0]==='phil-div')) targetId='phil-div';
           else {
             const reachedRank=xpList.filter(m=>m.kind!=='retire'&&current>=m.xp).reduce((hi,m)=>Math.max(hi,m.rank||1),0);
@@ -88,7 +91,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
             const pickRank=Math.min(maxRank,Math.max(reachedRank,curRank));
             targetId=arcEntries.some(e=>e[0]==='phil-'+pickRank)?'phil-'+pickRank:'phil-overview';
           }
-        } else targetId='age';
+        } else targetId='philosophy';
       }
       defaultIdx=arcEntries.findIndex(e=>e[0]===targetId);
       if (defaultIdx<0) defaultIdx=0;
@@ -596,17 +599,18 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
     }
     const head=wrap.firstChild;
     const kOptions=arc.knowledgeOptions(p,settlement(),local());
-    function addKnowledgeItem(itemId,overrideLevel=null) {
+    function addKnowledgeItem(itemId,overrideLevel=undefined) {
       if (!isCurrent(p) || !active() || p.dead) return;
       undo=null;
-      const lv=overrideLevel??arc.deckLevel(itemId,settlement());
+      const lv=overrideLevel!==undefined?overrideLevel:arc.deckLevel(itemId,settlement());
       send(p,'addKnowledge',lv==null?[itemId]:[itemId,lv]);
     }
     const roll=action(p,'随机',()=>{
       const {pick:drawn,error}=arc.drawKnowledge(p,settlement(),local());
       if (!drawn) return alert(error);
-      const summary=name(p)+' · 抽到知识「'+arc.knowledgeLabel(drawn,null,settlement())+'」\n'+
-        arc.knowledgeDescribe(drawn,1,settlement())+'\n\n';
+      const lv=arc.deckLevel(drawn,settlement());
+      const summary=name(p)+' · 抽到知识「'+arc.knowledgeLabel(drawn,lv,settlement())+'」\n'+
+        arc.knowledgeDescribe(drawn,lv,settlement())+'\n\n';
       if (error) return alert(summary+error);
       if (confirm(summary+(local()?'添加到本机记录？':'添加并同步到 Scribe？'))) addKnowledgeItem(drawn);
     });
@@ -630,7 +634,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
       if (preview && !inline) info.firstChild.replaceWith(preview);
       const remove=action(p,inline?'×':'移除',()=>{
         if (inline&&!confirm('从'+name(p)+'移除知识「'+st.levelLabel+'」？')) return;
-        undo={key:'knowledge',id:st.id,level:st.level,rank:st.rank,label:st.levelLabel,ownerId:p.id};
+        undo={key:'knowledge',id:st.id,level:st.simple?null:st.level,rank:st.rank,label:st.levelLabel,ownerId:p.id};
         send(p,'removeKnowledge',[st.id]);
       });
       remove.setAttribute('aria-label','移除'+st.levelLabel);
@@ -735,7 +739,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
       plus.setAttribute('aria-label',name(p)+' · 哲学等级加一');
       rankRow.append(node('span','sc-know-caption','等级'),minus,rankVal,plus);
       let divergent=null;
-      if (meta?.hasDivergent) {
+      if (meta?.hasDivergent || cur.divergent) {
         divergent=action(p,'Δ 分歧',()=>{
           const lp=livePerson(), liveCur=arc.current(lp);
           send(lp,'setPhilosophyDivergent',[!liveCur.divergent]);
@@ -801,8 +805,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
         const nTitle=catalog.label('abilities',nId);
         const nDesc=catalog.describe('abilities',nId);
         if (nDesc) nInfo.append(node('p','sc-effect',nDesc));
-        if (meta?.extraNeurosis) {
-          const ex=meta.extraNeurosis;
+        for (const ex of [...arc.neurosisIds(p,st)].filter(id=>id!==nId)) {
           nInfo.append(node('p','sc-effect',catalog.label('abilities',ex)+'：'+catalog.describe('abilities',ex)));
         }
         const nControls=node('div','sc-entry-actions');
@@ -921,7 +924,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
       plus.setAttribute('aria-label',name(p)+' · 哲学等级加一');
       controls.append(node('span','','等级'),minus,rank,plus);
       let divergent=null;
-      if (meta?.hasDivergent) {
+      if (meta?.hasDivergent || cur.divergent) {
         divergent=action(p,'Δ 分歧',()=>{
           const liveCur=arc.current(party()?.people.get(String(p.id))||p);
           send(p,'setPhilosophyDivergent',[!liveCur.divergent]);
@@ -968,8 +971,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
         nBox.append(nHead);
         const nDesc=catalog.describe('abilities',nId);
         if (nDesc) nBox.append(node('p','sc-effect',nDesc));
-        if (meta?.extraNeurosis) {
-          const ex=meta.extraNeurosis;
+        for (const ex of [...arc.neurosisIds(p,st)].filter(id=>id!==nId)) {
           const exLine=catalog.label('abilities',ex)+'（'+catalog.title('abilities',ex)+'）：'+catalog.describe('abilities',ex);
           nBox.append(node('p','sc-effect',exLine));
         }
@@ -1085,7 +1087,7 @@ window.createSurvivorDetail=function({core,$,node,button,numberButton,counter,ar
     toggle(p,limits,'可获得疯狂值',()=>p.canGainInsanity,()=>send(p,'setCanGainInsanity',[!p.canGainInsanity]));
     for (const [title,key,op,def] of [['生存点上限','survivalLimit','setSurvivorSurvivalLimit',party().settlement.survivalLimit],
       ['流血上限','bleedingLimit','setBleedingLimit',5]]) {
-      row(limits,title,numberButton(p,title,()=>p[key]??def??0,n=>send(p,op,[n]),0,999,p[key]??def??'不限'),
+      row(limits,title,numberButton(p,title,()=>p[key]??def??0,n=>send(p,op,[n]),0,999,p[key]??def??'不限',p[key]==null),
         action(p,'恢复默认',()=>send(p,op,[null]),p[key]==null));
     }
     const stats=panel('永久属性与临时修正');

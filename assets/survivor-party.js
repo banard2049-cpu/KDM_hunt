@@ -40,7 +40,7 @@ window.createSurvivorParty=function({core,$,node,button,counter,woundButton,armo
     const head=node('div','team-head'), title=node('div','team-title');
     const profile=()=>local()?openProfile(p):detail.open(p,'notes');
     const who=quick(p,name(p),profile,name(p)+(p.epithet?' · '+p.epithet:''));
-    const state=p.dead?'死亡':p.retired?'退休':p.unavailable?'休整':p.skipNextHunt?'跳过狩猎':p.departing?'出征中':'加入出征';
+    const state=p.dead?'死亡':p.departing?'出征中':p.retired?'退休':p.unavailable?'休整':p.skipNextHunt?'跳过狩猎':'加入出征';
     const depart=flag(p,state,p.departing?'取消出征':'加入出征',()=>p.departing,
       ()=>send(p,'toggleDeparting',[num(settlement.ly)]),
       (!p.departing&&(p.retired||p.unavailable||p.skipNextHunt))||(!local()&&!Number.isInteger(settlement.ly)));

@@ -111,8 +111,8 @@ window.createSurvivorValues=function({core,node,button,name,send,bind}) {
       if(spec.field==='temp') stack.append(node('span','sc-temp-label','临时'));
       const title=config.title+(spec.caption?' · '+spec.caption:'');
       input.type='number';
-      input.min=spec.min;
-      input.max=spec.max;
+      input.min=Math.min(spec.min,spec.value);
+      input.max=Math.max(spec.max,spec.value);
       input.step='1';
       input.value=spec.value;
       input.disabled=source.disabled;
@@ -122,7 +122,10 @@ window.createSurvivorValues=function({core,node,button,name,send,bind}) {
         if(input.disabled || active?.strip!==strip) return;
         if(!Number.isInteger(input.valueAsNumber) || !input.validity.valid) input.value=spec.value;
         const n=input.valueAsNumber;
-        if(n!==spec.value && spec.read()===spec.value && spec.set(n)===false) input.value=spec.value;
+        if((n!==spec.value || spec.unset) && spec.read()===spec.value) {
+          if(spec.set(n)===false) input.value=spec.value;
+          else spec.unset=false;
+        }
       };
       input.onchange=commit;
       input.onkeydown=e=>{
@@ -132,7 +135,10 @@ window.createSurvivorValues=function({core,node,button,name,send,bind}) {
         const b=button(delta<0?'−':'＋',title+(delta<0?'减一':'加一'),()=>{
           const value=input.valueAsNumber;
           const current=Number.isInteger(value)?value:spec.value;
-          input.value=Math.min(spec.max,Math.max(spec.min,current+delta));
+          const next=delta<0
+            ? Math.min(current,Math.max(spec.min,current+delta))
+            : Math.max(current,Math.min(spec.max,current+delta));
+          input.value=next;
           commit();
         },source.disabled);
         b.dataset.step=delta;
@@ -159,10 +165,14 @@ window.createSurvivorValues=function({core,node,button,name,send,bind}) {
       const next=spec.read();
       if(next===spec.value) continue;
       spec.value=next;
+      spec.unset=false;
       changed=true;
       if(active?.source!==b) continue;
       const row=active.strip.querySelector('[data-field="'+spec.field+'"]');
-      row.querySelector('input').value=next;
+      const inp=row.querySelector('input');
+      inp.min=Math.min(spec.min,next);
+      inp.max=Math.max(spec.max,next);
+      inp.value=next;
       row.querySelector('[data-step="-1"]').disabled=next<=spec.min;
       row.querySelector('[data-step="1"]').disabled=next>=spec.max;
     }
@@ -208,7 +218,8 @@ window.createSurvivorValues=function({core,node,button,name,send,bind}) {
         let delta=0;
         if(Math.abs(dy)>=12 && Math.abs(dy)>dx)
           delta=Math.sign(dy)*(1+Math.floor((Math.abs(dy)-12)/36));
-        value=delta?Math.max(spec.min,Math.min(spec.max,initial+delta)):initial;
+        value=delta<0?Math.min(initial,Math.max(spec.min,initial+delta))
+          :delta>0?Math.max(initial,Math.min(spec.max,initial+delta)):initial;
         text.textContent=value===initial?original:String(value+offset);
         b.classList.toggle('sc-sliding',value!==initial);
       };
@@ -242,8 +253,8 @@ window.createSurvivorValues=function({core,node,button,name,send,bind}) {
     bind(b,()=>sync(b));
     return b;
   }
-  function numberButton(p,label,read,set,min=0,max=999,display=null) {
-    const spec={field:'value',read,set,min,max,value:read()};
+  function numberButton(p,label,read,set,min=0,max=999,display=null,unset=false) {
+    const spec={field:'value',read,set,min,max,value:read(),unset:!!unset};
     const b=create(p,label,[spec],display??spec.value,'当前 '+(display??spec.value)+' · 点按加减，上下滑动调值');
     swipe(b,spec);
     return b;
