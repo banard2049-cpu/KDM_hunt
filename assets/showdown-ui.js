@@ -1,6 +1,28 @@
 (function(){
  'use strict';const $=id=>document.getElementById(id),E=window.ShowdownEngine,V=window.ShowdownView,key='kdm-showdown-official-v1';let data,share=null,blocked=false,store={schemaVersion:1,active:null,sessions:{}},publishing=Promise.resolve(),poolSel=new Set();
  const deckEditor=window.KDMDecks,terrainDeckId='terrain:random';
+ // 每套从完整基础牌库开始。按扩展和牌名选取，避免把特殊地形或以后添加的牌带入预设。
+ function terrainPresets(){
+  const coreCount=E.cardsOf(data,'Core').length;
+  const extra=(group,...names)=>E.cardsOf(data,group).filter(c=>names.includes(c.name));
+  const sun=extra('Sunstalker','2 Salt Sculptures');
+  const preset=(id,name,cards=[])=>({
+   id,name,total:coreCount+cards.length,counts:Object.fromEntries(cards.map(c=>[c.id,1])),
+   detail:cards.length?'基础 + '+cards.map(c=>c.name).join('、'):'只留基础'
+  });
+  return [
+   preset('Core','提灯之民'),
+   preset('DreamKeeper','赌博标准战役',extra('GamblerChest','Glowing Waypoint','Blood Pool','Smog Incense','Beheaded Corpse')),
+   preset('Stars','群星之民',extra('DragonKing','Obsidian Tower')),
+   preset('Sun','太阳之民',sun),
+   preset('Bloom','花之民',extra('FlowerKnight','Flower Patches')),
+   preset('SunLily','太阳＋寄尸百合',[...sun,...extra('WhiteLion','Corpse Lily')]),
+   preset('DungBeetleKnight','基础＋蜣螂骑士',extra('DungBeetleKnight','Resin Dung Ball')),
+   preset('Spidicules','基础＋针突蜘蛛',extra('Spidicules','Silk Nest','Egg Sacs')),
+   preset('LionGod','基础＋狮之神',extra('LionGod','Sinkhole','Lion Statue')),
+   preset('LonelyTree','基础＋孤独树',extra('LonelyTree','The Lonely Tree'))
+  ];
+ }
  // The board opens at 170% of its resting size and the cards at 150%; the readouts,
  // the snapshot base and 「重置大小」 all follow the engine's two numbers.
  const pct=v=>Math.round(v*100)+'%',num=(v,fallback)=>{const n=Number(v);return Number.isFinite(n)&&n>0?Math.max(.5,Math.min(2,n)):fallback;},DEFAULT_BOARD=num(E?.defaultBoardScale,1.7),DEFAULT_CARD=num(E?.defaultCardScale,1.5);
@@ -37,7 +59,7 @@
  const page=document.createElement('section');page.id='showdownControls';page.className='sd-host-controls';page.innerHTML=`<details class="sd-host-fold"><summary>第二屏幕控制</summary><p id="sdShareInfo" class="sd-share-address" hidden aria-label="第二屏幕地址"><span id="sdShareUrl"></span></p><div class="sd-controls"><button id="sdStop" hidden>停止第二屏幕</button><fieldset><legend>版图大小</legend><button data-sd-size="boardScale" data-delta="-0.1" aria-label="缩小副屏版图">−</button><output id="sdBoardSize">${pct(DEFAULT_BOARD)}</output><button data-sd-size="boardScale" data-delta="0.1" aria-label="放大副屏版图">＋</button></fieldset><fieldset><legend>卡牌大小</legend><button data-sd-size="cardScale" data-delta="-0.1" aria-label="缩小副屏卡牌">−</button><output id="sdCardSize">${pct(DEFAULT_CARD)}</output><button data-sd-size="cardScale" data-delta="0.1" aria-label="放大副屏卡牌">＋</button></fieldset><button data-sd-size="reset">重置大小</button><div class="sd-view-switches" role="group" aria-label="第二屏幕显示方式"><button id="sdRulebook" type="button" aria-pressed="false" data-icon="board" title="显示决战版图 · 点按换成 Boss 规则书" aria-label="第二屏幕当前显示决战版图，点按切换到Boss 规则书">${ICON.board}</button><button id="sdSwap" type="button" aria-pressed="false" data-icon="swap" title="交换版图与卡牌" aria-label="交换版图与卡牌：把卡牌展示区换到左列">${ICON.swap}</button><button id="sdRotate" type="button" data-angle="0" data-icon="rotate" title="旋转卡牌区" aria-label="旋转卡牌区：把卡牌逆时针转 90°">${ICON.rotate}</button><button id="sdAlign" type="button" data-align="${ALIGN_DEFAULT}" data-icon="align-${ALIGN_DEFAULT}" title="对齐方式 · ${alignLabel()}" aria-label="对齐方式：当前${alignLabel()}，点按切换到${alignLabel(nextAlign())}">${ICON.align[ALIGN_DEFAULT]}</button></div></div></details>`;
  $('lootSidebar').append(page);
  const shareStatus=document.createElement('p');shareStatus.className='sd-warning';shareStatus.setAttribute('role','status');shareStatus.hidden=true;page.append(shareStatus);
- const terrain=document.createElement('section');terrain.id='sdTerrainPanel';terrain.className='sd-host-controls sd-terrain-panel';terrain.innerHTML=`<h3>随机地形</h3><div class="sd-controls"><button id="sdStartToggle" type="button" aria-pressed="true">显示初始位置</button><button id="sdTerrain">选择地形</button><button id="sdReroll">重抽地形</button><button id="sdEditDeck" type="button">编辑随机地形牌组</button><span id="sdTerrainHint" class="sd-terrain-hint"></span></div><div id="sdTerrainEditor" hidden><p>仅可替换随机地形。</p><div id="sdTerrainSlots" class="sd-controls"></div><button id="sdApplyTerrain">应用地形</button><button id="sdCancelTerrain">取消</button></div><details id="sdPoolEditor"><summary>随机地形池 · 已选 <b id="sdPoolCount">0</b> 张<span id="sdExpSummary" class="muted"></span></summary><div class="sd-pool-bar"><input id="sdPoolSearch" placeholder="搜索地形名"><button id="sdLoadDeck" type="button">按已保存牌组重抽</button><button id="sdPoolCore" type="button">只留基础</button><button id="sdPoolAll" type="button">全选</button><button id="sdPoolNone" type="button">全不选</button></div><p id="sdPoolHint" class="sd-pool-hint"></p><div id="sdPoolGroups"></div></details><div id="sdNotice" class="sd-warning" role="status"></div>`;
+ const terrain=document.createElement('section');terrain.id='sdTerrainPanel';terrain.className='sd-host-controls sd-terrain-panel';terrain.innerHTML=`<h3>随机地形</h3><div class="sd-controls"><button id="sdStartToggle" type="button" aria-pressed="true">显示初始位置</button><button id="sdTerrain">选择地形</button><button id="sdReroll">重抽地形</button><button id="sdEditDeck" type="button">编辑随机地形牌组</button><span id="sdTerrainHint" class="sd-terrain-hint"></span></div><div id="sdTerrainEditor" hidden><p>仅可替换随机地形。</p><div id="sdTerrainSlots" class="sd-controls"></div><button id="sdApplyTerrain">应用地形</button><button id="sdCancelTerrain">取消</button></div><details id="sdPoolEditor"><summary>随机地形池 · 已选 <b id="sdPoolCount">0</b> 张<span id="sdExpSummary" class="muted"></span></summary><div id="sdPoolPresets" class="deck-presets" role="group" aria-label="地形预设"></div><div class="sd-pool-bar"><input id="sdPoolSearch" placeholder="搜索地形名"><button id="sdLoadDeck" type="button">按已保存牌组重抽</button><button id="sdPoolAll" type="button">全选</button><button id="sdPoolNone" type="button">全不选</button></div><p id="sdPoolHint" class="sd-pool-hint"></p><div id="sdPoolGroups"></div></details><div id="sdNotice" class="sd-warning" role="status"></div>`;
  (document.querySelector('#lootBattle .loot-reward #lootShowdownTerrain')||$('lootPage')).append(terrain);
  const notice=m=>$('sdNotice').textContent=m,current=()=>store.sessions[store.active];
  // Starting positions (blue legal start squares, the monster's footprint and the
@@ -88,9 +110,13 @@
  const rankOf=e=>e.id==='Core'?0:1;
  const groupOrder=groups=>[...groups].sort((a,b)=>rankOf(a)-rankOf(b));
  function registerDeck(){
+  const presets=terrainPresets();
+  $('sdPoolPresets').innerHTML=presets.map(p=>`<button type="button" id="sdPool${p.id}" title="${V.esc(p.detail)}">${p.name} <small>${p.total} 张</small></button>`).join('');
+  for(const preset of presets)$('sdPool'+preset.id).onclick=()=>selectPoolPreset(preset);
   deckEditor?.register({
    id:terrainDeckId,group:'决战',name:'随机地形牌组',maxCount:1,maxCustomCount:E.maxPhotoCopies,
-   description:'保存后用于新战斗。当前战斗可在随机地形池中按已保存牌组重抽。战斗规定的固定和指定地形会自动保留。',
+   presets,
+   description:'选择预设会替换当前勾选，拍照卡保留并调为 0 张。保存后用于新战斗，当前战斗可按已保存牌组重抽。',
    cards:groupOrder(data.expansions).flatMap(e=>e.cards.map(({id,name,card})=>({
     id,name,count:e.id==='Core'?1:0,detail:e.name,
     preview:card?.file?{src:card.file,cols:card.w,rows:card.h,col:card.col,row:card.row}:undefined
@@ -136,12 +162,12 @@
   syncCount();
   $('sdTerrainHint').textContent='';
  }
- function commitPool(silent){
+ function commitPool(preset){
   const s=current();if(!s||!data)return;
   s.pool=[...poolSel];s.expansions=E.groupsOf(data,s.pool);
-  save();syncCount();publish();
+  const saved=save();syncCount();publish();
   terrain.querySelectorAll('[data-pool-group]').forEach(g=>{const box=g.closest('.sd-pool-group'),cards=[...box.querySelectorAll('input[data-pool-card]')],picked=cards.filter(c=>c.checked).length;g.checked=cards.length>0&&picked===cards.length;const cnt=box.querySelector('.cnt');if(cnt)cnt.textContent=`已选 ${picked}/${cards.length}`;});
-  if(!silent)notice(`随机地形池已更新为 ${s.pool.length} 张（点「重抽地形」生效）。`);
+  if(saved)notice(`${preset?'已选「'+preset.name+'」':'随机地形池已更新'}，共 ${s.pool.length} 张（点「重抽地形」生效）。`);
  }
  function save(){try{localStorage.setItem(key,JSON.stringify(store));return true;}catch(e){notice('保存失败，请释放设备存储空间后重试，当前结果仍保留在内存中。');return false;}}
  function render(){const s=current();for(const root of [page,terrain])root.querySelectorAll('button').forEach(b=>{b.disabled=!s||blocked});$('sdStop').hidden=!share;$('sdOpenTop').disabled=blocked||(!s&&!share);$('sdStop').disabled=blocked;$('sdTerrainEditor').hidden=true;
@@ -254,7 +280,14 @@
  // monster's starting footprint, and the terrain the setup rules place.
  $('sdStartToggle').onclick=()=>{setShowStart(!showStart());notice(showStart()?'已显示初始位置：蓝色起始格、怪物起始占地与固定地形高亮都会显示在第二屏幕。':'已隐藏初始位置：第二屏幕不再高亮起始格、怪物起始占地与固定地形。');};
  $('sdPoolSearch').oninput=()=>poolUI(current());
- $('sdPoolCore').onclick=()=>{const s=current();if(s){const {boss,level}=E.context(data,s);poolSel=new Set(E.defaultPool(data,boss,level));}else poolSel=new Set(E.cardsOf(data,'Core').map(c=>c.id));commitPool();render();};
+ function selectPoolPreset(preset){
+  const s=current();if(!s)return;
+  poolSel=new Set(E.withDeck(data,s,preset).pool);
+  $('sdPoolSearch').value='';
+  commitPool(preset);render();
+  const added=poolSel.size-preset.total;
+  $('sdPoolHint').textContent=`已选「${preset.name}」${added>0?'，另补本关必需地形 '+added+' 张':''}。点「重抽地形」更新布场。`;
+ }
  $('sdPoolAll').onclick=()=>{for(const n of $('sdPoolGroups').querySelectorAll('input[data-pool-card]'))poolSel.add(n.dataset?.poolCard||n.value);commitPool();poolUI(current());};
  $('sdPoolNone').onclick=()=>{poolSel.clear();commitPool();poolUI(current());};
  $('sdPoolGroups').addEventListener('change',e=>{

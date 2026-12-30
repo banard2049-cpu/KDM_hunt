@@ -111,6 +111,7 @@
   const filter = find('customDeckFilter');
   const status = find('customDeckStatus');
   const saveButton = find('customDeckSave');
+  const presetList = find('customDeckPresets');
   const form = find('customDeckAddForm');
   const newName = find('customDeckNewName');
   const newCount = find('customDeckNewCount');
@@ -179,6 +180,16 @@
     filter.value = '';
     status.textContent = descriptor ? '' : '正在载入牌库，请稍后重新打开。';
     find('customDeckDescription').textContent = descriptor?.description || '更改会用于下一次开始的新场次。';
+    const presets = descriptor?.presets || [];
+    presetList.hidden = !presets.length;
+    presetList.replaceChildren(...presets.map(preset => {
+      const button = element('button', '', preset.name + ' ');
+      button.type = 'button';
+      button.title = preset.detail;
+      button.append(element('small', '', preset.total + ' 张'));
+      button.onclick = () => applyPreset(preset);
+      return button;
+    }));
     form.hidden = true;
     clearPhotoForm();
     renderCards();
@@ -316,6 +327,15 @@
     form.hidden = !form.hidden;
     if (!form.hidden) newName.focus();
   };
+  function applyPreset(preset) {
+    if (busy || pending) return;
+    draft.counts = {...preset.counts};
+    for (const card of draft.cards) card.count = 0;
+    filter.value = '';
+    status.textContent = '已选「' + preset.name + '」，保存后用于新战斗。';
+    setDirty();
+    renderCards();
+  }
   find('customDeckReset').onclick = () => {
     if (busy || pending) return;
     draft.counts = {};

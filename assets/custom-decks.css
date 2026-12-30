@@ -40,6 +40,22 @@
   min-width: 0;
 }
 .custom-deck-description { margin: 10px 0 12px; }
+.deck-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.deck-presets button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px;
+  font-size: 13px;
+  text-align: left;
+}
+.deck-presets small { white-space: nowrap; opacity: .8; font-variant-numeric: tabular-nums; }
 .custom-deck-search {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;

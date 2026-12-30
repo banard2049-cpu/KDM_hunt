@@ -172,5 +172,5 @@
   // own rulebook pages.
   return {schemaVersion:1,dataVersion:data.dataVersion,battleId:s.id,revision:s.revision,display:{boardScale:DEFAULT_BOARD_SCALE,cardScale:DEFAULT_CARD_SCALE,showStart:true,swapped:false,cardRotation:0,align:'bottom',showRulebook:false,...s.display},boss:{id:boss.id,name:boss.displayName||boss.name},level:copy(level),random,terrainInfo:Object.fromEntries(terrainCards.map(c=>[c.name,{...data.terrain[c.name],count:data.terrain[c.name]?.count==='*'?level.level:data.terrain[c.name]?.count}])),terrainStart,drawWarnings:s.drawWarnings||[],grid:data.grid};
  }
- return {context,cardIndex,ownerOf,cardsOf,bossExpansion,requiredCounts,suppliesRequired,resolvePool,defaultPool,poolIds,poolCards,groupsOf,visibleExpansions,poolExpansions,availableTerrain,redrawWithDeck,create,draw,choose,resize,validate,snapshot,maxPhotoCopies:MAX_PHOTO_COPIES,defaultBoardScale:DEFAULT_BOARD_SCALE,defaultCardScale:DEFAULT_CARD_SCALE};
+ return {context,cardIndex,ownerOf,cardsOf,bossExpansion,requiredCounts,suppliesRequired,resolvePool,defaultPool,poolIds,poolCards,groupsOf,visibleExpansions,poolExpansions,availableTerrain,withDeck,redrawWithDeck,create,draw,choose,resize,validate,snapshot,maxPhotoCopies:MAX_PHOTO_COPIES,defaultBoardScale:DEFAULT_BOARD_SCALE,defaultCardScale:DEFAULT_CARD_SCALE};
 });

@@ -91,6 +91,59 @@ const clickCard = (value, checked) => {
   el('sdPoolCore').onclick();
   assert.equal(el('sdPoolCount').textContent, String(core.length), '「只留基础」restores the default deck');
 
+  // People of the Dream Keeper, p. 49. Only four chest cards enter the deck.
+  const extras=['Beheaded Corpse','Blood Pool','Glowing Waypoint','Smog Incense'];
+  const expected=[...core,...E.cardsOf(data,'GamblerChest').filter(c=>extras.includes(c.name))].map(c=>c.id);
+  assert.equal(expected.length,25);
+  const originalDraw=saved().sessions.b1.random;
+  clickCard(card,true);
+  el('sdPoolSearch').value='Lily';
+  el('sdPoolDreamKeeper').onclick();
+  assert.equal(el('sdPoolSearch').value,'');
+  assert.equal(el('sdPoolCount').textContent,'25');
+  assert.deepEqual(saved().sessions.b1.pool,expected);
+  assert.deepEqual(saved().sessions.b1.random,originalDraw);
+  assert.deepEqual(expNode._boxes.filter(c=>c.checked).map(c=>c.value),expected);
+  const presetExtras={
+    Core:[],DreamKeeper:extras,Stars:['Obsidian Tower'],Sun:['2 Salt Sculptures'],
+    SunLily:['2 Salt Sculptures','Corpse Lily'],Bloom:['Flower Patches'],
+    DungBeetleKnight:['Resin Dung Ball'],Spidicules:['Egg Sacs','Silk Nest'],
+    LionGod:['Lion Statue','Sinkhole'],LonelyTree:['The Lonely Tree']
+  };
+  assert.equal(registeredDeck.presets.length,Object.keys(presetExtras).length);
+  for(const preset of registeredDeck.presets){
+    const names=presetExtras[preset.id];
+    assert.equal(preset.total,core.length+names.length);
+    assert.ok(el('sdPoolPresets').innerHTML.includes(preset.name));
+    el('sdPool'+preset.id).onclick();
+    const active=saved().sessions.b1;
+    const configured=E.withDeck(data,active,preset);
+    assert.deepEqual(active.pool,configured.pool);
+    assert.deepEqual(active.random,originalDraw);
+    assert.deepEqual(E.poolCards(data,active).slice(core.length).map(c=>c.name).sort(),names);
+    assert.deepEqual(active.pool.slice(0,core.length),core.map(c=>c.id));
+  }
+  el('sdPoolDreamKeeper').onclick();
+  settings=registeredDeck.presets.find(p=>p.id==='DreamKeeper');
+  await window.KDMShowdown.battle({id:'dream',bossId:'crimson-crocodile',levelId:'level-1'});
+  const dream=saved().sessions.dream;
+  assert.deepEqual(dream.pool,expected);
+  assert.deepEqual(dream.taken.map(c=>c.name),['Blood Pool','Survivor Corpse']);
+  assert.equal(E.availableTerrain(data,dream).pool.length,23);
+  assert.ok(!E.availableTerrain(data,dream).pool.some(c=>c.name==='Blood Pool'));
+  el('sdPoolStars').onclick();
+  const crossCampaign=saved().sessions.dream;
+  assert.match(el('sdPoolHint').textContent,/群星之民.*另补本关必需地形 1 张/);
+  assert.equal(crossCampaign.pool.length,23,'the 22-card Stars deck must retain the required Blood Pool');
+  assert.deepEqual(E.availableTerrain(data,crossCampaign).warnings,[]);
+  assert.ok(!E.availableTerrain(data,crossCampaign).pool.some(c=>c.name==='Blood Pool'));
+  assert.ok(E.availableTerrain(data,crossCampaign).pool.some(c=>c.name==='Obsidian Tower'));
+  settings=null;
+  await window.KDMShowdown.battle({id:'b1',bossId:'white-lion',levelId:'level-2'});
+  assert.equal(el('sdPoolCount').textContent,'25');
+  el('sdPoolCore').onclick();
+  assert.equal(el('sdPoolCount').textContent,String(core.length));
+
   // The header button opens the second screen in its own window by itself.
   assert.equal(el('sdOpenTop').disabled, false, 'the second screen button unlocks once a battle is running');
   assert.equal(el('sdShareInfo').hidden, true, 'a closed second screen prints no address');
