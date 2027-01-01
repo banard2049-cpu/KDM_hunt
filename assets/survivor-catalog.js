@@ -49,12 +49,18 @@
     abilities['mastery-'+id]=name+'精通';
   }
   Object.assign(proficiencies,{katana:'武士刀',scythe:'镰刀',cleaver:'切肉刀'});
-  const cursedItems={regalFaulds:'王者腰甲',regalGauntlet:'王者手甲',regalGreaves:'王者腿甲',
-    regalHelm:'王者头盔',regalPlackart:'王者胸甲',thunderMaul:'雷霆巨锤',twilightSword:'暮光之剑'};
-  const oncePerLifetime={butchery:'屠宰',confusion:'困惑',draftingTable:'绘图台',forbiddenDance:'禁忌之舞',
-    gothPerfume:'哥特香水',herbGathering:'采药'};
-  const gear={cloth:'布衣',foundingStone:'奠基石',boneAxe:'骨斧',boneBlade:'骨刃',boneDagger:'骨匕首',
-    boneClub:'骨棒',boneDarts:'骨镖',skullHelm:'颅骨头盔',bandages:'绷带',rawhideBoots:'生皮靴',
+  const cursedItems={regalFaulds:'皇家裙甲',regalGauntlet:'皇家手甲',regalGreaves:'皇家胫甲',
+    regalHelm:'皇家头盔',regalPlackart:'皇家胸甲',thunderMaul:'雷锤',twilightSword:'暮光之剑',
+    regalFauldsGC:'皇家裙甲（赌博者宝箱）',regalGauntletGC:'皇家手套（赌博者宝箱）',
+    regalGreavesGC:'皇家长靴（赌博者宝箱）',regalHelmGC:'皇家头盔（赌博者宝箱）',
+    regalPlackartGC:'皇家腹甲（赌博者宝箱）'};
+  const gearAliases={regalFaulds:'王者腰甲',regalGauntlet:'王者手甲',regalGreaves:'王者腿甲',
+    regalHelm:'王者头盔',regalPlackart:'王者胸甲',thunderMaul:'雷霆巨锤',
+    cloth:'布衣',foundingStone:'奠基石',skullHelm:'颅骨头盔'};
+  const oncePerLifetime={butchery:'屠宰',confusion:'困惑',draftingTable:'制造台',forbiddenDance:'禁忌舞蹈',
+    gothPerfume:'哥特香水',herbGathering:'采集草药'};
+  const gear={cloth:'破布条',foundingStone:'基石',boneAxe:'骨斧',boneBlade:'骨刃',boneDagger:'骨匕首',
+    boneClub:'骨棒',boneDarts:'骨镖',skullHelm:'骨盔',bandages:'绷带',rawhideBoots:'生皮靴',
     rawhideGloves:'生皮手套',rawhideVest:'生皮背心',rawhideHeadband:'生皮头带',rawhidePants:'生皮裤',...cursedItems};
   const arc=typeof module==='object'?require('./survivor-arc.js'):root.KDMSurvivorArc;
   const philosophies=arc?Object.fromEntries(arc.order.map(id=>[id,arc.label(id)])):{};
@@ -65,21 +71,35 @@
   const rules=typeof module==='object'?require('./survivor-effects.js'):root.KDMSurvivorEffects;
   const cards=typeof module==='object'?require('./survivor-cards.js'):root.KDMSurvivorCards;
   const gearEffects={
-    cloth:'出征时腰部护甲 +1。',
-    foundingStone:'速度 2，命中 7+，力量 1。可归档并投掷，自动命中一次，选中的首个部位受到暴击。',
-    boneAxe:'斧。速度 2，命中 6+，力量 3。',boneBlade:'剑。速度 2，命中 6+，力量 2。',
-    boneDagger:'匕首。速度 3，命中 7+，力量 1。',boneClub:'棍棒。速度 2，命中 6+，力量 5。',
-    boneDarts:'远程投掷武器。速度 1，命中 7+，力量 3。',skullHelm:'出征时头部护甲 +3。',
-    bandages:'消耗一次发动机会，移除自己或一名相邻幸存者的全部流血标记。',
-    rawhideBoots:'腿部护甲 +1。',rawhideGloves:'手臂护甲 +1。',rawhideVest:'躯干护甲 +1。',
-    rawhideHeadband:'头部护甲 +1。发动后查看怪物 AI 牌堆顶两张牌，可调整顺序再放回。',
-    rawhidePants:'腰部护甲 +1。',
-    thunderMaul:'诅咒武器。速度 2，命中 6+，力量 10。不能自行卸下。',
-    twilightSword:'诅咒武器。速度 1，命中 9+，力量 9。不能移出装备格。持有者死亡时归档此剑。'
+    cloth:'腰部护甲 +1。',
+    foundingStone:'近战，石头。速度 2，命中 7+，力量 1。可花费一次激活机会，从决战板上的任意位置投掷此武器。归档此卡，自动命中并造成 1 次暴击伤害。',
+    boneAxe:'近战，斧，骨制，脆弱。速度 2，命中 6+，力量 3。CE 版具有「残暴」。每次攻击限一次，造成暴击伤害时额外造成 1 点伤害。命中韧甲部位不会触发此效果。',
+    boneBlade:'近战，剑，骨制，脆弱。速度 2，命中 6+，力量 2。尝试对超级防御命中部位造成伤害时，武器损坏。',
+    boneDagger:'近战，匕首，骨制，成对。速度 3，命中 7+，力量 1。完美一击时，获得 1 生存点。攻击骰掷出提灯 10 即为完美一击。',
+    boneClub:'近战，双手，沉重，棒，骨制，笨重。速度 2，命中 6+，力量 5。激活时额外花费一次移动机会。间接激活时忽略笨重效果。',
+    boneDarts:'远程，投掷，骨制，脆弱。速度 1，命中 7+，力量 3，攻击范围 6。尝试对超级防御命中部位造成伤害时，武器损坏。',
+    skullHelm:'头部护甲 +3，骨制，易碎。遭受头部严重损伤时，归档此卡。',
+    bandages:'物品。花费一次激活机会，移除自己或一名相邻幸存者的至多 2 枚流血标识。',
+    rawhideBoots:'腿部护甲 +1，套装，生皮。出发时获得 1 生存点。',
+    rawhideGloves:'手臂护甲 +1，套装，生皮。出发时获得 1 生存点。',
+    rawhideVest:'躯干护甲 +1，套装，生皮。满足 1 红、1 蓝契合时，回避 +1。',
+    rawhideHeadband:'头部护甲 +1，套装，生皮。满足 1 蓝契合时，可花费一次激活机会，展示怪物 AI 牌堆顶的 2 张卡，按任意顺序放回。',
+    rawhidePants:'腰部护甲 +1，套装，生皮。',
+    thunderMaul:'近战，棍棒，双手，超凡（CE 版印为「非凡」），诅咒，独特，不可替代。速度 2，命中 6+，力量 10。完美一击时，击倒怪物，你遭受一次手臂严重损伤（CE 版指定为「胳膊脱臼」），所有未失聪的幸存者各遭受 1 点大脑伤害。',
+    twilightSword:'近战，双手，精致，超凡，缓慢，诅咒，笨重，感知，不可替代。速度 1，命中要求为 9 减去暮光之剑熟练度等级，力量 9。与观察者（守望者）战斗时获得毁灭 2。不能移出装备栏，持有者死亡时归档此剑。'
   };
-  for (const [id,part] of Object.entries({regalFaulds:'腰部',regalGauntlet:'手臂',regalGreaves:'腿部',regalHelm:'头部',regalPlackart:'躯干'})) {
-    gearEffects[id]='诅咒护甲。'+part+'护甲 +4。不能自行卸下。';
-    gearEffects[id+'GC']=gearEffects[id];
+  // The Gambler's Chest cards change both the armor value and the printed effects.
+  for (const [id,part,gcEffect] of [
+    ['regalFaulds','腰部','你不会因受到重伤或严重损伤而被击倒。'],
+    ['regalGauntlet','手臂','获得本卡时，治愈所有手臂严重损伤。'],
+    ['regalGreaves','腿部','获得本卡时，治愈所有腿部严重损伤。'],
+    ['regalHelm','头部','你始终处于沉静。'],
+    ['regalPlackart','躯干','出发时，所有穿戴金属护甲的命中部位各获得 1 点护甲。']
+  ]) {
+    const material=id==='regalHelm'?'羽毛（CE 版印为「软毛」），':'';
+    gearEffects[id]=part+'护甲 +4。骨制，金属，'+material+'诅咒。CE 版另有「配套」。不能自行卸下。决战结果后，触发「王的诅咒」剧情事件。';
+    gearEffects[id+'GC']=part+'护甲 +5。骨制，金属，诅咒。不能自行卸下。决战结果中，触发「王的诅咒」剧情事件。'+gcEffect;
+    gearAliases[id+'GC']=cursedItems[id]+' '+gearAliases[id];
   }
   const record=(key,id)=>Object.hasOwn(rules[key]||{},id)?rules[key][id]:null;
   const label=(key,id)=>{
@@ -93,11 +113,21 @@
     return record(key,id)?.[1] || english(id);
   };
   const aliases=(key,id)=>{
+    if (key==='gear'||key==='cursedItems') return Object.hasOwn(gearAliases,id)?gearAliases[id]:'';
     if (key==='philosophies'&&arc) return arc.aliases(id);
     if (key==='knowledge'&&arc) return arc.knowledgeAliases(id);
     return [record(key,id)?.[4],Object.hasOwn(labels[key]||{},id)?labels[key][id]:''].filter(Boolean).join(' ');
   };
   const secret=id=>record('fightingArts',id)?.[3]==='secret';
+  // These abilities are printed inside a handbook or a knowledge card.
+  const abilityPages={
+    lifeExchange:'champion-3', restless:'ambitionism-3', sparkOfAspiration:'ambitionism-4',
+    unburdened:'impermanism-3', inevitable:'impermanism-3', cheerCaptain:'optimism-4',
+    stoneFaceEngraver:'faceism-3', stingingEdge:'verminism-4', wingedEscape:'verminism-4',
+    engorgedCure:'verminism-4', deadAgain:'deadism-4', mentor:'survivalism-4',
+    shadowCaesar:'survivalism-div', gameMaster:'dreamism-4', truePeace:'dreamism-4',
+    dreamKeepersLegacy:'dreamism-div'
+  };
   function faces(key,id) {
     const result=[];
     function add(group,item,caption,extra) {
@@ -130,6 +160,14 @@
         const phil=arc.philosophyForNeurosis(id);
         if (phil) add('philosophiesBook',phil,'哲学手册',{book:true});
       }
+      if (key==='abilities' && Object.hasOwn(abilityPages,id)) {
+        const page=abilityPages[id];
+        const [phil,rank]=page.split('-');
+        const section=rank==='div'?'Δ 分歧':'等级 '+rank;
+        add('philosophiesBook',page,label('philosophies',phil)+' · '+section,{book:true});
+      }
+      if (key==='abilities' && id==='cutthroat') add('knowledge','marrowMonarch','骨髓君王');
+      if (key==='oncePerLifetime' && id==='serialCode') add('knowledge','serialCode-2','生死簿 II');
     }
     return result;
   }

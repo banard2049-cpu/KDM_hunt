@@ -136,7 +136,7 @@ aside .sidebar-toggle{width:100%;margin-bottom:12px;text-align:left}
 <label class="field"><span>等级</span><select id="level"></select></label>
 <div id="startPositionHint" class="muted" style="display:none;margin:8px 0" aria-live="polite"></div>
 <label class="muted" style="display:block;margin:8px 0"><input type="checkbox" id="addArcSurvivor"> 弧光幸存者事件</label>
-<label class="muted" style="display:block;margin:8px 0"><input type="checkbox" id="addScout"> 侦察者事件</label>
+<label class="muted" style="display:block;margin:8px 0"><input type="checkbox" id="addScout"> 斥候事件</label>
 <div class="row"><button class="primary" id="start">开始狩猎</button><button id="clear">清理</button></div>
 <button type="button" id="editHuntDecks" class="field">自定义牌组</button>
 <label class="field"><span>清晰度</span><select id="rulebookVersion"><option value="standard">低</option><option value="hd">高</option></select></label>
@@ -148,7 +148,7 @@ aside .sidebar-toggle{width:100%;margin-bottom:12px;text-align:left}
 <label class="loot-optional-resource"><input type="checkbox" id="lootIncludePromoVermin"> 加入 Promo 寄生虫（1张）</label>
 </div></div></aside><main><section id="huntPage">
 <div class="panel">
-  <div class="row"><h2 id="title">狩猎轨道</h2><span id="status" class="muted">选择怪物和等级后开始</span><div class="row panel-gather-row"><span class="muted gather-label">放置采集卡</span><button class="gather-card herb" data-gather="herb">草药采集</button><button class="gather-card ore" data-gather="ore">矿石采集</button><button class="gather-card sky" data-gather="sky">天空垂钓</button><span id="gatherHint" class="muted" aria-live="polite"></span></div></div>
+  <div class="row"><h2 id="title">狩猎轨道</h2><span id="status" class="muted">选择怪物和等级后开始</span><div class="row panel-gather-row"><span class="muted gather-label">放置采集卡</span><button class="gather-card herb" data-gather="herb">采集草药</button><button class="gather-card ore" data-gather="ore">矿物采集</button><button class="gather-card sky" data-gather="sky">天空钓鱼</button><span id="gatherHint" class="muted" aria-live="polite"></span></div></div>
   <div class="track-wrap"><div id="track" class="track"></div></div>
   <div class="row"><button id="advance" class="primary" disabled>推进一步</button><button id="undo" disabled>撤销</button><button id="save">保存存档</button><button id="export">导出 JSON</button><div class="posrow">
     <div class="poscontrol"><label for="partyPos">幸存者位置</label><button type="button" class="pos-step" data-pos="party" data-delta="-1" aria-label="幸存者位置减一">-</button><input type="number" id="partyPos" min="0" max="12"><button type="button" class="pos-step" data-pos="party" data-delta="1" aria-label="幸存者位置加一">+</button></div>
@@ -429,17 +429,20 @@ aside .sidebar-toggle{width:100%;margin-bottom:12px;text-align:left}
 const $=s=>document.querySelector(s);
 let D={monsters:[],expansions:[]},S=null,history=[],gatherMode=null;
 const GATHER_CARDS={
-  herb:{name:'草药采集 · Herb Gathering',cls:'herb',description:'采集草药资源',image:'assets/cards/herb-gathering-face.png',rulebook:'assets/cards/herb-gathering.jpg',hdRulebook:'assets/cards/rulebook-hd/herb-gathering.jpg'},
-  ore:{name:'矿石采集 · Mineral Gathering',cls:'ore',description:'采集矿石资源',image:'assets/cards/mineral-gathering-face.png',rulebook:'assets/cards/mineral-gathering.jpg',hdRulebook:'assets/cards/rulebook-hd/ore-gathering.jpg'},
-  sky:{name:'天空垂钓 · Sky Fishing',cls:'sky',description:'进行天空垂钓',image:'assets/cards/sky-fishing-face.png',rulebook:'assets/cards/sky-fishing.jpg'}
+  herb:{name:'采集草药 · Herb Gathering',cls:'herb',description:'所有幸存者获得 +1 生存点。每人单独掷任意数量的 D10。若有重复点数，该幸存者得 0 分，否则将点数相加。汇总所有人的得分，若已通过「黑暗来袭」格，总分再加 10。查「草药探查」表（高清版为「草药探索」）。',image:'assets/cards/herb-gathering-face.png',rulebook:'assets/cards/herb-gathering.jpg',hdRulebook:'assets/cards/rulebook-hd/herb-gathering.jpg'},
+  ore:{name:'矿物采集 · Mineral Gathering',cls:'ore',description:'每名携带镐的幸存者分别掷骰，查「矿物采集」表（高清版为「矿石采集」）。',image:'assets/cards/mineral-gathering-face.png',rulebook:'assets/cards/mineral-gathering.jpg',hdRulebook:'assets/cards/rulebook-hd/ore-gathering.jpg'},
+  sky:{name:'天空钓鱼 · Sky Fishing',cls:'sky',description:'进行天空钓鱼',image:'assets/cards/sky-fishing-face.png',rulebook:'assets/cards/sky-fishing.jpg'}
 };
 const log=m=>{$('#log').textContent+=m+'\n';$('#log').scrollTop=99999};
 const PARTY_ICON='<svg class="token-icon" viewBox="146 74 140 272" aria-hidden="true"><use href="#kdm-lantern"/></svg>';
 const MONSTER_ICON='<img class="token-icon" src="assets/board/monster-skull.png?v=3" alt="">';
-const EVENT_NAME={H:'普通狩猎事件',M:'怪物狩猎事件',O:'压倒性黑暗',F:'森林之门',L:'地下迷宫',A:'弧光幸存者狩猎事件',S:'侦察者狩猎事件'};
+const EVENT_NAME={H:'普通狩猎事件',M:'怪物狩猎事件',O:'黑暗来袭',F:'森林之门',L:'地下迷宫',A:'弧光幸存者狩猎事件',S:'斥候狩猎事件'};
 const EVENT_CLASS={M:'event-m',H:'event-h',O:'event-o',F:'event-f',L:'event-l',A:'event-h',S:'event-h'};
-const SPECIAL_RULEBOOK={A:'哲学规则书：Arc Hunt Events 1–5、6–10',S:'哲学规则书：Scout Hunt Events 1–4、5–10'};
-const SPECIAL_RULE_TEXT={A:'将此卡视为弧光幸存者狩猎事件。掷 1d10，并根据结果查阅《赌博者宝箱》规则书中的 Arc Hunt Events 1–5 或 Arc Hunt Events 6–10 事件表。',S:'将此卡视为侦察者狩猎事件。掷 1d10，并根据结果查阅《赌博者宝箱》规则书中的 Scout Hunt Events 1–4 或 Scout Hunt Events 5–10 事件表。'};
+const SPECIAL_RULEBOOK={A:'《赌博者宝箱》弧光幸存者狩猎事件（第 106–107 页）',S:'《赌博者宝箱》斥候狩猎事件（第 104–105 页）'};
+const SPECIAL_RULE_TEXT={
+  A:'掷 1d10，按结果查阅下方的弧光幸存者狩猎事件表（1–5 或 6–10）。',
+  S:'若斥候已死亡，改为抽取一张普通狩猎事件卡（H）。否则掷 1d10，按结果查阅下方的斥候狩猎事件表（1–4 或 5–10）。'
+};
 const SPECIAL_RULE_PAGES={A:['assets/cards/philosophy-rulebook-arc-108.png','assets/cards/philosophy-rulebook-arc-109.png'],S:['assets/cards/philosophy-rulebook-scout-106.png','assets/cards/philosophy-rulebook-scout-107.png']};
 let rulebookVersion=(()=>{try{return localStorage.getItem('kdm-rulebook-version')||'standard'}catch(_){return 'standard'}})();
 let randomEventState=null,huntEvents={};
@@ -540,7 +543,7 @@ function registerHuntDecks(){
     cards:[
       {id:'H',name:'普通狩猎事件（掷 d100）',count:12,preview:huntPreview(HD.shared.hunt)},
       {id:'A',name:'弧光幸存者狩猎事件',count:0,preview:huntPreview(HD.shared.arcSurvivor)},
-      {id:'S',name:'侦察者狩猎事件',count:0,preview:huntPreview(HD.shared.scout)}
+      {id:'S',name:'斥候狩猎事件',count:0,preview:huntPreview(HD.shared.scout)}
     ]});
   const registered=new Set();
   for(const monster of D.monsters){
@@ -849,7 +852,7 @@ function cardMarkup(c,big=false){
   // Arc Survivor and Scout hunt cards carry their complete settlement/rulebook
   // instructions on the card face; expose that explicitly in the resolution
   // area so the player knows the displayed card is the rules reference.
-  if(big&&(c.source==='A'||c.source==='S'))return `<div class="special-rule-resolve"><div class="muted" style="margin-bottom:6px">${SPECIAL_RULEBOOK[c.source]}</div><div class="rule-text" style="margin-bottom:8px">${SPECIAL_RULE_TEXT[c.source]}</div>${face}<div class="rulebook-pages">${SPECIAL_RULE_PAGES[c.source].map((p,i)=>`<img src="${p}" alt="${c.name}规则书第${i+1}页" style="display:block;width:100%;height:auto;margin-top:8px;border:1px solid var(--line);border-radius:6px">`).join('')}</div></div>`;
+  if(big&&(c.source==='A'||c.source==='S'))return `<div class="special-rule-resolve"><div class="muted" style="margin-bottom:6px">${SPECIAL_RULEBOOK[c.source]}</div><div class="rule-text" style="margin-bottom:8px">${SPECIAL_RULE_TEXT[c.source]}</div>${face}<div class="rulebook-pages">${SPECIAL_RULE_PAGES[c.source].map((p,i)=>`<img src="${p}" alt="${EVENT_NAME[c.source]}规则书第${(c.source==='A'?106:104)+i}页" style="display:block;width:100%;height:auto;margin-top:8px;border:1px solid var(--line);border-radius:6px">`).join('')}</div></div>`;
   return face;
 }
 

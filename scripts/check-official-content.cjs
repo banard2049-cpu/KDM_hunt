@@ -62,4 +62,48 @@ console.log('Passed: official catalogs, all boss levels, reward references, remo
 for(const file of fs.readdirSync(require('node:path').join(__dirname,'../assets')).filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync(require('node:path').join(__dirname,'../assets',file),'utf8'),{filename:file});
 assert.equal(L.decks['king-archive--king-resources'].cards.length,21);
 assert.equal(L.decks['king-archive--king-resources'].cards.filter(id=>L.cards[id].name==="King's Coin").length,2);
-const N=require('../assets/loot-card-names.js');assert.ok(N.label('Sinew').includes('Sinew'));assert.ok(N.names['Sinew']);
+const N=require('../assets/loot-card-names.js');
+for (const {name,deck} of Object.values(L.cards)) {
+  const title=N.label(name,deck);
+  assert.ok(title.includes(name),title);
+  assert.match(title,/[\u3400-\u9fff]/,title);
+}
+assert.equal(N.names['Brazen Bat'],'黄铜球棒');
+assert.equal(N.names['Gibbering Haremite'],'喋喋不休的野兔');
+assert.equal(N.names['Pallium'],'大脑皮层');
+assert.equal(N.chinese('Iron'),'铁');
+assert.equal(N.chinese('Iron','black-knight-archive--black-knight-rare-gear'),'铁手（左）');
+for(const [name,standalone,core] of [['Durendal','圣剑杜兰达尔','杜兰德尔'],['Brave Dirndl','英勇的少女服装','英勇少女装']]){
+  const deck='rare-gear-archive--rare-gear',base='kingdom-death-monster-archive--core-rare-gear';
+  assert.equal(N.chinese(name,deck),standalone);
+  assert.equal(N.chinese(name,base),core);
+  assert.ok(N.matches(name,core,deck)&&N.matches(name,standalone,base));
+}
+for (const query of ['破碎的提灯','破损提灯','broken lantern'])assert.ok(N.matches('Broken Lantern',query));
+const tables=require('./loot-rewards.cjs');
+for(const b of L.bosses)for(const level of b.levels){
+  if(tables[b.id])assert.deepEqual(level.reward,tables[b.id][level.id],b.id+' '+level.id);
+}
+// Resolve the actual decks as well as the reward labels.
+function rewards(boss,level,roll=10){
+  const session=E.create(L,boss,'level-'+level,'proofread');
+  const prepared=E.prepare(L,session,{},()=> (roll-0.5)/10);
+  const result=E.claim(L,prepared,()=>0);
+  E.validate(L,result);
+  return {names:result.held.map(cid=>L.cards[cid].name),notes:result.notes.join(' ')};
+}
+for(const level of [1,2,3]){
+  const hand=rewards('the-hand',level,9);
+  assert.ok(hand.names.includes('Leather')&&!hand.names.includes('Perfect Crucible'));
+  assert.match(rewards('the-hand',level,5).notes,/随机一名幸存者.*头部严重损伤/);
+  assert.equal(rewards('lion-god',level).names.filter(name=>name==='Iron').length,level);
+  assert.ok(rewards('flower-knight',level).names.includes('Flower Knight Badge'));
+}
+assert.ok(rewards('flower-knight',3).names.includes('Sleeping Virus Flower'));
+assert.ok(rewards('slenderman',3).names.includes('Black Skull'));
+const tree=rewards('lonely-tree',3);
+assert.deepEqual(tree.names,['Porous Flesh Fruit']);
+assert.match(tree.notes,/噩梦果实.*随机基础资源.*树枝上的果实不计/);
+const hunter=rewards('manhunter',2,2);
+assert.deepEqual(hunter.names,["Hunter's Heart"]);
+assert.match(hunter.notes,/深渊虐待狂/);

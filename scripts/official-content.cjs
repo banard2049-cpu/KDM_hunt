@@ -34,7 +34,7 @@ function loot(data){
    {min:1,max:4,steps:[take('Broken Lantern',2,'basic'),take('Monster Organ',1,'basic')]},
    {min:5,max:8,steps:[{op:'note',text:'每名幸存者获得一个随机战斗技艺。'}]},
    {min:9,max:null,steps:[take('Steel Sword',1),{op:'draw',deck:'basic',count:1}]}
-  ]},{op:'note',text:'结算王之诅咒及规则书列出的其他效果。'}]};
+  ]},{op:'note',text:'结算「王的诅咒」及规则书列出的其他效果。'}]};
  }
 }
 function showdown(data){

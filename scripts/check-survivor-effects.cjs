@@ -159,6 +159,22 @@ assert.equal(catalog.faces('knowledge','sword&ShieldStyle').length,1);
 assert.deepEqual(catalog.faces('knowledge','invasive'),[]);
 // Regression checks from full 636-card visual review.
 const arc=require('../assets/survivor-arc.js');
+assert.deepEqual(catalog.faces('abilities','lifeExchange').map(f=>f.source),['TTS','KDS']);
+assert.match(catalog.describe('abilities','lifeExchange'),/救世主.*不能再配备其他装备[\s\S]*拥护者.*不能携带超凡装备/);
+assert.match(catalog.faces('abilities','dreamKeepersLegacy')[0].path,/dreamism-div\.webp$/);
+assert.match(catalog.describe('abilities','dreamKeepersLegacy'),/永久幸运设为 0.*场上任意数量的属性标识/);
+assert.match(catalog.aliases('abilities','dreamKeepersLegacy'),/守梦者的遗产/);
+assert.match(catalog.describe('abilities','arrogance'),/论坛.*2 灵光/);
+assert.match(catalog.describe('abilities','cutthroat'),/必须立即使用的激活机会/);
+assert.match(catalog.describe('abilities','gameMaster'),/展示两张.*放回 AI 牌堆顶部/);
+assert.match(catalog.describe('abilities','advancedPlay'),/豪赌客/);
+assert.match(catalog.describe('severeInjuries','spiralFracture'),/决战结束后归档.*永久损伤/);
+for(const level of [1,2,3]){
+  const text=arc.knowledges.guardian.levels[level].description;
+  assert.match(text,level===1?/相邻/:/视野内/);
+  assert.match(text,level===3?/每场决战限两次/:/每场决战限一次/);
+  assert.match(text,/重掷该幸存者刚掷出的其中一颗骰子/);
+}
 assert.match(catalog.describe('fightingArts','actualize'),/使用剑掷完攻击骰后/);
 assert.match(catalog.describe('fightingArts','piercer'),/精确 1：完美一击时/);
 assert.match(catalog.describe('fightingArts','acanthusDoctor'),/并在所有命中部位各增加 1 点护甲/);
@@ -174,6 +190,63 @@ assert.match(catalog.describe('abilities','constellationStorm'),/额外获得 3 
 assert.match(catalog.describe('abilities','murderer'),/结算凶杀主义的每个等级前/);
 assert.match(catalog.describe('abilities','privileged'),/信条知识.*雄心主义/);
 assert.match(catalog.describe('abilities','fixated'),/面向范围内/);
+assert.match(catalog.describe('abilities','inferiorityComplex'),/不是出发的幸存者中力量最高的，就不能出发/);
+assert.match(arc.philosophies.regalism.summary,/只有力量.*最高时才能出发/);
+assert.match(catalog.describe('abilities','ravenous'),/花费一次激活机会/);
+for(const id of ['disorderly','outOfSync','theClumsy','theDying','theHunger','theLonely','theUnlucky']){
+  assert.equal(rules.abilities[id][3],'impairment',id);
+}
+assert.match(catalog.describe('gear','bandages'),/自己或一名相邻幸存者.*至多 2 枚流血标识/);
+assert.match(catalog.describe('gear','twilightSword'),/9 减去暮光之剑熟练度等级/);
+assert.match(catalog.describe('gear','thunderMaul'),/完美一击.*击倒怪物.*手臂严重损伤.*未失聪/);
+assert.match(catalog.describe('gear','rawhideHeadband'),/1 蓝契合.*一次激活机会.*展示.*2 张/);
+assert.match(catalog.describe('cursedItems','regalHelm'),/决战结果后.*王的诅咒/);
+assert.match(catalog.aliases('gear','foundingStone'),/奠基石/);
+assert.match(catalog.describe('gear','boneAxe'),/每次攻击限一次.*命中韧甲部位不会触发/);
+assert.match(catalog.describe('gear','boneDagger'),/攻击骰.*提灯 10/);
+assert.match(catalog.describe('gear','regalHelm'),/羽毛.*软毛/);
+{
+  const {entryId}=require('../assets/scribe.js');
+  const {gear}=require('../assets/scribe-loot-map.js');
+  for (const [part,name,effect] of [
+    ['Faulds','皇家裙甲',/重伤或严重损伤而被击倒/],
+    ['Gauntlet','皇家手套',/获得本卡时，治愈所有手臂严重损伤/],
+    ['Greaves','皇家长靴',/获得本卡时，治愈所有腿部严重损伤/],
+    ['Helm','皇家头盔',/始终处于沉静/],
+    ['Plackart','皇家腹甲',/出发时.*金属护甲.*各获得 1 点护甲/]
+  ]) {
+    const [location,base,,,gc]=gear['Regal '+part];
+    assert.equal(gear['Regal '+part+' (CE)'][1],base);
+    for (const group of ['gear','cursedItems']) {
+      const linked=entryId(group==='gear'?{location,name:gc}:{location,item:gc});
+      assert.ok(catalog.options(group).includes(linked),gc);
+      assert.equal(catalog.label(group,linked),name+'（赌博者宝箱）');
+      assert.ok(catalog.aliases(group,linked).includes(catalog.label(group,base)));
+      assert.match(catalog.describe(group,base),/护甲 \+4.*配套.*决战结果后/);
+      assert.doesNotMatch(catalog.describe(group,base),effect);
+      assert.match(catalog.describe(group,linked),/护甲 \+5.*决战结果中/);
+      assert.match(catalog.describe(group,linked),effect);
+    }
+  }
+}
+{
+  const reward=id=>catalog.describe('oncePerLifetime',id);
+  assert.match(reward('draftingTable'),/实践.*4–7.*\+1 认知.*一生限一次/);
+  assert.match(reward('butchery'),/1 奋斗点.*1 个器官.*\+1 武器熟练度/);
+  assert.match(reward('forbiddenDance'),/1–5.*永久 −1 移动.*6–9.*永久 \+1 回避.*10\+.*王之步伐/s);
+  assert.match(reward('scarification'),/勇气.*头部.*失明.*躯干.*坚韧.*腰部.*生殖器被毁.*手臂.*幸运.*腿部.*6\+.*−1 移动/s);
+  assert.match(reward('settlementWatch'),/8\+.*力量为 0 或更低.*\+1 力量/);
+  assert.match(reward('waterOfLife'),/精酿.*自选的失调.*一生限一次/);
+  assert.match(reward('serialCode'),/将要死亡.*永久 −1 幸运.*失去本知识/);
+  assert.equal(catalog.faces('oncePerLifetime','serialCode')[0].path,catalog.faces('knowledge','serialCode')[1].path);
+  assert.match(reward('herbGathering'),/探索沼泽.*10 时.*不能消耗.*第二次食用时立即死亡.*2–4.*红色.*5–7.*绿色.*8\+.*蓝色/s);
+  for (const id of ['confusion','revulsion']) assert.match(reward(id),/未失聪.*15.*被击倒.*可以.*降至 0.*\+1 回避/);
+  for (const [id,oldName] of Object.entries({draftingTable:'绘图台',forbiddenDance:'禁忌之舞',scarification:'刻痕仪式',serialCode:'序列号',herbGathering:'采药'})) {
+    assert.ok(catalog.aliases('oncePerLifetime',id).includes(oldName),id);
+  }
+}
+assert.match(arc.knowledges.limitBreak.description,/若如此做.*决战结果阶段死亡.*提名另一名幸存者/);
+for(const lv of ['2','3'])assert.doesNotMatch(arc.knowledges.darkImpulse.levels[lv].description,/永久/);
 assert.match(catalog.describe('abilities','mastery-axe'),/^斧术大师/);
 assert.match(catalog.describe('abilities','mastery-sword'),/^剑术大师/);
 assert.match(catalog.describe('abilities','mastery-bow'),/^弓术大师/);
